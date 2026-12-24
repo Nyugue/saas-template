@@ -16,6 +16,7 @@ import { ErrorFilter, ValidationPipe } from "./http.ts";
 import { InvitationsController } from "./invitations.controller.ts";
 import { loggerParams } from "./logger.ts";
 import { MeController } from "./me.controller.ts";
+import { MembersController } from "./members.controller.ts";
 import { OrganizationsController } from "./organizations.controller.ts";
 
 export interface AppOptions {
@@ -38,7 +39,7 @@ export class AppModule {
 				IdentityModule.forRoot({ provider: options.identityProvider, webUrl: options.webUrl }),
 				MailModule.forRoot({ ...options.mail, retry: false }),
 			],
-			controllers: [ConfigController, MeController, OrganizationsController, InvitationsController],
+			controllers: [ConfigController, MeController, OrganizationsController, InvitationsController, MembersController],
 			providers: [
 				{ provide: PublicConfig, useValue: options.publicConfig },
 				{ provide: APP_GUARD, useExisting: AuthenticationGuard },

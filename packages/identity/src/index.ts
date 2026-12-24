@@ -7,6 +7,7 @@ export {
 	InvalidTokenError,
 } from "./identity-provider.ts";
 export { InvitationsService } from "./invitations.service.ts";
+export { MembersService } from "./members.service.ts";
 export { identityMigrations } from "./migrations/index.ts";
 export { OrganizationsService } from "./organizations.service.ts";
 export { SupabaseIdentityProvider, supabaseEnvSchema } from "./supabase-identity-provider.ts";

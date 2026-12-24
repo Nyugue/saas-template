@@ -3,6 +3,7 @@ import { AuthenticationGuard, CurrentUserInterceptor } from "./authentication.ts
 import { IdentityProvider } from "./identity-provider.ts";
 import { InvitationMail } from "./invitation.mail.tsx";
 import { InvitationsService } from "./invitations.service.ts";
+import { MembersService } from "./members.service.ts";
 import { OrganizationsService } from "./organizations.service.ts";
 import { TenantInterceptor } from "./tenancy.ts";
 import { UsersService } from "./users.service.ts";
@@ -18,6 +19,7 @@ export class IdentityModule {
 				UsersService,
 				OrganizationsService,
 				InvitationsService,
+				MembersService,
 				AuthenticationGuard,
 				CurrentUserInterceptor,
 				TenantInterceptor,
@@ -26,6 +28,7 @@ export class IdentityModule {
 				UsersService,
 				OrganizationsService,
 				InvitationsService,
+				MembersService,
 				AuthenticationGuard,
 				CurrentUserInterceptor,
 				TenantInterceptor,
