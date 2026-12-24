@@ -1,5 +1,5 @@
 import { createContext, use, useSyncExternalStore } from "react";
-import { useParams } from "react-router";
+import { useParams, useSearchParams } from "react-router";
 import type { Api } from "./api/client.ts";
 import type { Auth } from "./auth.ts";
 
@@ -31,6 +31,12 @@ export function useOrganizationId(): string {
 	}
 
 	return organizationId;
+}
+
+export function useRedirect(): string {
+	const redirect = useSearchParams()[0].get("redirect") ?? "/";
+
+	return /^\/(?![/\\])/.test(redirect) ? redirect : "/";
 }
 
 export function useSignedIn(): boolean {

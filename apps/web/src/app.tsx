@@ -4,19 +4,29 @@ import { BlocksProvider, createQueryClient } from "mantine-blocks";
 import { RouterBlocker } from "mantine-blocks/react-router";
 import { NuqsAdapter } from "nuqs/adapters/react-router/v8";
 import { useEffect, useState } from "react";
-import { Link, Navigate, Outlet, type RouteObject, RouterProvider, type RouterProviderProps } from "react-router";
+import {
+	Link,
+	Navigate,
+	Outlet,
+	type RouteObject,
+	RouterProvider,
+	type RouterProviderProps,
+	useLocation,
+} from "react-router";
 import { createApi } from "./api/client.ts";
 import type { Auth } from "./auth.ts";
 import { AppLayout } from "./pages/app-layout.tsx";
 import { CheckEmailPage } from "./pages/check-email.tsx";
 import { HomePage } from "./pages/home.tsx";
+import { InvitationPage } from "./pages/invitation.tsx";
+import { MembersPage } from "./pages/members.tsx";
 import { NewOrganizationPage } from "./pages/new-organization.tsx";
 import { OrganizationsPage } from "./pages/organizations.tsx";
 import { ProfilePage } from "./pages/profile.tsx";
 import { SettingsPage } from "./pages/settings.tsx";
 import { SignInPage } from "./pages/sign-in.tsx";
 import { SignUpPage } from "./pages/sign-up.tsx";
-import { ServicesContext, useSignedIn } from "./services.ts";
+import { ServicesContext, useRedirect, useSignedIn } from "./services.ts";
 
 function Root() {
 	return (
@@ -38,9 +48,10 @@ function CenteredPages() {
 
 function GuestPages() {
 	const signedIn = useSignedIn();
+	const redirect = useRedirect();
 
 	if (signedIn) {
-		return <Navigate to="/" replace />;
+		return <Navigate to={redirect} replace />;
 	}
 
 	return <CenteredPages />;
@@ -48,12 +59,13 @@ function GuestPages() {
 
 function SignedInPages() {
 	const signedIn = useSignedIn();
+	const { pathname } = useLocation();
 
 	if (signedIn) {
 		return <Outlet />;
 	}
 
-	return <Navigate to="/sign-in" replace />;
+	return <Navigate to={`/sign-in?${new URLSearchParams({ redirect: pathname })}`} replace />;
 }
 
 export const routes: RouteObject[] = [
@@ -76,6 +88,7 @@ export const routes: RouteObject[] = [
 						children: [
 							{ index: true, element: <OrganizationsPage /> },
 							{ path: "organizations/new", element: <NewOrganizationPage /> },
+							{ path: "invitations/:organizationId/:token", element: <InvitationPage /> },
 						],
 					},
 					{
@@ -89,6 +102,7 @@ export const routes: RouteObject[] = [
 								children: [
 									{ index: true, element: <ProfilePage /> },
 									{ path: "profile", element: <ProfilePage /> },
+									{ path: "members", element: <MembersPage /> },
 								],
 							},
 						],

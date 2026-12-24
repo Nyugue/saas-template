@@ -25,6 +25,7 @@ Put the project's URL and publishable key in `.env` as `SUPABASE_URL` and `SUPAB
 - **JWT signing keys**: asymmetric (ES256 or RS256).
 - **Confirm email**: on.
 - **Site URL**: the web app's address, `http://localhost:5173` in development.
+- **Redirect URLs**: the same address followed by `/**`.
 
 ## Database roles
 

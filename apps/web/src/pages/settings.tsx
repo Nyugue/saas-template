@@ -9,7 +9,10 @@ export function SettingsPage() {
 
 	return (
 		<SettingsLayout
-			sections={[{ label: "Account", items: [{ label: "Profile", href: `${root}/profile` }] }]}
+			sections={[
+				{ label: "Account", items: [{ label: "Profile", href: `${root}/profile` }] },
+				{ label: "Organization", items: [{ label: "Members", href: `${root}/members` }] },
+			]}
 			currentPath={pathname}
 			backHref={root}
 		>

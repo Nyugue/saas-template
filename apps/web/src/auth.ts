@@ -10,9 +10,9 @@ export interface Auth {
 
 	accessToken(): Promise<string | null>;
 
-	signUp(values: { name?: string; email: string; password: string }): Promise<void>;
+	signUp(values: { name?: string; email: string; password: string }, redirect: string): Promise<void>;
 	signIn(email: string, password: string): Promise<void>;
-	resendConfirmation(email: string): Promise<void>;
+	resendConfirmation(email: string, redirect: string): Promise<void>;
 	signOut(): Promise<void>;
 }
 
@@ -21,7 +21,6 @@ export async function createSupabaseAuth(config: PublicConfig): Promise<Auth> {
 		auth: { throwOnError: true },
 	});
 
-	const emailRedirectTo = window.location.origin;
 	const listeners = new Set<() => void>();
 
 	let signedIn = (await auth.getSession()).data.session !== null;
@@ -46,8 +45,8 @@ export async function createSupabaseAuth(config: PublicConfig): Promise<Auth> {
 		async accessToken() {
 			return (await auth.getSession()).data.session?.access_token ?? null;
 		},
-		async signUp({ name, email, password }) {
-			const options = { emailRedirectTo, data: name ? { name } : {} };
+		async signUp({ name, email, password }, redirect) {
+			const options = { emailRedirectTo: window.location.origin + redirect, data: name ? { name } : {} };
 
 			await auth.signUp({ email, password, options });
 		},
@@ -62,8 +61,10 @@ export async function createSupabaseAuth(config: PublicConfig): Promise<Auth> {
 				throw error;
 			}
 		},
-		async resendConfirmation(email) {
-			await auth.resend({ type: "signup", email, options: { emailRedirectTo } });
+		async resendConfirmation(email, redirect) {
+			const options = { emailRedirectTo: window.location.origin + redirect };
+
+			await auth.resend({ type: "signup", email, options });
 		},
 		async signOut() {
 			await auth.signOut({ scope: "local" });
