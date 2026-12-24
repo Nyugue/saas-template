@@ -8,9 +8,12 @@ type Column = {
 	[Table in keyof IdentityTables]: `${Table}.${keyof IdentityTables[Table] & string}`;
 }[keyof IdentityTables];
 
-const columns = { "identity_memberships.role": "Role" } satisfies Partial<Record<Column, string>>;
+const columns = {
+	"identity_invitations.role": "InvitedRole",
+	"identity_memberships.role": "Role",
+} satisfies Partial<Record<Column, string>>;
 
-const customImports = { Role: "@saas/contracts" };
+const customImports = { InvitedRole: "@saas/contracts", Role: "@saas/contracts" };
 
 const database = await createTestDatabase([identityMigrations]);
 

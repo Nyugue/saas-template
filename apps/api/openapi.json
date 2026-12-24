@@ -273,6 +273,278 @@
 					"Organizations"
 				]
 			}
+		},
+		"/api/organizations/{organizationId}/invitations": {
+			"get": {
+				"operationId": "InvitationsController_list",
+				"parameters": [
+					{
+						"name": "organizationId",
+						"required": true,
+						"in": "path",
+						"schema": {
+							"format": "uuid"
+						}
+					}
+				],
+				"responses": {
+					"200": {
+						"description": "",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/InvitationListDto_Output"
+								}
+							}
+						}
+					},
+					"4XX": {
+						"description": "Client error",
+						"content": {
+							"application/problem+json": {
+								"schema": {
+									"$ref": "#/components/schemas/ErrorDto_Output"
+								}
+							}
+						}
+					},
+					"5XX": {
+						"description": "Server error",
+						"content": {
+							"application/problem+json": {
+								"schema": {
+									"$ref": "#/components/schemas/ServerErrorDto_Output"
+								}
+							}
+						}
+					}
+				},
+				"tags": [
+					"Invitations"
+				]
+			},
+			"post": {
+				"operationId": "InvitationsController_create",
+				"parameters": [
+					{
+						"name": "organizationId",
+						"required": true,
+						"in": "path",
+						"schema": {
+							"format": "uuid"
+						}
+					}
+				],
+				"requestBody": {
+					"required": true,
+					"content": {
+						"application/json": {
+							"schema": {
+								"$ref": "#/components/schemas/CreateInvitationsDto"
+							}
+						}
+					}
+				},
+				"responses": {
+					"201": {
+						"description": "",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/InvitationListDto_Output"
+								}
+							}
+						}
+					},
+					"4XX": {
+						"description": "Client error",
+						"content": {
+							"application/problem+json": {
+								"schema": {
+									"$ref": "#/components/schemas/ErrorDto_Output"
+								}
+							}
+						}
+					},
+					"5XX": {
+						"description": "Server error",
+						"content": {
+							"application/problem+json": {
+								"schema": {
+									"$ref": "#/components/schemas/ServerErrorDto_Output"
+								}
+							}
+						}
+					}
+				},
+				"tags": [
+					"Invitations"
+				]
+			}
+		},
+		"/api/organizations/{organizationId}/invitations/{invitationId}": {
+			"delete": {
+				"operationId": "InvitationsController_revoke",
+				"parameters": [
+					{
+						"name": "organizationId",
+						"required": true,
+						"in": "path",
+						"schema": {
+							"format": "uuid",
+							"pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$",
+							"type": "string"
+						}
+					},
+					{
+						"name": "invitationId",
+						"required": true,
+						"in": "path",
+						"schema": {
+							"format": "uuid",
+							"pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$",
+							"type": "string"
+						}
+					}
+				],
+				"responses": {
+					"200": {
+						"description": "",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/InvitationDto_Output"
+								}
+							}
+						}
+					},
+					"4XX": {
+						"description": "Client error",
+						"content": {
+							"application/problem+json": {
+								"schema": {
+									"$ref": "#/components/schemas/ErrorDto_Output"
+								}
+							}
+						}
+					},
+					"5XX": {
+						"description": "Server error",
+						"content": {
+							"application/problem+json": {
+								"schema": {
+									"$ref": "#/components/schemas/ServerErrorDto_Output"
+								}
+							}
+						}
+					}
+				},
+				"tags": [
+					"Invitations"
+				]
+			}
+		},
+		"/api/invitations/preview": {
+			"post": {
+				"operationId": "InvitationsController_preview",
+				"parameters": [],
+				"requestBody": {
+					"required": true,
+					"content": {
+						"application/json": {
+							"schema": {
+								"$ref": "#/components/schemas/InvitationLinkDto"
+							}
+						}
+					}
+				},
+				"responses": {
+					"200": {
+						"description": "",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/ReceivedInvitationDto_Output"
+								}
+							}
+						}
+					},
+					"4XX": {
+						"description": "Client error",
+						"content": {
+							"application/problem+json": {
+								"schema": {
+									"$ref": "#/components/schemas/ErrorDto_Output"
+								}
+							}
+						}
+					},
+					"5XX": {
+						"description": "Server error",
+						"content": {
+							"application/problem+json": {
+								"schema": {
+									"$ref": "#/components/schemas/ServerErrorDto_Output"
+								}
+							}
+						}
+					}
+				},
+				"tags": [
+					"Invitations"
+				]
+			}
+		},
+		"/api/invitations/accept": {
+			"post": {
+				"operationId": "InvitationsController_accept",
+				"parameters": [],
+				"requestBody": {
+					"required": true,
+					"content": {
+						"application/json": {
+							"schema": {
+								"$ref": "#/components/schemas/InvitationLinkDto"
+							}
+						}
+					}
+				},
+				"responses": {
+					"200": {
+						"description": "",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/OrganizationDto_Output"
+								}
+							}
+						}
+					},
+					"4XX": {
+						"description": "Client error",
+						"content": {
+							"application/problem+json": {
+								"schema": {
+									"$ref": "#/components/schemas/ErrorDto_Output"
+								}
+							}
+						}
+					},
+					"5XX": {
+						"description": "Server error",
+						"content": {
+							"application/problem+json": {
+								"schema": {
+									"$ref": "#/components/schemas/ServerErrorDto_Output"
+								}
+							}
+						}
+					}
+				},
+				"tags": [
+					"Invitations"
+				]
+			}
 		}
 	},
 	"info": {
@@ -530,6 +802,163 @@
 					"id",
 					"name",
 					"role"
+				],
+				"additionalProperties": false
+			},
+			"InvitationListDto_Output": {
+				"type": "object",
+				"properties": {
+					"data": {
+						"type": "array",
+						"items": {
+							"type": "object",
+							"properties": {
+								"id": {
+									"type": "string",
+									"format": "uuid",
+									"pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+								},
+								"email": {
+									"type": "string",
+									"format": "email",
+									"pattern": "^(?:[A-Za-z0-9_'+\\-]+\\.)*[A-Za-z0-9_'+\\-]*[A-Za-z0-9_+-]@(?:[A-Za-z0-9][A-Za-z0-9\\-]*\\.)+[A-Za-z]{2,}$"
+								},
+								"role": {
+									"type": "string",
+									"enum": [
+										"admin",
+										"member"
+									]
+								}
+							},
+							"required": [
+								"id",
+								"email",
+								"role"
+							],
+							"additionalProperties": false
+						}
+					}
+				},
+				"required": [
+					"data"
+				],
+				"additionalProperties": false
+			},
+			"CreateInvitationsDto": {
+				"type": "object",
+				"properties": {
+					"emails": {
+						"type": "array",
+						"minItems": 1,
+						"maxItems": 50,
+						"items": {
+							"type": "string",
+							"maxLength": 254,
+							"format": "email",
+							"pattern": "^(?:[A-Za-z0-9_'+\\-]+\\.)*[A-Za-z0-9_'+\\-]*[A-Za-z0-9_+-]@(?:[A-Za-z0-9][A-Za-z0-9\\-]*\\.)+[A-Za-z]{2,}$"
+						}
+					},
+					"role": {
+						"type": "string",
+						"enum": [
+							"admin",
+							"member"
+						]
+					}
+				},
+				"required": [
+					"emails",
+					"role"
+				],
+				"additionalProperties": false
+			},
+			"InvitationDto_Output": {
+				"type": "object",
+				"properties": {
+					"id": {
+						"type": "string",
+						"format": "uuid",
+						"pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+					},
+					"email": {
+						"type": "string",
+						"format": "email",
+						"pattern": "^(?:[A-Za-z0-9_'+\\-]+\\.)*[A-Za-z0-9_'+\\-]*[A-Za-z0-9_+-]@(?:[A-Za-z0-9][A-Za-z0-9\\-]*\\.)+[A-Za-z]{2,}$"
+					},
+					"role": {
+						"type": "string",
+						"enum": [
+							"admin",
+							"member"
+						]
+					}
+				},
+				"required": [
+					"id",
+					"email",
+					"role"
+				],
+				"additionalProperties": false
+			},
+			"InvitationLinkDto": {
+				"type": "object",
+				"properties": {
+					"organizationId": {
+						"type": "string",
+						"format": "uuid",
+						"pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+					},
+					"token": {
+						"type": "string",
+						"minLength": 1,
+						"maxLength": 100
+					}
+				},
+				"required": [
+					"organizationId",
+					"token"
+				],
+				"additionalProperties": false
+			},
+			"ReceivedInvitationDto_Output": {
+				"type": "object",
+				"properties": {
+					"organizationName": {
+						"type": "string"
+					},
+					"inviterName": {
+						"type": "string",
+						"nullable": true
+					},
+					"inviterEmail": {
+						"type": "string",
+						"format": "email",
+						"pattern": "^(?:[A-Za-z0-9_'+\\-]+\\.)*[A-Za-z0-9_'+\\-]*[A-Za-z0-9_+-]@(?:[A-Za-z0-9][A-Za-z0-9\\-]*\\.)+[A-Za-z]{2,}$"
+					},
+					"email": {
+						"type": "string",
+						"format": "email",
+						"pattern": "^(?:[A-Za-z0-9_'+\\-]+\\.)*[A-Za-z0-9_'+\\-]*[A-Za-z0-9_+-]@(?:[A-Za-z0-9][A-Za-z0-9\\-]*\\.)+[A-Za-z]{2,}$"
+					},
+					"role": {
+						"type": "string",
+						"enum": [
+							"admin",
+							"member"
+						]
+					},
+					"expired": {
+						"type": "boolean"
+					}
+				},
+				"required": [
+					"organizationName",
+					"inviterName",
+					"inviterEmail",
+					"email",
+					"role",
+					"expired"
 				],
 				"additionalProperties": false
 			}

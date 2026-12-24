@@ -13,6 +13,7 @@ import { LoggerModule } from "nestjs-pino";
 import { ZodSerializerInterceptor } from "nestjs-zod";
 import { ConfigController, PublicConfig } from "./config.controller.ts";
 import { ErrorFilter, ValidationPipe } from "./http.ts";
+import { InvitationsController } from "./invitations.controller.ts";
 import { loggerParams } from "./logger.ts";
 import { MeController } from "./me.controller.ts";
 import { OrganizationsController } from "./organizations.controller.ts";
@@ -23,6 +24,7 @@ export interface AppOptions {
 	mail: MailModuleRootOptions;
 	publicConfig: PublicConfig;
 	webRoot?: string | undefined;
+	webUrl: string;
 }
 
 @Module({})
@@ -33,10 +35,10 @@ export class AppModule {
 			imports: [
 				LoggerModule.forRoot(loggerParams),
 				DatabaseModule.forRoot(options.database),
-				IdentityModule.forRoot(options.identityProvider),
+				IdentityModule.forRoot({ provider: options.identityProvider, webUrl: options.webUrl }),
 				MailModule.forRoot({ ...options.mail, retry: false }),
 			],
-			controllers: [ConfigController, MeController, OrganizationsController],
+			controllers: [ConfigController, MeController, OrganizationsController, InvitationsController],
 			providers: [
 				{ provide: PublicConfig, useValue: options.publicConfig },
 				{ provide: APP_GUARD, useExisting: AuthenticationGuard },

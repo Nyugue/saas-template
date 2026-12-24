@@ -7,6 +7,7 @@ const app = await createApp({
 	identityProvider: { verifyAccessToken: () => Promise.reject(new Error("unused")) },
 	mail: { transport: new InMemoryMailTransport(), from: "unused@unused.example" },
 	publicConfig: { supabaseUrl: "https://unused.example", supabasePublishableKey: "unused" },
+	webUrl: "https://unused.example",
 });
 
 await writeFile(

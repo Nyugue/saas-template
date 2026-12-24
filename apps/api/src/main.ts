@@ -11,6 +11,7 @@ const env = parseEnv(
 		WEB_ROOT: z.string().min(1).optional(),
 		SMTP_URL: z.url({ protocol: /^smtps?$/ }),
 		MAIL_FROM: z.string().min(1),
+		WEB_URL: z.url(),
 	}),
 );
 
@@ -20,6 +21,7 @@ const app = await createApp({
 	mail: { transport: new SmtpTransport({ url: env.SMTP_URL }), from: env.MAIL_FROM },
 	publicConfig: { supabaseUrl: env.SUPABASE_URL, supabasePublishableKey: env.SUPABASE_PUBLISHABLE_KEY },
 	webRoot: env.WEB_ROOT,
+	webUrl: env.WEB_URL,
 });
 
 app.enableShutdownHooks();

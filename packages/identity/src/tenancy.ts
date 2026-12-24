@@ -7,15 +7,16 @@ import {
 	NotFoundException,
 	UnauthorizedException,
 } from "@nestjs/common";
+import type { Organization } from "@saas/contracts";
 import { Database } from "@saas/core";
 import { from, lastValueFrom, type Observable } from "rxjs";
 import { z } from "zod";
 import type { AuthenticatedRequest } from "./authentication.ts";
-import { type MemberOrganization, OrganizationsService } from "./organizations.service.ts";
+import { OrganizationsService } from "./organizations.service.ts";
 
 interface TenantRequest extends AuthenticatedRequest {
 	params: Record<string, string | undefined>;
-	organization?: MemberOrganization;
+	organization?: Organization;
 }
 
 @Injectable()

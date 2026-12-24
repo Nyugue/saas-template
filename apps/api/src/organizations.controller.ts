@@ -1,16 +1,16 @@
 import { Body, Controller, Get, Post } from "@nestjs/common";
 import { ApiParam } from "@nestjs/swagger";
-import { createOrganizationSchema, organizationListSchema, organizationSchema } from "@saas/contracts";
 import {
-	CurrentOrganization,
-	CurrentUser,
-	type MemberOrganization,
-	OrganizationsService,
-	type UserRow,
-} from "@saas/identity";
+	createOrganizationSchema,
+	type Organization,
+	organizationListSchema,
+	organizationSchema,
+} from "@saas/contracts";
+import { CurrentOrganization, CurrentUser, OrganizationsService, type UserRow } from "@saas/identity";
 import { createZodDto, ZodResponse } from "nestjs-zod";
 
-class OrganizationDto extends createZodDto(organizationSchema) {}
+export class OrganizationDto extends createZodDto(organizationSchema) {}
+
 class OrganizationListDto extends createZodDto(organizationListSchema) {}
 class CreateOrganizationDto extends createZodDto(createOrganizationSchema) {}
 
@@ -33,7 +33,7 @@ export class OrganizationsController {
 	@Get(":organizationId")
 	@ApiParam({ name: "organizationId", format: "uuid" })
 	@ZodResponse({ status: 200, type: OrganizationDto })
-	get(@CurrentOrganization() organization: MemberOrganization) {
+	get(@CurrentOrganization() organization: Organization) {
 		return organization;
 	}
 }

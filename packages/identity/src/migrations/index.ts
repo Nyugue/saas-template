@@ -55,4 +55,28 @@ export const identityMigrations: MigrationSet = {
 			`.execute(db);
 		},
 	},
+	"20261224140000_identity_invitations": {
+		up: async (db) => {
+			await sql`
+				CREATE TABLE identity_invitations (
+					id uuid PRIMARY KEY,
+					tenant_id uuid NOT NULL REFERENCES identity_organizations (id),
+					email text NOT NULL,
+					role text NOT NULL,
+					token_hash text,
+					invited_by uuid NOT NULL REFERENCES identity_users (id),
+					expires_at timestamptz NOT NULL,
+					created_at timestamptz NOT NULL DEFAULT now(),
+					UNIQUE (tenant_id, email)
+				)
+			`.execute(db);
+
+			await sql`ALTER TABLE identity_invitations ENABLE ROW LEVEL SECURITY, FORCE ROW LEVEL SECURITY`.execute(db);
+
+			await sql`
+				CREATE POLICY tenant ON identity_invitations
+				USING (tenant_id = (SELECT nullif(current_setting('app.tenant_id', true), '')::uuid))
+			`.execute(db);
+		},
+	},
 };

@@ -6,8 +6,9 @@ export {
 	IdentityProviderUnavailableError,
 	InvalidTokenError,
 } from "./identity-provider.ts";
+export { InvitationsService } from "./invitations.service.ts";
 export { identityMigrations } from "./migrations/index.ts";
-export { type MemberOrganization, OrganizationsService } from "./organizations.service.ts";
+export { OrganizationsService } from "./organizations.service.ts";
 export { SupabaseIdentityProvider, supabaseEnvSchema } from "./supabase-identity-provider.ts";
 export type { IdentityTables, UserRow } from "./tables.ts";
 export { CurrentOrganization, TenantInterceptor } from "./tenancy.ts";

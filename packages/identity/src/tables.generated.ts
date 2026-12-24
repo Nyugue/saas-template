@@ -3,7 +3,7 @@
  * Please do not edit it manually.
  */
 
-import type { Role } from "@saas/contracts";
+import type { InvitedRole, Role } from "@saas/contracts";
 import type { ColumnType } from "kysely";
 
 export type Generated<T> = T extends ColumnType<infer S, infer I, infer U>
@@ -11,6 +11,17 @@ export type Generated<T> = T extends ColumnType<infer S, infer I, infer U>
   : ColumnType<T, T | undefined, T>;
 
 export type Timestamp = ColumnType<Date, Date | string, Date | string>;
+
+export interface IdentityInvitations {
+  created_at: Generated<Timestamp>;
+  email: string;
+  expires_at: Timestamp;
+  id: string;
+  invited_by: string;
+  role: InvitedRole;
+  tenant_id: string;
+  token_hash: string | null;
+}
 
 export interface IdentityMemberships {
   created_at: Generated<Timestamp>;
@@ -36,6 +47,7 @@ export interface IdentityUsers {
 }
 
 export interface DB {
+  identity_invitations: IdentityInvitations;
   identity_memberships: IdentityMemberships;
   identity_organizations: IdentityOrganizations;
   identity_users: IdentityUsers;

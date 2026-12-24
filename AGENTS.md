@@ -4,7 +4,7 @@ The best change is the smallest one that does what was asked: no option, layer o
 
 - Use what the library offers before writing a helper: a Nest, Kysely or Supabase option, then a `mantine-blocks` or `mantine-saas-kit` component with its own card and layout.
 - Answer a question with an answer. Propose new dependencies, features and renames in the reply, and wait for a yes.
-- Explain reasons in the reply, not in the code or the README, which holds bare setup instructions.
+- Explain reasons in the reply, not in the code or the README, which holds bare setup instructions. A setting that `.env.example` fills in needs no line there.
 - Commit and push only when asked. A message starts with a [gitmoji](https://gitmoji.dev) and a space.
 
 ## Checks
@@ -19,10 +19,11 @@ A change is done when `pnpm format`, `pnpm lint`, `pnpm typecheck` and `pnpm tes
 - A request is one transaction, opened by an interceptor. Query through `Database.tx()`, so the work joins it and row-level security applies.
 - A call to an outside service would hold that transaction and its connection open, so it goes in a job. Add it with `Outbox.add(database.tx(), …)`, carrying ids and the `tenantId`; an `@OnOutboxMessage()` handler runs it after the commit. Ask before adding a route that must make the call itself.
 - A job's handler starts with no transaction and no tenant: it opens one with `Database.asTenant`. It has 10 seconds, and runs again after a failure.
+- An email is a `Mailable` class in a `.mail.tsx` file, whose `render()` returns React Email's HTML. A job sends it with `Mailer.send`.
 - A route with `:organizationId` in its path runs as that tenant, for its members only. Read the organization with `@CurrentOrganization()`; membership and role are read again on every request.
 - `systemTransaction` bypasses row-level security and commits on its own, even when the request fails. Ask before adding a use.
 - Link accounts by `provider_subject`. An email can change hands.
-- A schema in `packages/contracts` defines each body and response, and its DTO class in the controller carries it to the OpenAPI document and the web client. Bodies are `z.strictObject`.
+- A schema in `packages/contracts` defines each body and response, and its DTO class in the controller carries it to the OpenAPI document and the web client. Bodies are `z.strictObject`. A type a schema describes is inferred from it and exported next to it, never written again.
 - `…Dto` names a class that only describes a body or a response. An injected class is named after what it is, and a swappable one is an abstract class that serves as its own token.
 
 ## Database

@@ -10,6 +10,7 @@ import { migrations } from "./migrations.ts";
 export interface TestApp {
 	database: TestDatabase;
 	identity: FakeIdentityProvider;
+	mail: InMemoryMailTransport;
 	nest: INestApplication;
 
 	request(
@@ -28,12 +29,14 @@ export interface TestApp {
 export async function createTestApp(): Promise<TestApp> {
 	const database = await createTestDatabase(migrations);
 	const identity = new FakeIdentityProvider();
+	const mail = new InMemoryMailTransport();
 
 	const app: INestApplication = await createApp({
 		database,
 		identityProvider: identity,
-		mail: { transport: new InMemoryMailTransport(), from: "no-reply@app.example" },
+		mail: { transport: mail, from: "no-reply@app.example" },
 		publicConfig: { supabaseUrl: "https://project.supabase.example", supabasePublishableKey: "publishable" },
+		webUrl: "https://app.example",
 	});
 
 	await app.listen(0);
@@ -43,6 +46,7 @@ export async function createTestApp(): Promise<TestApp> {
 	return {
 		database,
 		identity,
+		mail,
 		nest: app,
 		request: (path, { as, token = as && identity.tokenFor(as), method = "GET", body } = {}) =>
 			fetch(`${url}/api${path}`, {
