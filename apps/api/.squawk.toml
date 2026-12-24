@@ -1,0 +1,9 @@
+# Rules: https://squawkhq.com/docs/rules
+# To accept one finding, put `-- squawk-ignore <rule>` above the statement, with the reason.
+
+assume_in_transaction = true
+
+excluded_rules = [
+  "require-lock-timeout",
+  "require-statement-timeout",
+]

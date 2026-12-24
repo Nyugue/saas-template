@@ -1,0 +1,12 @@
+pre-commit:
+  jobs:
+    - name: lint
+      glob: "*.{js,mjs,cjs,ts,tsx,json,jsonc,css}"
+      run: node_modules/.bin/biome check --write --error-on-warnings --no-errors-on-unmatched --files-ignore-unknown=true {staged_files}
+      stage_fixed: true
+
+commit-msg:
+  jobs:
+    - name: gitmoji
+      run: head -n 1 {1} | LC_ALL=C grep -qE '^([^ -~]+ [^ ]|Merge |Revert |(fixup|squash|amend)! )'
+      fail_text: 'Start the message with a gitmoji and a space, such as "✨ Add invitations". The list: https://gitmoji.dev'

@@ -1,0 +1,49 @@
+import { type DynamicModule, Module } from "@nestjs/common";
+import { APP_FILTER, APP_GUARD, APP_INTERCEPTOR, APP_PIPE } from "@nestjs/core";
+import { DatabaseModule, type DatabaseModuleOptions, RequestTransactionInterceptor } from "@saas/core";
+import {
+	AuthenticationGuard,
+	CurrentUserInterceptor,
+	IdentityModule,
+	type IdentityProvider,
+	TenantInterceptor,
+} from "@saas/identity";
+import { LoggerModule } from "nestjs-pino";
+import { ZodSerializerInterceptor } from "nestjs-zod";
+import { ConfigController, PublicConfig } from "./config.controller.ts";
+import { ErrorFilter, ValidationPipe } from "./http.ts";
+import { loggerParams } from "./logger.ts";
+import { MeController } from "./me.controller.ts";
+import { OrganizationsController } from "./organizations.controller.ts";
+
+export interface AppOptions {
+	database: DatabaseModuleOptions;
+	identityProvider: IdentityProvider;
+	publicConfig: PublicConfig;
+	webRoot?: string | undefined;
+}
+
+@Module({})
+export class AppModule {
+	static register(options: AppOptions): DynamicModule {
+		return {
+			module: AppModule,
+			imports: [
+				LoggerModule.forRoot(loggerParams),
+				DatabaseModule.forRoot(options.database),
+				IdentityModule.forRoot(options.identityProvider),
+			],
+			controllers: [ConfigController, MeController, OrganizationsController],
+			providers: [
+				{ provide: PublicConfig, useValue: options.publicConfig },
+				{ provide: APP_GUARD, useExisting: AuthenticationGuard },
+				{ provide: APP_FILTER, useClass: ErrorFilter },
+				{ provide: APP_PIPE, useClass: ValidationPipe },
+				{ provide: APP_INTERCEPTOR, useExisting: RequestTransactionInterceptor },
+				{ provide: APP_INTERCEPTOR, useExisting: CurrentUserInterceptor },
+				{ provide: APP_INTERCEPTOR, useExisting: TenantInterceptor },
+				{ provide: APP_INTERCEPTOR, useClass: ZodSerializerInterceptor },
+			],
+		};
+	}
+}

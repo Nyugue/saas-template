@@ -1,0 +1,20 @@
+{
+	"$schema": "https://turborepo.dev/schema.json",
+	"extends": ["//"],
+	"tasks": {
+		"build": {
+			"inputs": ["$TURBO_EXTENDS$", "!openapi.json"]
+		},
+		"api:generate": {
+			"dependsOn": ["build"],
+			"inputs": ["$TURBO_DEFAULT$", "!openapi.json", "!src/**/*.test.ts"],
+			"outputs": ["openapi.json"]
+		},
+		"dev": {
+			"dependsOn": ["build"]
+		},
+		"start": {
+			"dependsOn": ["build", "@saas/web#build"]
+		}
+	}
+}

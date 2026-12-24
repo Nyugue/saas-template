@@ -1,0 +1,13 @@
+{
+	"$schema": "https://unpkg.com/knip@6/schema.json",
+	"ignore": ["**/*.generated.ts"],
+	"workspaces": {
+		"apps/api": {
+			"entry": ["src/{main,migrate,db-bootstrap,generate-openapi}.ts"],
+			"ignoreDependencies": ["pino-pretty"]
+		},
+		"packages/*": {
+			"entry": ["src/{index,testing}.ts"]
+		}
+	}
+}

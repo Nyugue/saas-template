@@ -1,0 +1,44 @@
+# saas-template
+
+The best change is the smallest one that does what was asked: no option, layer or helper before a second caller needs it.
+
+- Use what the library offers before writing a helper: a Nest, Kysely or Supabase option, then a `mantine-blocks` or `mantine-saas-kit` component with its own card and layout.
+- Answer a question with an answer. Propose new dependencies, features and renames in the reply, and wait for a yes.
+- Explain reasons in the reply, not in the code or the README, which holds bare setup instructions.
+- Commit and push only when asked. A message starts with a [gitmoji](https://gitmoji.dev) and a space.
+
+## Checks
+
+A change is done when `pnpm format`, `pnpm lint`, `pnpm typecheck` and `pnpm test` pass. Tests need Docker running.
+
+- Packages import each other's `dist`. Run checks from the root, where Turborepo rebuilds it: `vitest` alone inside a package tests the last build of the others.
+- After changing a route or a contract, run `pnpm api:generate`. After changing a migration, run `pnpm db:types`. Commit what they write, and change it only through them.
+
+## Requests
+
+- A request is one transaction, opened by an interceptor. Query through `Database.tx()`, so the work joins it and row-level security applies.
+- A call to an outside service would hold that transaction and its connection open. Ask before adding a route that needs one.
+- A route with `:organizationId` in its path runs as that tenant, for its members only. Read the organization with `@CurrentOrganization()`; membership and role are read again on every request.
+- `systemTransaction` bypasses row-level security and commits on its own, even when the request fails. Ask before adding a use.
+- Link accounts by `provider_subject`. An email can change hands.
+- A schema in `packages/contracts` defines each body and response, and its DTO class in the controller carries it to the OpenAPI document and the web client. Bodies are `z.strictObject`.
+- `…Dto` names a class that only describes a body or a response. An injected class is named after what it is, and a swappable one is an abstract class that serves as its own token.
+
+## Database
+
+- A tenant's table has `tenant_id uuid NOT NULL`, row-level security enabled and forced, a policy on `app.tenant_id`, and `tenant_id` in its unique indexes and in its foreign keys to other tenant tables. `schema.test.ts` names what is missing.
+- The app creates IDs, with `randomUUIDv7()`.
+- Migrations are raw SQL, named `<14-digit timestamp>_<package>_<description>`. Once released, one is frozen: add another.
+- They run when the container starts, while the previous version still serves, so each must suit both versions. Build an index on an existing table with `CREATE INDEX CONCURRENTLY IF NOT EXISTS`, alone in a migration with `transaction: false`.
+
+## Tests
+
+Test what would be a disaster if it broke unnoticed: tenancy, authentication, the rules every route follows, migrations, and the main web flow. Use a real Postgres through `createTestDatabase`. Check the rest by running it.
+
+## Style
+
+Biome checks neither of the first two.
+
+- Code speaks for itself. A comment is one line, where the code would look wrong without it.
+- A blank line separates steps: before and after a block or a call that spans several lines, before `return`, after a run of declarations, between unrelated `await`s. A schema and its inferred type stay together, as do one-line calls of the same kind.
+- Handle missing and failed cases first and return early, in components too: a ternary picks a value, an `if` picks what to render.

@@ -1,0 +1,5 @@
+* text=auto eol=lf
+pnpm-lock.yaml linguist-generated
+apps/api/openapi.json linguist-generated
+apps/web/src/api/schema.d.ts linguist-generated
+packages/*/src/tables.generated.ts linguist-generated

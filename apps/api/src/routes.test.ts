@@ -1,0 +1,113 @@
+import { Body, Controller, Post } from "@nestjs/common";
+import { DiscoveryService } from "@nestjs/core";
+import { errorSchema } from "@saas/contracts";
+import { ZodSerializerDto } from "nestjs-zod";
+import { afterAll, beforeAll, expect, test } from "vitest";
+import { ErrorDto } from "./http.ts";
+import { createTestApp, type Route, routesOf, type TestApp } from "./testing.ts";
+
+const PUBLIC_ROUTES = ["GET /config"];
+
+const SERIALIZER = ZodSerializerDto(ErrorDto).KEY;
+const CLIENT_INPUT: Record<string, string> = { 3: "body", 4: "query", 5: "param" };
+
+function hasResponseSchema(route: Route): boolean {
+	return Reflect.getMetadata(SERIALIZER, route.controller.prototype[route.handlerName]) !== undefined;
+}
+
+function inputsWithoutSchema(route: Route): string[] {
+	const args: Record<string, { index: number }> =
+		Reflect.getMetadata("__routeArguments__", route.controller, route.handlerName) ?? {};
+	const types: { schema?: unknown }[] =
+		Reflect.getMetadata("design:paramtypes", route.controller.prototype, route.handlerName) ?? [];
+
+	return Object.entries(args).flatMap(([key, { index }]) => {
+		const kind = CLIENT_INPUT[key.split(":")[0] ?? ""];
+
+		return kind && !types[index]?.schema ? [`${route.name} (${kind})`] : [];
+	});
+}
+
+@Controller("careless")
+class CarelessController {
+	@Post()
+	create(@Body() body: object) {
+		return body;
+	}
+}
+
+let app: TestApp;
+let routes: Route[];
+
+beforeAll(async () => {
+	app = await createTestApp();
+
+	routes = app.nest
+		.get(DiscoveryService)
+		.getControllers()
+		.flatMap(({ metatype }) => routesOf(metatype as Route["controller"]));
+});
+
+afterAll(() => app.close());
+
+test("the two rules below catch a route that breaks them", () => {
+	const [careless] = routesOf(CarelessController);
+
+	expect(careless).toMatchObject({ name: "POST /careless" });
+
+	expect(hasResponseSchema(careless as Route)).toBe(false);
+	expect(inputsWithoutSchema(careless as Route)).toEqual(["POST /careless (body)"]);
+});
+
+test("every route sends its response through a schema, so no other column leaves", () => {
+	expect(routes.length).toBeGreaterThan(0);
+	expect(routes.filter((route) => !hasResponseSchema(route)).map((route) => route.name)).toEqual([]);
+});
+
+test("every body, query and path parameter is declared with a schema", () => {
+	expect(routes.flatMap(inputsWithoutSchema)).toEqual([]);
+});
+
+test("every route needs an access token, except the ones listed here", async () => {
+	const open: string[] = [];
+
+	for (const route of routes) {
+		const response = await app.request(route.path.replace(/:\w+/g, "x"), { method: route.method });
+
+		if (response.status !== 401) {
+			open.push(route.name);
+		}
+	}
+
+	expect(open.sort()).toEqual(PUBLIC_ROUTES);
+});
+
+test("every failure has the same shape, and says nothing of the server's insides", async () => {
+	const ada = { subject: "provider-ada", email: "ada@example.com" };
+
+	const failures = {
+		401: await app.request("/me"),
+		404: await app.request("/nowhere", { as: ada }),
+		400: await app.request("/me", { as: ada, method: "PATCH", body: { name: "", admin: true } }),
+		413: await app.request("/me", { as: ada, method: "PATCH", body: { name: "x".repeat(200_000) } }),
+		503: await app.request("/me", { token: app.identity.unavailableToken }),
+	};
+
+	for (const [status, response] of Object.entries(failures)) {
+		expect(response.status).toBe(Number(status));
+		expect(response.headers.get("content-type")).toMatch("application/problem+json");
+
+		expect(errorSchema.strict().parse(await response.clone().json())).toMatchObject({ status: Number(status) });
+	}
+
+	expect(errorSchema.parse(await failures[400].json()).errors).toEqual([
+		expect.objectContaining({ path: "name", type: "too_small" }),
+		expect.objectContaining({ type: "unrecognized_keys", message: expect.stringContaining("admin") }),
+	]);
+
+	expect(await failures[503].json()).toEqual({
+		type: "service_unavailable",
+		status: 503,
+		title: "Service Unavailable",
+	});
+});

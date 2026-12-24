@@ -1,0 +1,35 @@
+{
+	"name": "@saas/core",
+	"version": "0.0.0",
+	"private": true,
+	"license": "MIT",
+	"type": "module",
+	"exports": {
+		".": "./dist/index.js",
+		"./testing": "./dist/testing.js"
+	},
+	"scripts": {
+		"build": "tsc -p tsconfig.build.json",
+		"typecheck": "tsc --noEmit",
+		"test": "vitest run"
+	},
+	"dependencies": {
+		"@nestjs-cls/transactional": "^4.0.4",
+		"@nestjs-cls/transactional-adapter-kysely": "^2.0.4",
+		"@nestjs/common": "catalog:",
+		"@nestjs/core": "catalog:",
+		"kysely": "catalog:",
+		"nestjs-cls": "^7.1.0",
+		"pg": "catalog:",
+		"reflect-metadata": "catalog:",
+		"rxjs": "catalog:",
+		"zod": "catalog:"
+	},
+	"devDependencies": {
+		"@types/node": "catalog:",
+		"@types/pg": "catalog:",
+		"typescript": "catalog:",
+		"vitest": "catalog:",
+		"@nestjs/testing": "catalog:"
+	}
+}

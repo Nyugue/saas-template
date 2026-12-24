@@ -1,0 +1,41 @@
+packages:
+  - apps/*
+  - packages/*
+
+catalog:
+  "@nestjs/common": ^12.7.4
+  "@nestjs/core": ^12.7.4
+  "@nestjs/testing": ^12.7.4
+  reflect-metadata: ^0.2.2
+  rxjs: ^7.8.0
+  "@types/node": ^26.0.0
+  "@types/pg": ^8.0.0
+  kysely: ^0.29.10
+  pg: ^8.23.1
+  typescript: ^7.1.2
+  vitest: ^5.1.2
+  zod: ^4.6.7
+
+overrides:
+  "nestjs-zod>@nestjs/common:peer": ^10.0.0 || ^11.0.0 || ^12.0.0
+  "nestjs-zod>@nestjs/swagger:peer": ^7.4.2 || ^8.0.0 || ^11.0.0 || ^12.0.0
+  "@nestjs/swagger>typescript:peer": ^5.5.0 || ^6.0.0 || ^7.0.0
+  "nuqs>react-router-dom:peer": ^5 || ^6 || ^7 || ^8
+
+packageExtensions:
+  kysely-codegen:
+    dependencies:
+      typescript: ^5.9.0
+
+allowBuilds:
+  "@scarf/scarf": false
+  lefthook: true
+
+trustPolicy: no-downgrade
+trustPolicyExclude:
+  - undici-types@6.21.0
+
+minimumReleaseAge: 1440
+minimumReleaseAgeExclude:
+  - mantine-blocks
+  - mantine-saas-kit

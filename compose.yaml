@@ -1,0 +1,53 @@
+services:
+  postgres:
+    image: postgres:19
+    command: postgres -c shared_preload_libraries=pg_stat_statements -c track_io_timing=on
+    environment:
+      POSTGRES_PASSWORD: postgres
+    ports:
+      - "127.0.0.1:5432:5432"
+    volumes:
+      - postgres-data:/var/lib/postgresql
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres"]
+      interval: 2s
+      timeout: 5s
+      retries: 15
+
+  pooler:
+    image: edoburu/pgbouncer:v1.26.1-p1
+    depends_on:
+      postgres:
+        condition: service_healthy
+    ports:
+      - "127.0.0.1:6432:6432"
+    configs:
+      - source: pooler
+        target: /etc/pgbouncer/pgbouncer.ini
+      - source: pooler-users
+        target: /etc/pgbouncer/userlist.txt
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -h 127.0.0.1 -p 6432"]
+      interval: 2s
+      timeout: 5s
+      retries: 15
+
+configs:
+  pooler:
+    content: |
+      [databases]
+      * = host=postgres
+      [pgbouncer]
+      listen_addr = 0.0.0.0
+      listen_port = 6432
+      auth_type = scram-sha-256
+      auth_file = /etc/pgbouncer/userlist.txt
+      pool_mode = transaction
+      default_pool_size = 1
+      server_idle_timeout = 1
+  pooler-users:
+    content: |
+      "app" "app"
+
+volumes:
+  postgres-data:

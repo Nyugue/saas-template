@@ -1,0 +1,96 @@
+{
+	"$schema": "https://biomejs.dev/schemas/2.6.11/schema.json",
+	"vcs": {
+		"enabled": true,
+		"clientKind": "git",
+		"useIgnoreFile": true
+	},
+	"files": {
+		"includes": ["**", "!apps/api/openapi.json", "!apps/web/src/api/schema.d.ts", "!packages/*/src/tables.generated.ts"]
+	},
+	"formatter": {
+		"enabled": true,
+		"indentStyle": "tab",
+		"lineWidth": 120
+	},
+	"linter": {
+		"enabled": true,
+		"domains": {
+			"test": "recommended",
+			"project": "recommended",
+			"turborepo": "recommended"
+		},
+		"rules": {
+			"preset": "recommended",
+			"complexity": {
+				"noStaticOnlyClass": "off"
+			},
+			"correctness": {
+				"noUndeclaredDependencies": "error",
+				"noPrivateImports": "error"
+			},
+			"suspicious": {
+				"noImportCycles": "error",
+				"noFocusedTests": "error",
+				"noSkippedTests": "error",
+				"noExplicitAny": "error",
+				"noUnusedExpressions": "error"
+			},
+			"nursery": {
+				"noFloatingPromises": "error",
+				"noMisusedPromises": "error",
+				"useExhaustiveSwitchCases": "error"
+			},
+			"style": {
+				"useBlockStatements": { "level": "error", "fix": "safe" },
+				"useImportType": "off",
+				"noRestrictedImports": {
+					"level": "error",
+					"options": {
+						"patterns": [
+							{
+								"group": ["@saas/*/**", "!@saas/*/testing", "**/packages/*/**", "**/apps/*/**"],
+								"message": "Import a package through its public exports only."
+							}
+						]
+					}
+				}
+			}
+		}
+	},
+	"overrides": [
+		{
+			"includes": ["**/migrations/**"],
+			"linter": {
+				"rules": {
+					"style": {
+						"noRestrictedImports": {
+							"level": "error",
+							"options": {
+								"patterns": [
+									{
+										"group": ["**", "!kysely", "!@saas/core"],
+										"message": "A migration is frozen once it has run: it must not depend on code that changes, such as the table types."
+									}
+								]
+							}
+						}
+					}
+				}
+			}
+		}
+	],
+	"javascript": {
+		"parser": {
+			"unsafeParameterDecoratorsEnabled": true
+		}
+	},
+	"assist": {
+		"enabled": true,
+		"actions": {
+			"source": {
+				"organizeImports": "on"
+			}
+		}
+	}
+}

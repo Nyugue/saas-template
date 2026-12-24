@@ -1,0 +1,11 @@
+{
+	"$schema": "https://turborepo.dev/schema.json",
+	"extends": ["//"],
+	"tasks": {
+		"api:generate": {
+			"dependsOn": ["@saas/api#api:generate"],
+			"inputs": ["package.json"],
+			"outputs": ["src/api/schema.d.ts"]
+		}
+	}
+}

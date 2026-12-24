@@ -1,0 +1,15 @@
+import { writeFile } from "node:fs/promises";
+import { createApp, createOpenApiDocument } from "./app.ts";
+
+const app = await createApp({
+	database: { appUrl: "postgres://localhost/unused", systemUrl: "postgres://localhost/unused" },
+	identityProvider: { verifyAccessToken: () => Promise.reject(new Error("unused")) },
+	publicConfig: { supabaseUrl: "https://unused.example", supabasePublishableKey: "unused" },
+});
+
+await writeFile(
+	new URL("../openapi.json", import.meta.url),
+	`${JSON.stringify(createOpenApiDocument(app), null, "\t")}\n`,
+);
+
+await app.close();
