@@ -1,4 +1,5 @@
 export { bootstrapEnvSchema, databaseEnvSchema, migrationEnvSchema, parseEnv } from "./config.ts";
+export { coreMigrations } from "./core-migrations.ts";
 export {
 	Database,
 	DatabaseModule,

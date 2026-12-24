@@ -3,6 +3,7 @@ import { randomUUID } from "node:crypto";
 import { Test } from "@nestjs/testing";
 import { sql } from "kysely";
 import { afterAll, beforeAll, expect, test } from "vitest";
+import { coreMigrations } from "./core-migrations.ts";
 import { Database, DatabaseModule } from "./database.module.ts";
 import { createTestDatabase, type TestDatabase } from "./testing.ts";
 
@@ -11,7 +12,7 @@ let database: Database;
 let close: () => Promise<unknown>;
 
 beforeAll(async () => {
-	testDatabase = await createTestDatabase();
+	testDatabase = await createTestDatabase([coreMigrations]);
 
 	const pooler = new URL(process.env.DATABASE_POOLER_URL ?? "postgres://app:app@localhost:6432");
 

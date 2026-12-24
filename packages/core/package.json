@@ -18,6 +18,7 @@
 		"@nestjs-cls/transactional-adapter-kysely": "^2.0.4",
 		"@nestjs/common": "catalog:",
 		"@nestjs/core": "catalog:",
+		"@nestjs/outbox": "^1.0.1",
 		"kysely": "catalog:",
 		"nestjs-cls": "^7.1.0",
 		"pg": "catalog:",
@@ -26,10 +27,10 @@
 		"zod": "catalog:"
 	},
 	"devDependencies": {
+		"@nestjs/testing": "catalog:",
 		"@types/node": "catalog:",
 		"@types/pg": "catalog:",
 		"typescript": "catalog:",
-		"vitest": "catalog:",
-		"@nestjs/testing": "catalog:"
+		"vitest": "catalog:"
 	}
 }

@@ -1,16 +1,31 @@
 import "reflect-metadata";
+import { Injectable } from "@nestjs/common";
+import { OnOutboxMessage, Outbox } from "@nestjs/outbox";
 import { Test } from "@nestjs/testing";
 import { type Kysely, sql } from "kysely";
-import { afterAll, beforeAll, expect, test } from "vitest";
+import { afterAll, beforeAll, expect, test, vi } from "vitest";
+import { coreMigrations } from "./core-migrations.ts";
 import { Database, DatabaseModule } from "./database.module.ts";
 import { createTestDatabase, type TestDatabase } from "./testing.ts";
 
 let testDatabase: TestDatabase;
 let close: () => Promise<unknown>;
 let database: Database;
+let outbox: Outbox;
+
+const greeted: string[] = [];
+
+@Injectable()
+class Greeter {
+	@OnOutboxMessage("test.greet", { consumer: "greeter" })
+	async greet({ name }: { name: string }) {
+		greeted.push(name);
+	}
+}
 
 beforeAll(async () => {
 	testDatabase = await createTestDatabase([
+		coreMigrations,
 		{
 			"20260101000000_test_notes": {
 				up: async (db) => {
@@ -24,12 +39,17 @@ beforeAll(async () => {
 		},
 	]);
 
-	const module = await Test.createTestingModule({ imports: [DatabaseModule.forRoot(testDatabase)] }).compile();
+	const module = await Test.createTestingModule({
+		imports: [DatabaseModule.forRoot(testDatabase)],
+		providers: [Greeter],
+	}).compile();
+
 	const app = await module.init();
 
 	close = () => app.close();
 
 	database = module.get(Database);
+	outbox = module.get(Outbox);
 });
 
 afterAll(async () => {
@@ -96,4 +116,30 @@ test("the tenant holds for its work only, inside a transaction that goes on", as
 	});
 
 	expect(seen).toEqual([["acme task"], ["globex task"], ["acme task"], []]);
+});
+
+const greet = async (name: string) => outbox.add(database.tx(), { topic: "test.greet", payload: { name } });
+
+test("a job runs once its transaction commits, and never when it rolls back", async () => {
+	await expect(
+		database.transaction(async () => {
+			await greet("undone");
+
+			throw new Error("stop");
+		}),
+	).rejects.toThrow("stop");
+
+	await database.transaction(() => greet("ada"));
+
+	await vi.waitFor(() => expect(greeted).toEqual(["ada"]), { timeout: 5000 });
+});
+
+test("the application role adds jobs, but reads, changes and deletes none", async () => {
+	for (const query of [
+		sql`SELECT payload FROM nest_outbox.messages`,
+		sql`UPDATE nest_outbox.messages SET payload = '{}'`,
+		sql`DELETE FROM nest_outbox.messages`,
+	]) {
+		await expect(database.transaction(() => query.execute(database.tx()))).rejects.toThrow(/permission denied/);
+	}
 });

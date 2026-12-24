@@ -8,6 +8,8 @@ import {
 	type NestInterceptor,
 	type OnApplicationShutdown,
 } from "@nestjs/common";
+import { OutboxModule, OutboxStorage } from "@nestjs/outbox";
+import { fromKysely, PostgresOutboxStore } from "@nestjs/outbox/postgres";
 import { ClsPluginTransactional, InjectTransactionHost, TransactionHost } from "@nestjs-cls/transactional";
 import { TransactionalAdapterKysely } from "@nestjs-cls/transactional-adapter-kysely";
 import { type Kysely, sql } from "kysely";
@@ -107,6 +109,8 @@ export class DatabaseModule {
 			module: DatabaseModule,
 			global: true,
 			imports: [
+				connections,
+				OutboxModule.forRoot(),
 				ClsModule.forRoot({
 					global: true,
 					plugins: [
@@ -122,7 +126,16 @@ export class DatabaseModule {
 					],
 				}),
 			],
-			providers: [Database, RequestTransactionInterceptor],
+			providers: [
+				Database,
+				RequestTransactionInterceptor,
+				{
+					provide: PostgresOutboxStore,
+					inject: [SYSTEM_CONNECTION, OutboxStorage],
+					useFactory: (system: Kysely<unknown>, storage: OutboxStorage) =>
+						new PostgresOutboxStore({ executor: fromKysely(system), migrate: false }, storage),
+				},
+			],
 			exports: [Database, RequestTransactionInterceptor],
 		};
 	}

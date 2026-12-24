@@ -17,7 +17,8 @@ A change is done when `pnpm format`, `pnpm lint`, `pnpm typecheck` and `pnpm tes
 ## Requests
 
 - A request is one transaction, opened by an interceptor. Query through `Database.tx()`, so the work joins it and row-level security applies.
-- A call to an outside service would hold that transaction and its connection open. Ask before adding a route that needs one.
+- A call to an outside service would hold that transaction and its connection open, so it goes in a job. Add it with `Outbox.add(database.tx(), …)`, carrying ids and the `tenantId`; an `@OnOutboxMessage()` handler runs it after the commit. Ask before adding a route that must make the call itself.
+- A job's handler starts with no transaction and no tenant: it opens one with `Database.asTenant`. It has 10 seconds, and runs again after a failure.
 - A route with `:organizationId` in its path runs as that tenant, for its members only. Read the organization with `@CurrentOrganization()`; membership and role are read again on every request.
 - `systemTransaction` bypasses row-level security and commits on its own, even when the request fails. Ask before adding a use.
 - Link accounts by `provider_subject`. An email can change hands.

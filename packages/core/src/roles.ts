@@ -71,6 +71,15 @@ export async function bootstrapRoles(options: BootstrapRolesOptions): Promise<vo
 			await sql`${defaults} IN SCHEMA public GRANT USAGE ON SEQUENCES TO ${users}`.execute(trx);
 			await sql`${defaults} REVOKE EXECUTE ON FUNCTIONS FROM PUBLIC`.execute(trx);
 			await sql`${defaults} IN SCHEMA public GRANT EXECUTE ON FUNCTIONS TO ${users}`.execute(trx);
+
+			const outbox = sql.id("nest_outbox");
+
+			await sql`CREATE SCHEMA IF NOT EXISTS ${outbox}`.execute(trx);
+			await sql`GRANT USAGE ON SCHEMA ${outbox} TO ${users}`.execute(trx);
+			await sql`${defaults} IN SCHEMA ${outbox} GRANT INSERT ON TABLES TO ${users}`.execute(trx);
+			await sql`${defaults} IN SCHEMA ${outbox} GRANT SELECT, UPDATE, DELETE ON TABLES TO ${system.id}`.execute(trx);
+			await sql`GRANT INSERT ON ALL TABLES IN SCHEMA ${outbox} TO ${users}`.execute(trx);
+			await sql`GRANT SELECT, UPDATE, DELETE ON ALL TABLES IN SCHEMA ${outbox} TO ${system.id}`.execute(trx);
 		});
 	} finally {
 		await asMigrator.destroy();
