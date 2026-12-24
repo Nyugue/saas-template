@@ -1,5 +1,6 @@
 import { type INestApplication, RequestMethod } from "@nestjs/common";
 import { MetadataScanner } from "@nestjs/core";
+import { InMemoryMailTransport } from "@nestjs/mail";
 import { createTestDatabase, type TestDatabase } from "@saas/core/testing";
 import type { Identity } from "@saas/identity";
 import { FakeIdentityProvider } from "@saas/identity/testing";
@@ -31,6 +32,7 @@ export async function createTestApp(): Promise<TestApp> {
 	const app: INestApplication = await createApp({
 		database,
 		identityProvider: identity,
+		mail: { transport: new InMemoryMailTransport(), from: "no-reply@app.example" },
 		publicConfig: { supabaseUrl: "https://project.supabase.example", supabasePublishableKey: "publishable" },
 	});
 

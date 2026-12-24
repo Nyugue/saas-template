@@ -1,5 +1,6 @@
 import { type DynamicModule, Module } from "@nestjs/common";
 import { APP_FILTER, APP_GUARD, APP_INTERCEPTOR, APP_PIPE } from "@nestjs/core";
+import { MailModule, type MailModuleRootOptions } from "@nestjs/mail";
 import { DatabaseModule, type DatabaseModuleOptions, RequestTransactionInterceptor } from "@saas/core";
 import {
 	AuthenticationGuard,
@@ -19,6 +20,7 @@ import { OrganizationsController } from "./organizations.controller.ts";
 export interface AppOptions {
 	database: DatabaseModuleOptions;
 	identityProvider: IdentityProvider;
+	mail: MailModuleRootOptions;
 	publicConfig: PublicConfig;
 	webRoot?: string | undefined;
 }
@@ -32,6 +34,7 @@ export class AppModule {
 				LoggerModule.forRoot(loggerParams),
 				DatabaseModule.forRoot(options.database),
 				IdentityModule.forRoot(options.identityProvider),
+				MailModule.forRoot({ ...options.mail, retry: false }),
 			],
 			controllers: [ConfigController, MeController, OrganizationsController],
 			providers: [

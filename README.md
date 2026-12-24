@@ -9,7 +9,7 @@ You need Node 26, pnpm and Docker.
 ```bash
 pnpm install
 cp .env.example .env
-pnpm db:up         # Postgres, through Compose
+pnpm db:up         # Postgres and a mail catcher, through Compose
 pnpm db:bootstrap  # creates the three database roles
 pnpm db:migrate
 pnpm test
