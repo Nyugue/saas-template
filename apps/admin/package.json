@@ -10,7 +10,7 @@
 		"typecheck": "tsc --noEmit"
 	},
 	"dependencies": {
-		"@mantine/core": "10.0.0-alpha.0",
+		"@mantine/core": "10.0.0-alpha.1",
 		"@mantine/hooks": "10.0.0-alpha.0",
 		"@saas/contracts": "workspace:*",
 		"@supabase/supabase-js": "^2.121.0",
