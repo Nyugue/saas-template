@@ -2,7 +2,7 @@ import { Body, Controller, Post } from "@nestjs/common";
 import { DiscoveryService } from "@nestjs/core";
 import { errorSchema } from "@saas/contracts";
 import { createDatabase } from "@saas/core";
-import { addPlatformAdmin, type IdentityTables } from "@saas/identity";
+import { addPlatformAdmin, Can, type IdentityTables } from "@saas/identity";
 import { ZodSerializerDto } from "nestjs-zod";
 import { afterAll, beforeAll, expect, test } from "vitest";
 import { ErrorDto } from "./http.ts";
@@ -68,6 +68,15 @@ test("every route sends its response through a schema, so no other column leaves
 
 test("every body, query and path parameter is declared with a schema", () => {
 	expect(routes.flatMap(inputsWithoutSchema)).toEqual([]);
+});
+
+test("every route of an organization declares what it does there, so the member's role is checked", () => {
+	const undeclared = routes.filter(
+		({ path, controller, handlerName }) =>
+			path.includes(":organizationId") && !Reflect.getMetadata(Can.KEY, controller.prototype[handlerName]),
+	);
+
+	expect(undeclared.map((route) => route.name)).toEqual([]);
 });
 
 test("every route needs an access token, except the ones listed here", async () => {

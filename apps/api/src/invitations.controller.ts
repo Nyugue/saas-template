@@ -1,4 +1,4 @@
-import { Body, Controller, Delete, ForbiddenException, Get, HttpCode, Param, Post } from "@nestjs/common";
+import { Body, Controller, Delete, Get, HttpCode, Param, Post } from "@nestjs/common";
 import { ApiParam } from "@nestjs/swagger";
 import {
 	createInvitationsSchema,
@@ -8,7 +8,7 @@ import {
 	type Organization,
 	receivedInvitationSchema,
 } from "@saas/contracts";
-import { CurrentOrganization, CurrentUser, InvitationsService, type UserRow } from "@saas/identity";
+import { Can, CurrentOrganization, CurrentUser, InvitationsService, type UserRow } from "@saas/identity";
 import { createZodDto, ZodResponse } from "nestjs-zod";
 import { z } from "zod";
 import { OrganizationDto } from "./organizations.controller.ts";
@@ -20,18 +20,12 @@ class InvitationLinkDto extends createZodDto(invitationLinkSchema) {}
 class ReceivedInvitationDto extends createZodDto(receivedInvitationSchema) {}
 class InvitationParamsDto extends createZodDto(z.object({ organizationId: z.uuid(), invitationId: z.uuid() })) {}
 
-// TODO: declare the roles on each route once the roles step lands
-function authorize({ role }: Organization) {
-	if (role === "member") {
-		throw new ForbiddenException("Your role does not let you manage invitations");
-	}
-}
-
 @Controller()
 export class InvitationsController {
 	constructor(private readonly invitations: InvitationsService) {}
 
 	@Get("organizations/:organizationId/invitations")
+	@Can(["read", "Invitation"])
 	@ApiParam({ name: "organizationId", format: "uuid" })
 	@ZodResponse({ status: 200, type: InvitationListDto })
 	async list(@CurrentOrganization() organization: Organization) {
@@ -39,6 +33,7 @@ export class InvitationsController {
 	}
 
 	@Post("organizations/:organizationId/invitations")
+	@Can(["create", "Invitation"])
 	@ApiParam({ name: "organizationId", format: "uuid" })
 	@ZodResponse({ status: 201, type: InvitationListDto })
 	async create(
@@ -46,16 +41,13 @@ export class InvitationsController {
 		@CurrentUser() user: UserRow,
 		@Body() body: CreateInvitationsDto,
 	) {
-		authorize(organization);
-
 		return { data: await this.invitations.create(organization.id, user.id, body) };
 	}
 
 	@Delete("organizations/:organizationId/invitations/:invitationId")
+	@Can(["delete", "Invitation"])
 	@ZodResponse({ status: 200, type: InvitationDto })
 	revoke(@CurrentOrganization() organization: Organization, @Param() { invitationId }: InvitationParamsDto) {
-		authorize(organization);
-
 		return this.invitations.revoke(organization.id, invitationId);
 	}
 

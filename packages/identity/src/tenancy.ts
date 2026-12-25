@@ -2,12 +2,14 @@ import {
 	type CallHandler,
 	createParamDecorator,
 	type ExecutionContext,
+	ForbiddenException,
 	Injectable,
 	type NestInterceptor,
 	NotFoundException,
 	UnauthorizedException,
 } from "@nestjs/common";
-import type { Organization } from "@saas/contracts";
+import { Reflector } from "@nestjs/core";
+import { type Ability, abilityFor, type Check, type Organization, type Permission, refusal } from "@saas/contracts";
 import { Database } from "@saas/core";
 import { from, lastValueFrom, type Observable } from "rxjs";
 import { z } from "zod";
@@ -17,6 +19,17 @@ import { OrganizationsService } from "./organizations.service.ts";
 interface TenantRequest extends AuthenticatedRequest {
 	params: Record<string, string | undefined>;
 	organization?: Organization;
+	ability?: Ability;
+}
+
+export const Can = Reflector.createDecorator<Permission>();
+
+export function authorize(ability: Ability, ...check: Check) {
+	const reason = refusal(ability, ...check);
+
+	if (reason) {
+		throw new ForbiddenException(reason);
+	}
 }
 
 @Injectable()
@@ -24,6 +37,7 @@ export class TenantInterceptor implements NestInterceptor {
 	constructor(
 		private readonly database: Database,
 		private readonly organizations: OrganizationsService,
+		private readonly reflector: Reflector,
 	) {}
 
 	async intercept(context: ExecutionContext, next: CallHandler): Promise<Observable<unknown>> {
@@ -47,7 +61,16 @@ export class TenantInterceptor implements NestInterceptor {
 			throw new NotFoundException();
 		}
 
+		const check = this.reflector.get(Can, context.getHandler());
+
+		if (!check) {
+			throw new Error(`${context.getClass().name}.${context.getHandler().name} needs @Can()`);
+		}
+
 		request.organization = organization;
+		request.ability = abilityFor({ id: request.user.id, role: organization.role });
+
+		authorize(request.ability, ...check);
 
 		return from(
 			this.database.asTenant(organization.id, () => lastValueFrom(next.handle(), { defaultValue: undefined })),
@@ -63,4 +86,14 @@ export const CurrentOrganization = createParamDecorator((_data: unknown, context
 	}
 
 	return organization;
+});
+
+export const CurrentAbility = createParamDecorator((_data: unknown, context: ExecutionContext) => {
+	const { ability } = context.switchToHttp().getRequest<TenantRequest>();
+
+	if (!ability) {
+		throw new Error("@CurrentAbility() needs a route with an :organizationId");
+	}
+
+	return ability;
 });

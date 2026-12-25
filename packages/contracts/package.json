@@ -12,6 +12,7 @@
 		"typecheck": "tsc --noEmit"
 	},
 	"dependencies": {
+		"@casl/ability": "^7.1.4",
 		"zod": "catalog:"
 	},
 	"devDependencies": {

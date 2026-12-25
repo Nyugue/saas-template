@@ -6,7 +6,7 @@ import {
 	organizationListSchema,
 	organizationSchema,
 } from "@saas/contracts";
-import { CurrentOrganization, CurrentUser, OrganizationsService, type UserRow } from "@saas/identity";
+import { Can, CurrentOrganization, CurrentUser, OrganizationsService, type UserRow } from "@saas/identity";
 import { createZodDto, ZodResponse } from "nestjs-zod";
 
 export class OrganizationDto extends createZodDto(organizationSchema) {}
@@ -31,6 +31,7 @@ export class OrganizationsController {
 	}
 
 	@Get(":organizationId")
+	@Can(["read", "Organization"])
 	@ApiParam({ name: "organizationId", format: "uuid" })
 	@ZodResponse({ status: 200, type: OrganizationDto })
 	get(@CurrentOrganization() organization: Organization) {

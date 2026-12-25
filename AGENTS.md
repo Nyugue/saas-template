@@ -21,6 +21,7 @@ A change is done when `pnpm format`, `pnpm lint`, `pnpm typecheck` and `pnpm tes
 - A job's handler starts with no transaction and no tenant: it opens one with `Database.asTenant`. It has 10 seconds, and runs again after a failure.
 - An email is a `Mailable` class in a `.mail.tsx` file, whose `render()` returns React Email's HTML. A job sends it with `Mailer.send`.
 - A route with `:organizationId` in its path runs as that tenant, for its members only. Read the organization with `@CurrentOrganization()`; membership and role are read again on every request.
+- Such a route declares `@Can([action, subject])`, from the rules in `packages/contracts/src/permissions.ts`. Where a rule has conditions, the handler checks the loaded row with `authorize`.
 - A controller with `@PlatformAdminOnly()` reads every tenant's rows, in a read-only `systemTransaction`, for the accounts in `identity_platform_admins`.
 - `systemTransaction` bypasses row-level security and commits on its own, even when the request fails. Ask before adding a use.
 - Link accounts by `provider_subject`. An email can change hands.

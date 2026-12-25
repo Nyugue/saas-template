@@ -19,5 +19,5 @@ export {
 } from "./platform-admin.ts";
 export { SupabaseIdentityProvider, supabaseEnvSchema } from "./supabase-identity-provider.ts";
 export type { IdentityTables, UserRow } from "./tables.ts";
-export { CurrentOrganization, TenantInterceptor } from "./tenancy.ts";
+export { authorize, Can, CurrentAbility, CurrentOrganization, TenantInterceptor } from "./tenancy.ts";
 export { UsersService } from "./users.service.ts";
