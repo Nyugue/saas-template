@@ -1,5 +1,11 @@
 import { Injectable } from "@nestjs/common";
-import type { AdminMembershipQuery, AdminOrganizationQuery, AdminUserQuery } from "@saas/contracts";
+import type {
+	AdminMembershipQuery,
+	AdminOrganizationQuery,
+	AdminUserQuery,
+	OrganizationId,
+	UserId,
+} from "@saas/contracts";
 import { Database } from "@saas/core";
 import { type SelectQueryBuilder, sql } from "kysely";
 import type { IdentityTables } from "./tables.ts";
@@ -53,11 +59,11 @@ export class DirectoryService {
 			]);
 	}
 
-	async getUsers(ids: string[]) {
+	async getUsers(ids: UserId[]) {
 		return (await this.users().where("user.id", "in", ids).execute()).map(serialize);
 	}
 
-	async getOrganizations(ids: string[]) {
+	async getOrganizations(ids: OrganizationId[]) {
 		return (await this.organizations().where("organization.id", "in", ids).execute()).map(serialize);
 	}
 

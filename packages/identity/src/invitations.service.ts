@@ -2,7 +2,15 @@ import { hash, randomBytes, randomUUIDv7 } from "node:crypto";
 import { ForbiddenException, Injectable, NotFoundException } from "@nestjs/common";
 import { MailError, Mailer } from "@nestjs/mail";
 import { NonRetryableMessageError, OnOutboxMessage, Outbox, type OutboxHandlerContext } from "@nestjs/outbox";
-import type { CreateInvitations, InvitationLink, Organization } from "@saas/contracts";
+import {
+	type CreateInvitations,
+	type InvitationId,
+	type InvitationLink,
+	invitationLinkSchema,
+	type Organization,
+	type OrganizationId,
+	type UserId,
+} from "@saas/contracts";
 import { Database } from "@saas/core";
 import { sql } from "kysely";
 import { InvitationMail } from "./invitation.mail.tsx";
@@ -25,7 +33,7 @@ export class InvitationsService {
 		return this.database.tx<IdentityTables>();
 	}
 
-	list(organizationId: string) {
+	list(organizationId: OrganizationId) {
 		return this.db
 			.selectFrom("identity_invitations")
 			.select(["id", "email", "role"])
@@ -34,12 +42,12 @@ export class InvitationsService {
 			.execute();
 	}
 
-	async create(organizationId: string, userId: string, { emails, role }: CreateInvitations) {
+	async create(organizationId: OrganizationId, userId: UserId, { emails, role }: CreateInvitations) {
 		const invitations = await this.db
 			.insertInto("identity_invitations")
 			.values(
 				[...new Set(emails)].map((email) => ({
-					id: randomUUIDv7(),
+					id: randomUUIDv7() as InvitationId,
 					tenant_id: organizationId,
 					email,
 					role,
@@ -55,13 +63,13 @@ export class InvitationsService {
 
 		await this.outbox.add(
 			this.database.tx(),
-			invitations.map(({ id }) => ({ topic: SEND, payload: { tenantId: organizationId, invitationId: id } })),
+			invitations.map(({ id }) => ({ topic: SEND, payload: { organizationId, invitationId: id } })),
 		);
 
 		return invitations;
 	}
 
-	revoke(organizationId: string, invitationId: string) {
+	revoke(organizationId: OrganizationId, invitationId: InvitationId) {
 		return this.db
 			.deleteFrom("identity_invitations")
 			.where("tenant_id", "=", organizationId)
@@ -125,16 +133,19 @@ export class InvitationsService {
 	}
 
 	@OnOutboxMessage(SEND, { consumer: "invitation-mail" })
-	async send({ tenantId, invitationId }: { tenantId: string; invitationId: string }, { signal }: OutboxHandlerContext) {
+	async send(
+		{ organizationId, invitationId }: { organizationId: OrganizationId; invitationId: InvitationId },
+		{ signal }: OutboxHandlerContext,
+	) {
 		const token = randomBytes(32).toString("base64url");
 
-		const invitation = await this.database.asTenant(tenantId, () =>
+		const invitation = await this.database.asTenant(organizationId, () =>
 			this.db
 				.updateTable("identity_invitations as invitation")
 				.from("identity_organizations as organization")
 				.from("identity_users as inviter")
 				.set({ token_hash: hash("sha256", token) })
-				.where("invitation.tenant_id", "=", tenantId)
+				.where("invitation.tenant_id", "=", organizationId)
 				.where("invitation.id", "=", invitationId)
 				.whereRef("organization.id", "=", "invitation.tenant_id")
 				.whereRef("inviter.id", "=", "invitation.invited_by")
@@ -154,7 +165,7 @@ export class InvitationsService {
 		try {
 			await this.mailer.send(InvitationMail, {
 				to: invitation.email,
-				data: { ...invitation, organizationId: tenantId, token },
+				data: { ...invitation, ...invitationLinkSchema.encode({ organizationId, token }) },
 				signal,
 			});
 		} catch (error) {

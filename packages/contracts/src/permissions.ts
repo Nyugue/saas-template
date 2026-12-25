@@ -1,10 +1,11 @@
 import { AbilityBuilder, createMongoAbility, type ForcedSubject, type MongoAbility } from "@casl/ability";
-import type { Member } from "./member.ts";
+import type { z } from "zod";
+import type { memberSchema } from "./member.ts";
 import type { Role } from "./organization.ts";
 
 export { subject } from "@casl/ability";
 
-type MemberRecord = Pick<Member, "id" | "role"> & ForcedSubject<"Member">;
+type MemberRecord = Pick<z.input<typeof memberSchema>, "id" | "role"> & ForcedSubject<"Member">;
 
 export type Permission =
 	["read", "Organization"] | ["read" | "update" | "delete", "Member"] | ["read" | "create" | "delete", "Invitation"];

@@ -1,8 +1,9 @@
 import { z } from "zod";
+import { userIdSchema } from "./id.ts";
 import { roleSchema } from "./organization.ts";
 
 export const memberSchema = z.object({
-	id: z.uuid(),
+	id: userIdSchema,
 	email: z.email(),
 	name: z.string().nullable(),
 	role: roleSchema,

@@ -97,7 +97,8 @@ test("the routes that read across tenants answer platform admins only", async ()
 	const ada = { subject: "provider-ada", email: "Ada@example.com" };
 	const adminRoutes = routes.filter((route) => route.path.startsWith("/admin"));
 
-	const query = (path: string) => (path.endsWith("/batch") ? "?ids=00000000-0000-0000-0000-000000000000" : "");
+	const query = (path: string) =>
+		path.endsWith("/batch") ? `?ids=${path.includes("users") ? "usr" : "org"}_00000000000000000000000000` : "";
 
 	const statuses = () =>
 		Promise.all(adminRoutes.map(async ({ path }) => (await app.request(path + query(path), { as: ada })).status));

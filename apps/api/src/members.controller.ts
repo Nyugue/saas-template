@@ -1,21 +1,31 @@
 import { Body, Controller, Delete, Get, Param, Patch } from "@nestjs/common";
-import { ApiParam } from "@nestjs/swagger";
 import {
 	type Ability,
 	memberListSchema,
 	memberSchema,
 	type Organization,
+	organizationIdSchema,
 	subject,
 	updateMemberSchema,
+	userIdSchema,
 } from "@saas/contracts";
-import { authorize, Can, CurrentAbility, CurrentOrganization, MembersService } from "@saas/identity";
+import {
+	authorize,
+	Can,
+	CurrentAbility,
+	CurrentOrganization,
+	MembersService,
+	OrganizationIdParam,
+} from "@saas/identity";
 import { createZodDto, ZodResponse } from "nestjs-zod";
 import { z } from "zod";
 
-class MemberDto extends createZodDto(memberSchema) {}
-class MemberListDto extends createZodDto(memberListSchema) {}
+class MemberDto extends createZodDto(memberSchema, { codec: true }) {}
+class MemberListDto extends createZodDto(memberListSchema, { codec: true }) {}
 class UpdateMemberDto extends createZodDto(updateMemberSchema) {}
-class MemberParamsDto extends createZodDto(z.object({ organizationId: z.uuid(), memberId: z.uuid() })) {}
+class MemberParamsDto extends createZodDto(
+	z.object({ organizationId: organizationIdSchema, memberId: userIdSchema }),
+) {}
 
 @Controller("organizations/:organizationId/members")
 export class MembersController {
@@ -23,7 +33,7 @@ export class MembersController {
 
 	@Get()
 	@Can(["read", "Member"])
-	@ApiParam({ name: "organizationId", format: "uuid" })
+	@OrganizationIdParam()
 	@ZodResponse({ status: 200, type: MemberListDto })
 	async list(@CurrentOrganization() organization: Organization) {
 		return { data: await this.members.list(organization.id) };

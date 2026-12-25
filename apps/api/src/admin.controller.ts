@@ -1,11 +1,12 @@
 import { Controller, Get, Query } from "@nestjs/common";
 import {
-	adminBatchQuerySchema,
 	adminMembershipListSchema,
 	adminMembershipQuerySchema,
+	adminOrganizationBatchQuerySchema,
 	adminOrganizationBatchSchema,
 	adminOrganizationListSchema,
 	adminOrganizationQuerySchema,
+	adminUserBatchQuerySchema,
 	adminUserBatchSchema,
 	adminUserListSchema,
 	adminUserQuerySchema,
@@ -14,15 +15,16 @@ import {
 import { CurrentUser, DirectoryService, PlatformAdminOnly, type UserRow } from "@saas/identity";
 import { createZodDto, ZodResponse } from "nestjs-zod";
 
-class AdminMeDto extends createZodDto(userSchema) {}
-class AdminBatchQueryDto extends createZodDto(adminBatchQuerySchema) {}
-class AdminUserBatchDto extends createZodDto(adminUserBatchSchema) {}
-class AdminOrganizationBatchDto extends createZodDto(adminOrganizationBatchSchema) {}
-class AdminUserListDto extends createZodDto(adminUserListSchema) {}
+class AdminMeDto extends createZodDto(userSchema, { codec: true }) {}
+class AdminUserBatchQueryDto extends createZodDto(adminUserBatchQuerySchema) {}
+class AdminOrganizationBatchQueryDto extends createZodDto(adminOrganizationBatchQuerySchema) {}
+class AdminUserBatchDto extends createZodDto(adminUserBatchSchema, { codec: true }) {}
+class AdminOrganizationBatchDto extends createZodDto(adminOrganizationBatchSchema, { codec: true }) {}
+class AdminUserListDto extends createZodDto(adminUserListSchema, { codec: true }) {}
 class AdminUserQueryDto extends createZodDto(adminUserQuerySchema) {}
-class AdminOrganizationListDto extends createZodDto(adminOrganizationListSchema) {}
+class AdminOrganizationListDto extends createZodDto(adminOrganizationListSchema, { codec: true }) {}
 class AdminOrganizationQueryDto extends createZodDto(adminOrganizationQuerySchema) {}
-class AdminMembershipListDto extends createZodDto(adminMembershipListSchema) {}
+class AdminMembershipListDto extends createZodDto(adminMembershipListSchema, { codec: true }) {}
 class AdminMembershipQueryDto extends createZodDto(adminMembershipQuerySchema) {}
 
 @Controller("admin")
@@ -44,7 +46,7 @@ export class AdminController {
 
 	@Get("users/batch")
 	@ZodResponse({ status: 200, type: AdminUserBatchDto })
-	async usersBatch(@Query() { ids }: AdminBatchQueryDto) {
+	async usersBatch(@Query() { ids }: AdminUserBatchQueryDto) {
 		return { data: await this.directory.getUsers(ids) };
 	}
 
@@ -56,7 +58,7 @@ export class AdminController {
 
 	@Get("organizations/batch")
 	@ZodResponse({ status: 200, type: AdminOrganizationBatchDto })
-	async organizationsBatch(@Query() { ids }: AdminBatchQueryDto) {
+	async organizationsBatch(@Query() { ids }: AdminOrganizationBatchQueryDto) {
 		return { data: await this.directory.getOrganizations(ids) };
 	}
 

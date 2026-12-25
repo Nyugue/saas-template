@@ -1,4 +1,5 @@
 import {
+	BadRequestException,
 	type CallHandler,
 	createParamDecorator,
 	type ExecutionContext,
@@ -9,7 +10,16 @@ import {
 	UnauthorizedException,
 } from "@nestjs/common";
 import { Reflector } from "@nestjs/core";
-import { type Ability, abilityFor, type Check, type Organization, type Permission, refusal } from "@saas/contracts";
+import { ApiParam } from "@nestjs/swagger";
+import {
+	type Ability,
+	abilityFor,
+	type Check,
+	type Organization,
+	organizationIdSchema,
+	type Permission,
+	refusal,
+} from "@saas/contracts";
 import { Database } from "@saas/core";
 import { from, lastValueFrom, type Observable } from "rxjs";
 import { z } from "zod";
@@ -23,6 +33,11 @@ interface TenantRequest extends AuthenticatedRequest {
 }
 
 export const Can = Reflector.createDecorator<Permission>();
+
+// zod's JSON Schema type is wider than the one Swagger takes
+const organizationIdJsonSchema: object = z.toJSONSchema(organizationIdSchema, { io: "input", target: "openapi-3.0" });
+
+export const OrganizationIdParam = () => ApiParam({ name: "organizationId", schema: organizationIdJsonSchema });
 
 export function authorize(ability: Ability, ...check: Check) {
 	const reason = refusal(ability, ...check);
@@ -43,9 +58,7 @@ export class TenantInterceptor implements NestInterceptor {
 	async intercept(context: ExecutionContext, next: CallHandler): Promise<Observable<unknown>> {
 		const request = context.switchToHttp().getRequest<TenantRequest>();
 
-		const { organizationId } = request.params;
-
-		if (organizationId === undefined) {
+		if (request.params.organizationId === undefined) {
 			return next.handle();
 		}
 
@@ -53,9 +66,13 @@ export class TenantInterceptor implements NestInterceptor {
 			throw new UnauthorizedException();
 		}
 
-		const organization = z.uuid().safeParse(organizationId).success
-			? await this.organizations.find(request.user.id, organizationId)
-			: undefined;
+		const id = organizationIdSchema.safeParse(request.params.organizationId);
+
+		if (!id.success) {
+			throw new BadRequestException(id.error.issues[0]?.message);
+		}
+
+		const organization = await this.organizations.find(request.user.id, id.data);
 
 		if (!organization) {
 			throw new NotFoundException();

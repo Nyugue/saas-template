@@ -1,11 +1,12 @@
 import { z } from "zod";
+import { invitationIdSchema, organizationIdSchema } from "./id.ts";
 import { roleSchema } from "./organization.ts";
 
 const invitedRoleSchema = roleSchema.exclude(["owner"]);
 export type InvitedRole = z.infer<typeof invitedRoleSchema>;
 
 export const invitationSchema = z.object({
-	id: z.uuid(),
+	id: invitationIdSchema,
 	email: z.email(),
 	role: invitedRoleSchema,
 });
@@ -19,7 +20,7 @@ export const createInvitationsSchema = z.strictObject({
 export type CreateInvitations = z.infer<typeof createInvitationsSchema>;
 
 export const invitationLinkSchema = z.strictObject({
-	organizationId: z.uuid(),
+	organizationId: organizationIdSchema,
 	token: z.string().min(1).max(100),
 });
 export type InvitationLink = z.infer<typeof invitationLinkSchema>;

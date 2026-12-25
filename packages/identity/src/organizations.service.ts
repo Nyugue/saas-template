@@ -1,6 +1,6 @@
 import { randomUUIDv7 } from "node:crypto";
 import { Injectable } from "@nestjs/common";
-import type { CreateOrganization, Organization } from "@saas/contracts";
+import type { CreateOrganization, Organization, OrganizationId, UserId } from "@saas/contracts";
 import { Database } from "@saas/core";
 import type { IdentityTables } from "./tables.ts";
 
@@ -12,16 +12,16 @@ export class OrganizationsService {
 		return this.database.tx<IdentityTables>();
 	}
 
-	list(userId: string): Promise<Organization[]> {
+	list(userId: UserId): Promise<Organization[]> {
 		return this.ofMember(userId).orderBy("organization.name").orderBy("organization.id").execute();
 	}
 
-	find(userId: string, organizationId: string): Promise<Organization | undefined> {
+	find(userId: UserId, organizationId: OrganizationId): Promise<Organization | undefined> {
 		return this.ofMember(userId).where("organization.id", "=", organizationId).executeTakeFirst();
 	}
 
-	create(userId: string, { name }: CreateOrganization): Promise<Organization> {
-		const id = randomUUIDv7();
+	create(userId: UserId, { name }: CreateOrganization): Promise<Organization> {
+		const id = randomUUIDv7() as OrganizationId;
 
 		return this.database.asTenant(id, async () => {
 			await this.db.insertInto("identity_organizations").values({ id, name }).execute();
@@ -35,7 +35,7 @@ export class OrganizationsService {
 		});
 	}
 
-	private ofMember(userId: string) {
+	private ofMember(userId: UserId) {
 		return this.db
 			.selectFrom("identity_memberships as membership")
 			.innerJoin("identity_organizations as organization", "organization.id", "membership.tenant_id")

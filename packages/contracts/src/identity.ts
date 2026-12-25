@@ -1,7 +1,8 @@
 import { z } from "zod";
+import { userIdSchema } from "./id.ts";
 
 export const userSchema = z.object({
-	id: z.uuid(),
+	id: userIdSchema,
 	email: z.email(),
 	name: z.string().nullable(),
 });

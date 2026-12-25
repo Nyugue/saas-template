@@ -1,24 +1,34 @@
 import { Body, Controller, Delete, Get, HttpCode, Param, Post } from "@nestjs/common";
-import { ApiParam } from "@nestjs/swagger";
 import {
 	createInvitationsSchema,
+	invitationIdSchema,
 	invitationLinkSchema,
 	invitationListSchema,
 	invitationSchema,
 	type Organization,
+	organizationIdSchema,
 	receivedInvitationSchema,
 } from "@saas/contracts";
-import { Can, CurrentOrganization, CurrentUser, InvitationsService, type UserRow } from "@saas/identity";
+import {
+	Can,
+	CurrentOrganization,
+	CurrentUser,
+	InvitationsService,
+	OrganizationIdParam,
+	type UserRow,
+} from "@saas/identity";
 import { createZodDto, ZodResponse } from "nestjs-zod";
 import { z } from "zod";
 import { OrganizationDto } from "./organizations.controller.ts";
 
-class InvitationDto extends createZodDto(invitationSchema) {}
-class InvitationListDto extends createZodDto(invitationListSchema) {}
+class InvitationDto extends createZodDto(invitationSchema, { codec: true }) {}
+class InvitationListDto extends createZodDto(invitationListSchema, { codec: true }) {}
 class CreateInvitationsDto extends createZodDto(createInvitationsSchema) {}
 class InvitationLinkDto extends createZodDto(invitationLinkSchema) {}
 class ReceivedInvitationDto extends createZodDto(receivedInvitationSchema) {}
-class InvitationParamsDto extends createZodDto(z.object({ organizationId: z.uuid(), invitationId: z.uuid() })) {}
+class InvitationParamsDto extends createZodDto(
+	z.object({ organizationId: organizationIdSchema, invitationId: invitationIdSchema }),
+) {}
 
 @Controller()
 export class InvitationsController {
@@ -26,7 +36,7 @@ export class InvitationsController {
 
 	@Get("organizations/:organizationId/invitations")
 	@Can(["read", "Invitation"])
-	@ApiParam({ name: "organizationId", format: "uuid" })
+	@OrganizationIdParam()
 	@ZodResponse({ status: 200, type: InvitationListDto })
 	async list(@CurrentOrganization() organization: Organization) {
 		return { data: await this.invitations.list(organization.id) };
@@ -34,7 +44,7 @@ export class InvitationsController {
 
 	@Post("organizations/:organizationId/invitations")
 	@Can(["create", "Invitation"])
-	@ApiParam({ name: "organizationId", format: "uuid" })
+	@OrganizationIdParam()
 	@ZodResponse({ status: 201, type: InvitationListDto })
 	async create(
 		@CurrentOrganization() organization: Organization,

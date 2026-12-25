@@ -54,7 +54,7 @@
 						"content": {
 							"application/json": {
 								"schema": {
-									"$ref": "#/components/schemas/UserDto_Output"
+									"$ref": "#/components/schemas/UserDto"
 								}
 							}
 						}
@@ -103,7 +103,7 @@
 						"content": {
 							"application/json": {
 								"schema": {
-									"$ref": "#/components/schemas/UserDto_Output"
+									"$ref": "#/components/schemas/UserDto"
 								}
 							}
 						}
@@ -144,7 +144,7 @@
 						"content": {
 							"application/json": {
 								"schema": {
-									"$ref": "#/components/schemas/OrganizationListDto_Output"
+									"$ref": "#/components/schemas/OrganizationListDto"
 								}
 							}
 						}
@@ -193,7 +193,7 @@
 						"content": {
 							"application/json": {
 								"schema": {
-									"$ref": "#/components/schemas/OrganizationDto_Output"
+									"$ref": "#/components/schemas/OrganizationDto"
 								}
 							}
 						}
@@ -233,7 +233,9 @@
 						"required": true,
 						"in": "path",
 						"schema": {
-							"format": "uuid"
+							"type": "string",
+							"pattern": "^org_[0-7][0-9a-hjkmnp-tv-z]{25}$",
+							"example": "org_01h455vb4pex5vsknk084sn02q"
 						}
 					}
 				],
@@ -243,7 +245,7 @@
 						"content": {
 							"application/json": {
 								"schema": {
-									"$ref": "#/components/schemas/OrganizationDto_Output"
+									"$ref": "#/components/schemas/OrganizationDto"
 								}
 							}
 						}
@@ -283,7 +285,9 @@
 						"required": true,
 						"in": "path",
 						"schema": {
-							"format": "uuid"
+							"type": "string",
+							"pattern": "^org_[0-7][0-9a-hjkmnp-tv-z]{25}$",
+							"example": "org_01h455vb4pex5vsknk084sn02q"
 						}
 					}
 				],
@@ -293,7 +297,7 @@
 						"content": {
 							"application/json": {
 								"schema": {
-									"$ref": "#/components/schemas/InvitationListDto_Output"
+									"$ref": "#/components/schemas/InvitationListDto"
 								}
 							}
 						}
@@ -331,7 +335,9 @@
 						"required": true,
 						"in": "path",
 						"schema": {
-							"format": "uuid"
+							"type": "string",
+							"pattern": "^org_[0-7][0-9a-hjkmnp-tv-z]{25}$",
+							"example": "org_01h455vb4pex5vsknk084sn02q"
 						}
 					}
 				],
@@ -351,7 +357,7 @@
 						"content": {
 							"application/json": {
 								"schema": {
-									"$ref": "#/components/schemas/InvitationListDto_Output"
+									"$ref": "#/components/schemas/InvitationListDto"
 								}
 							}
 						}
@@ -391,8 +397,8 @@
 						"required": true,
 						"in": "path",
 						"schema": {
-							"format": "uuid",
-							"pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$",
+							"pattern": "^org_[0-7][0-9a-hjkmnp-tv-z]{25}$",
+							"example": "org_01h455vb4pex5vsknk084sn02q",
 							"type": "string"
 						}
 					},
@@ -401,8 +407,8 @@
 						"required": true,
 						"in": "path",
 						"schema": {
-							"format": "uuid",
-							"pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$",
+							"pattern": "^inv_[0-7][0-9a-hjkmnp-tv-z]{25}$",
+							"example": "inv_01h455vb4pex5vsknk084sn02q",
 							"type": "string"
 						}
 					}
@@ -413,7 +419,7 @@
 						"content": {
 							"application/json": {
 								"schema": {
-									"$ref": "#/components/schemas/InvitationDto_Output"
+									"$ref": "#/components/schemas/InvitationDto"
 								}
 							}
 						}
@@ -515,7 +521,7 @@
 						"content": {
 							"application/json": {
 								"schema": {
-									"$ref": "#/components/schemas/OrganizationDto_Output"
+									"$ref": "#/components/schemas/OrganizationDto"
 								}
 							}
 						}
@@ -555,7 +561,9 @@
 						"required": true,
 						"in": "path",
 						"schema": {
-							"format": "uuid"
+							"type": "string",
+							"pattern": "^org_[0-7][0-9a-hjkmnp-tv-z]{25}$",
+							"example": "org_01h455vb4pex5vsknk084sn02q"
 						}
 					}
 				],
@@ -565,7 +573,7 @@
 						"content": {
 							"application/json": {
 								"schema": {
-									"$ref": "#/components/schemas/MemberListDto_Output"
+									"$ref": "#/components/schemas/MemberListDto"
 								}
 							}
 						}
@@ -605,8 +613,8 @@
 						"required": true,
 						"in": "path",
 						"schema": {
-							"format": "uuid",
-							"pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$",
+							"pattern": "^org_[0-7][0-9a-hjkmnp-tv-z]{25}$",
+							"example": "org_01h455vb4pex5vsknk084sn02q",
 							"type": "string"
 						}
 					},
@@ -615,8 +623,8 @@
 						"required": true,
 						"in": "path",
 						"schema": {
-							"format": "uuid",
-							"pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$",
+							"pattern": "^usr_[0-7][0-9a-hjkmnp-tv-z]{25}$",
+							"example": "usr_01h455vb4pex5vsknk084sn02q",
 							"type": "string"
 						}
 					}
@@ -637,7 +645,7 @@
 						"content": {
 							"application/json": {
 								"schema": {
-									"$ref": "#/components/schemas/MemberDto_Output"
+									"$ref": "#/components/schemas/MemberDto"
 								}
 							}
 						}
@@ -675,8 +683,8 @@
 						"required": true,
 						"in": "path",
 						"schema": {
-							"format": "uuid",
-							"pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$",
+							"pattern": "^org_[0-7][0-9a-hjkmnp-tv-z]{25}$",
+							"example": "org_01h455vb4pex5vsknk084sn02q",
 							"type": "string"
 						}
 					},
@@ -685,8 +693,8 @@
 						"required": true,
 						"in": "path",
 						"schema": {
-							"format": "uuid",
-							"pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$",
+							"pattern": "^usr_[0-7][0-9a-hjkmnp-tv-z]{25}$",
+							"example": "usr_01h455vb4pex5vsknk084sn02q",
 							"type": "string"
 						}
 					}
@@ -697,7 +705,7 @@
 						"content": {
 							"application/json": {
 								"schema": {
-									"$ref": "#/components/schemas/MemberDto_Output"
+									"$ref": "#/components/schemas/MemberDto"
 								}
 							}
 						}
@@ -738,7 +746,7 @@
 						"content": {
 							"application/json": {
 								"schema": {
-									"$ref": "#/components/schemas/AdminMeDto_Output"
+									"$ref": "#/components/schemas/AdminMeDto"
 								}
 							}
 						}
@@ -838,7 +846,7 @@
 						"content": {
 							"application/json": {
 								"schema": {
-									"$ref": "#/components/schemas/AdminUserListDto_Output"
+									"$ref": "#/components/schemas/AdminUserListDto"
 								}
 							}
 						}
@@ -881,8 +889,8 @@
 							"anyOf": [
 								{
 									"type": "string",
-									"format": "uuid",
-									"pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+									"pattern": "^usr_[0-7][0-9a-hjkmnp-tv-z]{25}$",
+									"example": "usr_01h455vb4pex5vsknk084sn02q"
 								},
 								{
 									"minItems": 1,
@@ -890,8 +898,8 @@
 									"type": "array",
 									"items": {
 										"type": "string",
-										"format": "uuid",
-										"pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+										"pattern": "^usr_[0-7][0-9a-hjkmnp-tv-z]{25}$",
+										"example": "usr_01h455vb4pex5vsknk084sn02q"
 									}
 								}
 							]
@@ -904,7 +912,7 @@
 						"content": {
 							"application/json": {
 								"schema": {
-									"$ref": "#/components/schemas/AdminUserBatchDto_Output"
+									"$ref": "#/components/schemas/AdminUserBatchDto"
 								}
 							}
 						}
@@ -1004,7 +1012,7 @@
 						"content": {
 							"application/json": {
 								"schema": {
-									"$ref": "#/components/schemas/AdminOrganizationListDto_Output"
+									"$ref": "#/components/schemas/AdminOrganizationListDto"
 								}
 							}
 						}
@@ -1047,8 +1055,8 @@
 							"anyOf": [
 								{
 									"type": "string",
-									"format": "uuid",
-									"pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+									"pattern": "^org_[0-7][0-9a-hjkmnp-tv-z]{25}$",
+									"example": "org_01h455vb4pex5vsknk084sn02q"
 								},
 								{
 									"minItems": 1,
@@ -1056,8 +1064,8 @@
 									"type": "array",
 									"items": {
 										"type": "string",
-										"format": "uuid",
-										"pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+										"pattern": "^org_[0-7][0-9a-hjkmnp-tv-z]{25}$",
+										"example": "org_01h455vb4pex5vsknk084sn02q"
 									}
 								}
 							]
@@ -1070,7 +1078,7 @@
 						"content": {
 							"application/json": {
 								"schema": {
-									"$ref": "#/components/schemas/AdminOrganizationBatchDto_Output"
+									"$ref": "#/components/schemas/AdminOrganizationBatchDto"
 								}
 							}
 						}
@@ -1158,8 +1166,8 @@
 						"required": false,
 						"in": "query",
 						"schema": {
-							"format": "uuid",
-							"pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$",
+							"pattern": "^usr_[0-7][0-9a-hjkmnp-tv-z]{25}$",
+							"example": "usr_01h455vb4pex5vsknk084sn02q",
 							"type": "string"
 						}
 					},
@@ -1168,8 +1176,8 @@
 						"required": false,
 						"in": "query",
 						"schema": {
-							"format": "uuid",
-							"pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$",
+							"pattern": "^org_[0-7][0-9a-hjkmnp-tv-z]{25}$",
+							"example": "org_01h455vb4pex5vsknk084sn02q",
 							"type": "string"
 						}
 					}
@@ -1180,7 +1188,7 @@
 						"content": {
 							"application/json": {
 								"schema": {
-									"$ref": "#/components/schemas/AdminMembershipListDto_Output"
+									"$ref": "#/components/schemas/AdminMembershipListDto"
 								}
 							}
 						}
@@ -1351,13 +1359,13 @@
 				],
 				"additionalProperties": false
 			},
-			"UserDto_Output": {
+			"UserDto": {
 				"type": "object",
 				"properties": {
 					"id": {
 						"type": "string",
-						"format": "uuid",
-						"pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+						"pattern": "^usr_[0-7][0-9a-hjkmnp-tv-z]{25}$",
+						"example": "usr_01h455vb4pex5vsknk084sn02q"
 					},
 					"email": {
 						"type": "string",
@@ -1373,8 +1381,7 @@
 					"id",
 					"email",
 					"name"
-				],
-				"additionalProperties": false
+				]
 			},
 			"UpdateProfileDto": {
 				"type": "object",
@@ -1390,7 +1397,7 @@
 				],
 				"additionalProperties": false
 			},
-			"OrganizationListDto_Output": {
+			"OrganizationListDto": {
 				"type": "object",
 				"properties": {
 					"data": {
@@ -1400,8 +1407,8 @@
 							"properties": {
 								"id": {
 									"type": "string",
-									"format": "uuid",
-									"pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+									"pattern": "^org_[0-7][0-9a-hjkmnp-tv-z]{25}$",
+									"example": "org_01h455vb4pex5vsknk084sn02q"
 								},
 								"name": {
 									"type": "string"
@@ -1419,15 +1426,13 @@
 								"id",
 								"name",
 								"role"
-							],
-							"additionalProperties": false
+							]
 						}
 					}
 				},
 				"required": [
 					"data"
-				],
-				"additionalProperties": false
+				]
 			},
 			"CreateOrganizationDto": {
 				"type": "object",
@@ -1443,13 +1448,13 @@
 				],
 				"additionalProperties": false
 			},
-			"OrganizationDto_Output": {
+			"OrganizationDto": {
 				"type": "object",
 				"properties": {
 					"id": {
 						"type": "string",
-						"format": "uuid",
-						"pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+						"pattern": "^org_[0-7][0-9a-hjkmnp-tv-z]{25}$",
+						"example": "org_01h455vb4pex5vsknk084sn02q"
 					},
 					"name": {
 						"type": "string"
@@ -1467,10 +1472,9 @@
 					"id",
 					"name",
 					"role"
-				],
-				"additionalProperties": false
+				]
 			},
-			"InvitationListDto_Output": {
+			"InvitationListDto": {
 				"type": "object",
 				"properties": {
 					"data": {
@@ -1480,8 +1484,8 @@
 							"properties": {
 								"id": {
 									"type": "string",
-									"format": "uuid",
-									"pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+									"pattern": "^inv_[0-7][0-9a-hjkmnp-tv-z]{25}$",
+									"example": "inv_01h455vb4pex5vsknk084sn02q"
 								},
 								"email": {
 									"type": "string",
@@ -1500,15 +1504,13 @@
 								"id",
 								"email",
 								"role"
-							],
-							"additionalProperties": false
+							]
 						}
 					}
 				},
 				"required": [
 					"data"
-				],
-				"additionalProperties": false
+				]
 			},
 			"CreateInvitationsDto": {
 				"type": "object",
@@ -1538,13 +1540,13 @@
 				],
 				"additionalProperties": false
 			},
-			"InvitationDto_Output": {
+			"InvitationDto": {
 				"type": "object",
 				"properties": {
 					"id": {
 						"type": "string",
-						"format": "uuid",
-						"pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+						"pattern": "^inv_[0-7][0-9a-hjkmnp-tv-z]{25}$",
+						"example": "inv_01h455vb4pex5vsknk084sn02q"
 					},
 					"email": {
 						"type": "string",
@@ -1563,16 +1565,15 @@
 					"id",
 					"email",
 					"role"
-				],
-				"additionalProperties": false
+				]
 			},
 			"InvitationLinkDto": {
 				"type": "object",
 				"properties": {
 					"organizationId": {
 						"type": "string",
-						"format": "uuid",
-						"pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+						"pattern": "^org_[0-7][0-9a-hjkmnp-tv-z]{25}$",
+						"example": "org_01h455vb4pex5vsknk084sn02q"
 					},
 					"token": {
 						"type": "string",
@@ -1627,7 +1628,7 @@
 				],
 				"additionalProperties": false
 			},
-			"MemberListDto_Output": {
+			"MemberListDto": {
 				"type": "object",
 				"properties": {
 					"data": {
@@ -1637,8 +1638,8 @@
 							"properties": {
 								"id": {
 									"type": "string",
-									"format": "uuid",
-									"pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+									"pattern": "^usr_[0-7][0-9a-hjkmnp-tv-z]{25}$",
+									"example": "usr_01h455vb4pex5vsknk084sn02q"
 								},
 								"email": {
 									"type": "string",
@@ -1663,15 +1664,13 @@
 								"email",
 								"name",
 								"role"
-							],
-							"additionalProperties": false
+							]
 						}
 					}
 				},
 				"required": [
 					"data"
-				],
-				"additionalProperties": false
+				]
 			},
 			"UpdateMemberDto": {
 				"type": "object",
@@ -1690,13 +1689,13 @@
 				],
 				"additionalProperties": false
 			},
-			"MemberDto_Output": {
+			"MemberDto": {
 				"type": "object",
 				"properties": {
 					"id": {
 						"type": "string",
-						"format": "uuid",
-						"pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+						"pattern": "^usr_[0-7][0-9a-hjkmnp-tv-z]{25}$",
+						"example": "usr_01h455vb4pex5vsknk084sn02q"
 					},
 					"email": {
 						"type": "string",
@@ -1721,16 +1720,15 @@
 					"email",
 					"name",
 					"role"
-				],
-				"additionalProperties": false
+				]
 			},
-			"AdminMeDto_Output": {
+			"AdminMeDto": {
 				"type": "object",
 				"properties": {
 					"id": {
 						"type": "string",
-						"format": "uuid",
-						"pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+						"pattern": "^usr_[0-7][0-9a-hjkmnp-tv-z]{25}$",
+						"example": "usr_01h455vb4pex5vsknk084sn02q"
 					},
 					"email": {
 						"type": "string",
@@ -1746,10 +1744,9 @@
 					"id",
 					"email",
 					"name"
-				],
-				"additionalProperties": false
+				]
 			},
-			"AdminUserListDto_Output": {
+			"AdminUserListDto": {
 				"type": "object",
 				"properties": {
 					"data": {
@@ -1759,8 +1756,8 @@
 							"properties": {
 								"id": {
 									"type": "string",
-									"format": "uuid",
-									"pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+									"pattern": "^usr_[0-7][0-9a-hjkmnp-tv-z]{25}$",
+									"example": "usr_01h455vb4pex5vsknk084sn02q"
 								},
 								"email": {
 									"type": "string",
@@ -1786,8 +1783,7 @@
 								"name",
 								"isPlatformAdmin",
 								"createdAt"
-							],
-							"additionalProperties": false
+							]
 						}
 					},
 					"total": {
@@ -1799,10 +1795,9 @@
 				"required": [
 					"data",
 					"total"
-				],
-				"additionalProperties": false
+				]
 			},
-			"AdminUserBatchDto_Output": {
+			"AdminUserBatchDto": {
 				"type": "object",
 				"properties": {
 					"data": {
@@ -1812,8 +1807,8 @@
 							"properties": {
 								"id": {
 									"type": "string",
-									"format": "uuid",
-									"pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+									"pattern": "^usr_[0-7][0-9a-hjkmnp-tv-z]{25}$",
+									"example": "usr_01h455vb4pex5vsknk084sn02q"
 								},
 								"email": {
 									"type": "string",
@@ -1839,17 +1834,15 @@
 								"name",
 								"isPlatformAdmin",
 								"createdAt"
-							],
-							"additionalProperties": false
+							]
 						}
 					}
 				},
 				"required": [
 					"data"
-				],
-				"additionalProperties": false
+				]
 			},
-			"AdminOrganizationListDto_Output": {
+			"AdminOrganizationListDto": {
 				"type": "object",
 				"properties": {
 					"data": {
@@ -1859,8 +1852,8 @@
 							"properties": {
 								"id": {
 									"type": "string",
-									"format": "uuid",
-									"pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+									"pattern": "^org_[0-7][0-9a-hjkmnp-tv-z]{25}$",
+									"example": "org_01h455vb4pex5vsknk084sn02q"
 								},
 								"name": {
 									"type": "string"
@@ -1881,8 +1874,7 @@
 								"name",
 								"memberCount",
 								"createdAt"
-							],
-							"additionalProperties": false
+							]
 						}
 					},
 					"total": {
@@ -1894,10 +1886,9 @@
 				"required": [
 					"data",
 					"total"
-				],
-				"additionalProperties": false
+				]
 			},
-			"AdminOrganizationBatchDto_Output": {
+			"AdminOrganizationBatchDto": {
 				"type": "object",
 				"properties": {
 					"data": {
@@ -1907,8 +1898,8 @@
 							"properties": {
 								"id": {
 									"type": "string",
-									"format": "uuid",
-									"pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+									"pattern": "^org_[0-7][0-9a-hjkmnp-tv-z]{25}$",
+									"example": "org_01h455vb4pex5vsknk084sn02q"
 								},
 								"name": {
 									"type": "string"
@@ -1929,17 +1920,15 @@
 								"name",
 								"memberCount",
 								"createdAt"
-							],
-							"additionalProperties": false
+							]
 						}
 					}
 				},
 				"required": [
 					"data"
-				],
-				"additionalProperties": false
+				]
 			},
-			"AdminMembershipListDto_Output": {
+			"AdminMembershipListDto": {
 				"type": "object",
 				"properties": {
 					"data": {
@@ -1952,13 +1941,13 @@
 								},
 								"userId": {
 									"type": "string",
-									"format": "uuid",
-									"pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+									"pattern": "^usr_[0-7][0-9a-hjkmnp-tv-z]{25}$",
+									"example": "usr_01h455vb4pex5vsknk084sn02q"
 								},
 								"organizationId": {
 									"type": "string",
-									"format": "uuid",
-									"pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+									"pattern": "^org_[0-7][0-9a-hjkmnp-tv-z]{25}$",
+									"example": "org_01h455vb4pex5vsknk084sn02q"
 								},
 								"role": {
 									"type": "string",
@@ -1980,8 +1969,7 @@
 								"organizationId",
 								"role",
 								"createdAt"
-							],
-							"additionalProperties": false
+							]
 						}
 					},
 					"total": {
@@ -1993,8 +1981,7 @@
 				"required": [
 					"data",
 					"total"
-				],
-				"additionalProperties": false
+				]
 			}
 		}
 	},

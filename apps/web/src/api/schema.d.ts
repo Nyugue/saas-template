@@ -288,8 +288,8 @@ export interface components {
             supabaseUrl: string;
             supabasePublishableKey: string;
         };
-        UserDto_Output: {
-            /** Format: uuid */
+        UserDto: {
+            /** @example usr_01h455vb4pex5vsknk084sn02q */
             id: string;
             /** Format: email */
             email: string;
@@ -298,9 +298,9 @@ export interface components {
         UpdateProfileDto: {
             name: string;
         };
-        OrganizationListDto_Output: {
+        OrganizationListDto: {
             data: {
-                /** Format: uuid */
+                /** @example org_01h455vb4pex5vsknk084sn02q */
                 id: string;
                 name: string;
                 /** @enum {string} */
@@ -310,16 +310,16 @@ export interface components {
         CreateOrganizationDto: {
             name: string;
         };
-        OrganizationDto_Output: {
-            /** Format: uuid */
+        OrganizationDto: {
+            /** @example org_01h455vb4pex5vsknk084sn02q */
             id: string;
             name: string;
             /** @enum {string} */
             role: "owner" | "admin" | "member";
         };
-        InvitationListDto_Output: {
+        InvitationListDto: {
             data: {
-                /** Format: uuid */
+                /** @example inv_01h455vb4pex5vsknk084sn02q */
                 id: string;
                 /** Format: email */
                 email: string;
@@ -332,8 +332,8 @@ export interface components {
             /** @enum {string} */
             role: "admin" | "member";
         };
-        InvitationDto_Output: {
-            /** Format: uuid */
+        InvitationDto: {
+            /** @example inv_01h455vb4pex5vsknk084sn02q */
             id: string;
             /** Format: email */
             email: string;
@@ -341,7 +341,7 @@ export interface components {
             role: "admin" | "member";
         };
         InvitationLinkDto: {
-            /** Format: uuid */
+            /** @example org_01h455vb4pex5vsknk084sn02q */
             organizationId: string;
             token: string;
         };
@@ -356,9 +356,9 @@ export interface components {
             role: "admin" | "member";
             expired: boolean;
         };
-        MemberListDto_Output: {
+        MemberListDto: {
             data: {
-                /** Format: uuid */
+                /** @example usr_01h455vb4pex5vsknk084sn02q */
                 id: string;
                 /** Format: email */
                 email: string;
@@ -371,8 +371,8 @@ export interface components {
             /** @enum {string} */
             role: "owner" | "admin" | "member";
         };
-        MemberDto_Output: {
-            /** Format: uuid */
+        MemberDto: {
+            /** @example usr_01h455vb4pex5vsknk084sn02q */
             id: string;
             /** Format: email */
             email: string;
@@ -380,16 +380,16 @@ export interface components {
             /** @enum {string} */
             role: "owner" | "admin" | "member";
         };
-        AdminMeDto_Output: {
-            /** Format: uuid */
+        AdminMeDto: {
+            /** @example usr_01h455vb4pex5vsknk084sn02q */
             id: string;
             /** Format: email */
             email: string;
             name: string | null;
         };
-        AdminUserListDto_Output: {
+        AdminUserListDto: {
             data: {
-                /** Format: uuid */
+                /** @example usr_01h455vb4pex5vsknk084sn02q */
                 id: string;
                 /** Format: email */
                 email: string;
@@ -400,9 +400,9 @@ export interface components {
             }[];
             total: number;
         };
-        AdminUserBatchDto_Output: {
+        AdminUserBatchDto: {
             data: {
-                /** Format: uuid */
+                /** @example usr_01h455vb4pex5vsknk084sn02q */
                 id: string;
                 /** Format: email */
                 email: string;
@@ -412,9 +412,9 @@ export interface components {
                 createdAt: string;
             }[];
         };
-        AdminOrganizationListDto_Output: {
+        AdminOrganizationListDto: {
             data: {
-                /** Format: uuid */
+                /** @example org_01h455vb4pex5vsknk084sn02q */
                 id: string;
                 name: string;
                 memberCount: number;
@@ -423,9 +423,9 @@ export interface components {
             }[];
             total: number;
         };
-        AdminOrganizationBatchDto_Output: {
+        AdminOrganizationBatchDto: {
             data: {
-                /** Format: uuid */
+                /** @example org_01h455vb4pex5vsknk084sn02q */
                 id: string;
                 name: string;
                 memberCount: number;
@@ -433,12 +433,12 @@ export interface components {
                 createdAt: string;
             }[];
         };
-        AdminMembershipListDto_Output: {
+        AdminMembershipListDto: {
             data: {
                 id: string;
-                /** Format: uuid */
+                /** @example usr_01h455vb4pex5vsknk084sn02q */
                 userId: string;
-                /** Format: uuid */
+                /** @example org_01h455vb4pex5vsknk084sn02q */
                 organizationId: string;
                 /** @enum {string} */
                 role: "owner" | "admin" | "member";
@@ -507,7 +507,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": components["schemas"]["UserDto_Output"];
+                    "application/json": components["schemas"]["UserDto"];
                 };
             };
             /** @description Client error */
@@ -548,7 +548,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": components["schemas"]["UserDto_Output"];
+                    "application/json": components["schemas"]["UserDto"];
                 };
             };
             /** @description Client error */
@@ -585,7 +585,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": components["schemas"]["OrganizationListDto_Output"];
+                    "application/json": components["schemas"]["OrganizationListDto"];
                 };
             };
             /** @description Client error */
@@ -626,7 +626,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": components["schemas"]["OrganizationDto_Output"];
+                    "application/json": components["schemas"]["OrganizationDto"];
                 };
             };
             /** @description Client error */
@@ -654,7 +654,7 @@ export interface operations {
             query?: never;
             header?: never;
             path: {
-                organizationId: unknown;
+                organizationId: string;
             };
             cookie?: never;
         };
@@ -665,7 +665,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": components["schemas"]["OrganizationDto_Output"];
+                    "application/json": components["schemas"]["OrganizationDto"];
                 };
             };
             /** @description Client error */
@@ -693,7 +693,7 @@ export interface operations {
             query?: never;
             header?: never;
             path: {
-                organizationId: unknown;
+                organizationId: string;
             };
             cookie?: never;
         };
@@ -704,7 +704,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": components["schemas"]["InvitationListDto_Output"];
+                    "application/json": components["schemas"]["InvitationListDto"];
                 };
             };
             /** @description Client error */
@@ -732,7 +732,7 @@ export interface operations {
             query?: never;
             header?: never;
             path: {
-                organizationId: unknown;
+                organizationId: string;
             };
             cookie?: never;
         };
@@ -747,7 +747,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": components["schemas"]["InvitationListDto_Output"];
+                    "application/json": components["schemas"]["InvitationListDto"];
                 };
             };
             /** @description Client error */
@@ -787,7 +787,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": components["schemas"]["InvitationDto_Output"];
+                    "application/json": components["schemas"]["InvitationDto"];
                 };
             };
             /** @description Client error */
@@ -869,7 +869,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": components["schemas"]["OrganizationDto_Output"];
+                    "application/json": components["schemas"]["OrganizationDto"];
                 };
             };
             /** @description Client error */
@@ -897,7 +897,7 @@ export interface operations {
             query?: never;
             header?: never;
             path: {
-                organizationId: unknown;
+                organizationId: string;
             };
             cookie?: never;
         };
@@ -908,7 +908,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": components["schemas"]["MemberListDto_Output"];
+                    "application/json": components["schemas"]["MemberListDto"];
                 };
             };
             /** @description Client error */
@@ -948,7 +948,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": components["schemas"]["MemberDto_Output"];
+                    "application/json": components["schemas"]["MemberDto"];
                 };
             };
             /** @description Client error */
@@ -992,7 +992,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": components["schemas"]["MemberDto_Output"];
+                    "application/json": components["schemas"]["MemberDto"];
                 };
             };
             /** @description Client error */
@@ -1029,7 +1029,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": components["schemas"]["AdminMeDto_Output"];
+                    "application/json": components["schemas"]["AdminMeDto"];
                 };
             };
             /** @description Client error */
@@ -1072,7 +1072,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": components["schemas"]["AdminUserListDto_Output"];
+                    "application/json": components["schemas"]["AdminUserListDto"];
                 };
             };
             /** @description Client error */
@@ -1111,7 +1111,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": components["schemas"]["AdminUserBatchDto_Output"];
+                    "application/json": components["schemas"]["AdminUserBatchDto"];
                 };
             };
             /** @description Client error */
@@ -1154,7 +1154,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": components["schemas"]["AdminOrganizationListDto_Output"];
+                    "application/json": components["schemas"]["AdminOrganizationListDto"];
                 };
             };
             /** @description Client error */
@@ -1193,7 +1193,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": components["schemas"]["AdminOrganizationBatchDto_Output"];
+                    "application/json": components["schemas"]["AdminOrganizationBatchDto"];
                 };
             };
             /** @description Client error */
@@ -1237,7 +1237,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": components["schemas"]["AdminMembershipListDto_Output"];
+                    "application/json": components["schemas"]["AdminMembershipListDto"];
                 };
             };
             /** @description Client error */

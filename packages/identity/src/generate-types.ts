@@ -9,11 +9,18 @@ type Column = {
 }[keyof IdentityTables];
 
 const columns = {
+	"identity_invitations.id": "InvitationId",
+	"identity_invitations.invited_by": "UserId",
 	"identity_invitations.role": "InvitedRole",
+	"identity_invitations.tenant_id": "OrganizationId",
 	"identity_memberships.role": "Role",
+	"identity_memberships.tenant_id": "OrganizationId",
+	"identity_memberships.user_id": "UserId",
+	"identity_organizations.id": "OrganizationId",
+	"identity_users.id": "UserId",
 } satisfies Partial<Record<Column, string>>;
 
-const customImports = { InvitedRole: "@saas/contracts", Role: "@saas/contracts" };
+const customImports = Object.fromEntries(Object.values(columns).map((type) => [type, "@saas/contracts"]));
 
 const database = await createTestDatabase([identityMigrations]);
 

@@ -1,10 +1,11 @@
 import { z } from "zod";
+import { organizationIdSchema } from "./id.ts";
 
 export const roleSchema = z.enum(["owner", "admin", "member"]);
 export type Role = z.infer<typeof roleSchema>;
 
 export const organizationSchema = z.object({
-	id: z.uuid(),
+	id: organizationIdSchema,
 	name: z.string(),
 	role: roleSchema,
 });
