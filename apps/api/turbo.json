@@ -14,7 +14,7 @@
 			"dependsOn": ["build"]
 		},
 		"start": {
-			"dependsOn": ["build", "@saas/web#build"]
+			"dependsOn": ["build", "@saas/web#build", "@saas/admin#build"]
 		}
 	}
 }

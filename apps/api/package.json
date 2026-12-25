@@ -10,7 +10,7 @@
 		"test": "vitest run",
 		"api:generate": "LOG_LEVEL=silent node dist/generate-openapi.js",
 		"dev": "node --watch --watch-preserve-output --env-file-if-exists=../../.env dist/main.js",
-		"start": "WEB_ROOT=../web/dist node --env-file-if-exists=../../.env dist/main.js"
+		"start": "WEB_ROOT=../web/dist ADMIN_ROOT=../admin/dist node --env-file-if-exists=../../.env dist/main.js"
 	},
 	"dependencies": {
 		"@intelika/swagger-theme": "^2.2.0",

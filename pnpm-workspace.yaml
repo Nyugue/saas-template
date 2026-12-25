@@ -21,6 +21,8 @@ overrides:
   "nestjs-zod>@nestjs/swagger:peer": ^7.4.2 || ^8.0.0 || ^11.0.0 || ^12.0.0
   "@nestjs/swagger>typescript:peer": ^5.5.0 || ^6.0.0 || ^7.0.0
   "nuqs>react-router-dom:peer": ^5 || ^6 || ^7 || ^8
+  "ra-core>react-router:peer": ^6.28.1 || ^7.1.1 || ^8.0.0
+  "ra-core>react-router-dom:peer": ^6.28.1 || ^7.1.1 || ^8.0.0
 
 packageExtensions:
   kysely-codegen:
@@ -37,5 +39,6 @@ trustPolicyExclude:
 
 minimumReleaseAge: 1440
 minimumReleaseAgeExclude:
+  - mantine-admin-kit
   - mantine-blocks
   - mantine-saas-kit

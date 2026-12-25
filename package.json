@@ -19,6 +19,7 @@
 		"db:bootstrap": "turbo run build --filter=@saas/api && node --env-file-if-exists=.env apps/api/dist/db-bootstrap.js",
 		"db:migrate": "turbo run build --filter=@saas/api && node --env-file-if-exists=.env apps/api/dist/migrate.js",
 		"db:types": "turbo run db:types",
+		"platform-admin": "turbo run build --filter=@saas/api --output-logs=errors-only && node --env-file-if-exists=.env apps/api/dist/platform-admin.js",
 		"api:generate": "turbo run api:generate",
 		"lint:ci": "biome ci --error-on-warnings . && knip"
 	},

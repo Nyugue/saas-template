@@ -38,6 +38,10 @@ export async function createApp(options: AppOptions): Promise<NestExpressApplica
 		swaggerOptions: { defaultModelsExpandDepth: -1 },
 	});
 
+	if (options.adminRoot) {
+		serveWebApp(app, resolve(options.adminRoot), "/admin");
+	}
+
 	if (options.webRoot) {
 		serveWebApp(app, resolve(options.webRoot));
 	}
@@ -45,11 +49,12 @@ export async function createApp(options: AppOptions): Promise<NestExpressApplica
 	return app;
 }
 
-function serveWebApp(app: NestExpressApplication, root: string) {
-	app.useStaticAssets(join(root, "assets"), { prefix: "/assets", immutable: true, maxAge: "1y" });
-	app.useStaticAssets(root, { index: false, redirect: false });
+function serveWebApp(app: NestExpressApplication, root: string, base = "") {
+	app.useStaticAssets(join(root, "assets"), { prefix: `${base}/assets`, immutable: true, maxAge: "1y" });
+	app.useStaticAssets(root, { index: false, redirect: false, prefix: base || "/" });
 
 	app.use(
+		base || "/",
 		(
 			request: { method: string; path: string },
 			response: { setHeader(name: string, value: string): void; sendFile(path: string): void },

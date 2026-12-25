@@ -5,6 +5,7 @@ export const userSchema = z.object({
 	email: z.email(),
 	name: z.string().nullable(),
 });
+export type User = z.infer<typeof userSchema>;
 
 export const updateProfileSchema = z.strictObject({
 	name: z.string().trim().min(1).max(100),

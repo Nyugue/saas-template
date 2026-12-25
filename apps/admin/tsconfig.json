@@ -1,0 +1,19 @@
+{
+	"extends": "../../tsconfig.base.json",
+	"compilerOptions": {
+		"lib": ["es2023", "dom", "dom.iterable"],
+		"module": "preserve",
+		"moduleResolution": "bundler",
+		"jsx": "react-jsx",
+		"noEmit": true,
+		"allowImportingTsExtensions": true,
+		"rewriteRelativeImportExtensions": false,
+		"experimentalDecorators": false,
+		"emitDecoratorMetadata": false,
+		"declaration": false,
+		"declarationMap": false,
+		"sourceMap": false,
+		"types": ["vite/client"]
+	},
+	"include": ["src", "vite.config.ts"]
+}

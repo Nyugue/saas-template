@@ -79,4 +79,19 @@ export const identityMigrations: MigrationSet = {
 			`.execute(db);
 		},
 	},
+	"20261224230000_identity_platform_admins": {
+		up: async (db) => {
+			await sql`
+				CREATE TABLE identity_platform_admins (
+					email text PRIMARY KEY,
+					provider_subject text,
+					created_at timestamptz NOT NULL DEFAULT now()
+				)
+			`.execute(db);
+
+			await sql`ALTER TABLE identity_platform_admins ENABLE ROW LEVEL SECURITY, FORCE ROW LEVEL SECURITY`.execute(db);
+
+			await sql`CREATE POLICY system_only ON identity_platform_admins USING (false)`.execute(db);
+		},
+	},
 };

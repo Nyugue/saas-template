@@ -9,6 +9,7 @@ const env = parseEnv(
 	databaseEnvSchema.extend(supabaseEnvSchema.shape).extend({
 		PORT: z.coerce.number().int().default(3000),
 		WEB_ROOT: z.string().min(1).optional(),
+		ADMIN_ROOT: z.string().min(1).optional(),
 		SMTP_URL: z.url({ protocol: /^smtps?$/ }),
 		MAIL_FROM: z.string().min(1),
 		WEB_URL: z.url(),
@@ -21,6 +22,7 @@ const app = await createApp({
 	mail: { transport: new SmtpTransport({ url: env.SMTP_URL }), from: env.MAIL_FROM },
 	publicConfig: { supabaseUrl: env.SUPABASE_URL, supabasePublishableKey: env.SUPABASE_PUBLISHABLE_KEY },
 	webRoot: env.WEB_ROOT,
+	adminRoot: env.ADMIN_ROOT,
 	webUrl: env.WEB_URL,
 });
 

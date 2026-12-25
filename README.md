@@ -27,6 +27,15 @@ Put the project's URL and publishable key in `.env` as `SUPABASE_URL` and `SUPAB
 - **Site URL**: the web app's address, `http://localhost:5173` in development.
 - **Redirect URLs**: the same address followed by `/**`.
 
+## Admin panel
+
+`pnpm dev` serves it at http://localhost:5174/admin/, and the Docker image at `/admin`. To manage platform admins :
+
+```bash
+pnpm platform-admin add ada@example.com
+pnpm platform-admin remove ada@example.com
+```
+
 ## Database roles
 
 | Variable                 | Role                                                                                                                                                                  |

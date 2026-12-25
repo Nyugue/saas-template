@@ -10,11 +10,12 @@ RUN pnpm install --frozen-lockfile \
 
 FROM node:26-slim
 WORKDIR /app
-ENV NODE_ENV=production PORT=3000 WEB_ROOT=/app/apps/web/dist
+ENV NODE_ENV=production PORT=3000 WEB_ROOT=/app/apps/web/dist ADMIN_ROOT=/app/apps/admin/dist
 COPY --from=build /app/node_modules node_modules
 COPY --from=build /app/packages packages
 COPY --from=build /app/apps/api apps/api
 COPY --from=build /app/apps/web/dist apps/web/dist
+COPY --from=build /app/apps/admin/dist apps/admin/dist
 USER node
 EXPOSE 3000
 

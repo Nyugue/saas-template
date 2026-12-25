@@ -7,10 +7,12 @@ import {
 	CurrentUserInterceptor,
 	IdentityModule,
 	type IdentityProvider,
+	PlatformAdminInterceptor,
 	TenantInterceptor,
 } from "@saas/identity";
 import { LoggerModule } from "nestjs-pino";
 import { ZodSerializerInterceptor } from "nestjs-zod";
+import { AdminController } from "./admin.controller.ts";
 import { ConfigController, PublicConfig } from "./config.controller.ts";
 import { ErrorFilter, ValidationPipe } from "./http.ts";
 import { InvitationsController } from "./invitations.controller.ts";
@@ -25,6 +27,7 @@ export interface AppOptions {
 	mail: MailModuleRootOptions;
 	publicConfig: PublicConfig;
 	webRoot?: string | undefined;
+	adminRoot?: string | undefined;
 	webUrl: string;
 }
 
@@ -39,7 +42,14 @@ export class AppModule {
 				IdentityModule.forRoot({ provider: options.identityProvider, webUrl: options.webUrl }),
 				MailModule.forRoot({ ...options.mail, retry: false }),
 			],
-			controllers: [ConfigController, MeController, OrganizationsController, InvitationsController, MembersController],
+			controllers: [
+				ConfigController,
+				MeController,
+				OrganizationsController,
+				InvitationsController,
+				MembersController,
+				AdminController,
+			],
 			providers: [
 				{ provide: PublicConfig, useValue: options.publicConfig },
 				{ provide: APP_GUARD, useExisting: AuthenticationGuard },
@@ -48,6 +58,7 @@ export class AppModule {
 				{ provide: APP_INTERCEPTOR, useExisting: RequestTransactionInterceptor },
 				{ provide: APP_INTERCEPTOR, useExisting: CurrentUserInterceptor },
 				{ provide: APP_INTERCEPTOR, useExisting: TenantInterceptor },
+				{ provide: APP_INTERCEPTOR, useExisting: PlatformAdminInterceptor },
 				{ provide: APP_INTERCEPTOR, useClass: ZodSerializerInterceptor },
 			],
 		};

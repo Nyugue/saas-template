@@ -1,6 +1,8 @@
 import { Body, Controller, Post } from "@nestjs/common";
 import { DiscoveryService } from "@nestjs/core";
 import { errorSchema } from "@saas/contracts";
+import { createDatabase } from "@saas/core";
+import { addPlatformAdmin, type IdentityTables } from "@saas/identity";
 import { ZodSerializerDto } from "nestjs-zod";
 import { afterAll, beforeAll, expect, test } from "vitest";
 import { ErrorDto } from "./http.ts";
@@ -80,6 +82,30 @@ test("every route needs an access token, except the ones listed here", async () 
 	}
 
 	expect(open.sort()).toEqual(PUBLIC_ROUTES);
+});
+
+test("the routes that read across tenants answer platform admins only", async () => {
+	const ada = { subject: "provider-ada", email: "Ada@example.com" };
+	const adminRoutes = routes.filter((route) => route.path.startsWith("/admin"));
+
+	const query = (path: string) => (path.endsWith("/batch") ? "?ids=00000000-0000-0000-0000-000000000000" : "");
+
+	const statuses = () =>
+		Promise.all(adminRoutes.map(async ({ path }) => (await app.request(path + query(path), { as: ada })).status));
+
+	expect(adminRoutes.length).toBeGreaterThan(0);
+	expect(new Set(await statuses())).toEqual(new Set([404]));
+
+	const db = createDatabase<IdentityTables>(app.database.systemUrl);
+
+	await addPlatformAdmin(db, ada.email).finally(() => db.destroy());
+
+	expect(new Set(await statuses())).toEqual(new Set([200]));
+
+	const status = async (as: typeof ada) => (await app.request("/admin/me", { as })).status;
+
+	expect(await status({ ...ada, subject: "provider-impostor" })).toBe(404);
+	expect(await status({ ...ada, email: "ada@new.example" })).toBe(200);
 });
 
 test("every failure has the same shape, and says nothing of the server's insides", async () => {

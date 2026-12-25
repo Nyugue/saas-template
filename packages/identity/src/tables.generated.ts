@@ -37,6 +37,12 @@ export interface IdentityOrganizations {
   updated_at: Generated<Timestamp>;
 }
 
+export interface IdentityPlatformAdmins {
+  created_at: Generated<Timestamp>;
+  email: string;
+  provider_subject: string | null;
+}
+
 export interface IdentityUsers {
   created_at: Generated<Timestamp>;
   email: string;
@@ -50,5 +56,6 @@ export interface DB {
   identity_invitations: IdentityInvitations;
   identity_memberships: IdentityMemberships;
   identity_organizations: IdentityOrganizations;
+  identity_platform_admins: IdentityPlatformAdmins;
   identity_users: IdentityUsers;
 }
