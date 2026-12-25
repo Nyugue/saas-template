@@ -254,10 +254,10 @@ importers:
     dependencies:
       '@mantine/core':
         specifier: 10.0.0-alpha.0
-        version: 10.0.0-alpha.0(@mantine/hooks@10.0.0-alpha.0(react@19.3.1))(@types/react@19.3.4)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+        version: 10.0.0-alpha.0(@mantine/hooks@10.0.0-alpha.1(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(@types/react@19.3.4)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
       '@mantine/hooks':
-        specifier: 10.0.0-alpha.0
-        version: 10.0.0-alpha.0(react@19.3.1)
+        specifier: 10.0.0-alpha.1
+        version: 10.0.0-alpha.1(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
       '@saas/contracts':
         specifier: workspace:*
         version: link:../../packages/contracts
@@ -272,10 +272,10 @@ importers:
         version: 5.108.9(@types/react@19.3.4)(react@19.3.1)
       mantine-admin-kit:
         specifier: 0.0.1-alpha.2
-        version: 0.0.1-alpha.2(3f4571700aa91e68a7a6b17429ff67de)
+        version: 0.0.1-alpha.2(c6290046510e5bf114280efe9f4780e8)
       mantine-blocks:
         specifier: 0.0.1-alpha.2
-        version: 0.0.1-alpha.2(@mantine/core@10.0.0-alpha.0(@mantine/hooks@10.0.0-alpha.0(react@19.3.1))(@types/react@19.3.4)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(@mantine/hooks@10.0.0-alpha.0(react@19.3.1))(@tanstack/react-query@5.108.9(@types/react@19.3.4)(react@19.3.1))(@types/react-dom@19.3.0(@types/react@19.3.4))(@types/react@19.3.4)(immer@11.2.16)(nuqs@2.10.3(react-router@8.5.5(@types/react-dom@19.3.0(@types/react@19.3.4))(@types/react@19.3.4)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(react-router@8.5.5(@types/react-dom@19.3.0(@types/react@19.3.4))(@types/react@19.3.4)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(react@19.3.1))(react-dom@19.3.1(react@19.3.1))(react-is@19.3.1)(react-router@8.5.5(@types/react-dom@19.3.0(@types/react@19.3.4))(@types/react@19.3.4)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(react@19.3.1)(redux@5.0.1)(use-sync-external-store@1.7.0(react@19.3.1))
+        version: 0.0.1-alpha.2(@mantine/core@10.0.0-alpha.0(@mantine/hooks@10.0.0-alpha.1(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(@types/react@19.3.4)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(@mantine/hooks@10.0.0-alpha.1(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(@tanstack/react-query@5.108.9(@types/react@19.3.4)(react@19.3.1))(@types/react-dom@19.3.0(@types/react@19.3.4))(@types/react@19.3.4)(immer@11.2.16)(nuqs@2.10.3(react-router@8.5.5(@types/react-dom@19.3.0(@types/react@19.3.4))(@types/react@19.3.4)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(react-router@8.5.5(@types/react-dom@19.3.0(@types/react@19.3.4))(@types/react@19.3.4)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(react@19.3.1))(react-dom@19.3.1(react@19.3.1))(react-is@19.3.1)(react-router@8.5.5(@types/react-dom@19.3.0(@types/react@19.3.4))(@types/react@19.3.4)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(react@19.3.1)(redux@5.0.1)(use-sync-external-store@1.7.0(react@19.3.1))
       nuqs:
         specifier: ^2.10.3
         version: 2.10.3(react-router@8.5.5(@types/react-dom@19.3.0(@types/react@19.3.4))(@types/react@19.3.4)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(react-router@8.5.5(@types/react-dom@19.3.0(@types/react@19.3.4))(@types/react@19.3.4)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(react@19.3.1)
@@ -385,10 +385,10 @@ importers:
     dependencies:
       '@mantine/core':
         specifier: 10.0.0-alpha.0
-        version: 10.0.0-alpha.0(@mantine/hooks@10.0.0-alpha.0(react@19.3.1))(@types/react@19.3.4)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+        version: 10.0.0-alpha.0(@mantine/hooks@10.0.0-alpha.1(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(@types/react@19.3.4)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
       '@mantine/hooks':
-        specifier: 10.0.0-alpha.0
-        version: 10.0.0-alpha.0(react@19.3.1)
+        specifier: 10.0.0-alpha.1
+        version: 10.0.0-alpha.1(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
       '@saas/contracts':
         specifier: workspace:*
         version: link:../../packages/contracts
@@ -403,10 +403,10 @@ importers:
         version: 5.108.9(@types/react@19.3.4)(react@19.3.1)
       mantine-blocks:
         specifier: 0.0.1-alpha.2
-        version: 0.0.1-alpha.2(@mantine/core@10.0.0-alpha.0(@mantine/hooks@10.0.0-alpha.0(react@19.3.1))(@types/react@19.3.4)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(@mantine/hooks@10.0.0-alpha.0(react@19.3.1))(@tanstack/react-query@5.108.9(@types/react@19.3.4)(react@19.3.1))(@types/react-dom@19.3.0(@types/react@19.3.4))(@types/react@19.3.4)(immer@11.2.16)(nuqs@2.10.3(react-router@8.5.5(@types/react-dom@19.3.0(@types/react@19.3.4))(@types/react@19.3.4)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(react-router@8.5.5(@types/react-dom@19.3.0(@types/react@19.3.4))(@types/react@19.3.4)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(react@19.3.1))(react-dom@19.3.1(react@19.3.1))(react-is@19.3.1)(react-router@8.5.5(@types/react-dom@19.3.0(@types/react@19.3.4))(@types/react@19.3.4)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(react@19.3.1)(redux@5.0.1)(use-sync-external-store@1.7.0(react@19.3.1))
+        version: 0.0.1-alpha.2(@mantine/core@10.0.0-alpha.0(@mantine/hooks@10.0.0-alpha.1(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(@types/react@19.3.4)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(@mantine/hooks@10.0.0-alpha.1(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(@tanstack/react-query@5.108.9(@types/react@19.3.4)(react@19.3.1))(@types/react-dom@19.3.0(@types/react@19.3.4))(@types/react@19.3.4)(immer@11.2.16)(nuqs@2.10.3(react-router@8.5.5(@types/react-dom@19.3.0(@types/react@19.3.4))(@types/react@19.3.4)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(react-router@8.5.5(@types/react-dom@19.3.0(@types/react@19.3.4))(@types/react@19.3.4)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(react@19.3.1))(react-dom@19.3.1(react@19.3.1))(react-is@19.3.1)(react-router@8.5.5(@types/react-dom@19.3.0(@types/react@19.3.4))(@types/react@19.3.4)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(react@19.3.1)(redux@5.0.1)(use-sync-external-store@1.7.0(react@19.3.1))
       mantine-saas-kit:
         specifier: 0.0.1-alpha.2
-        version: 0.0.1-alpha.2(1e0ab0cab0a258ab66ca73e008a56fcb)
+        version: 0.0.1-alpha.2(02e62dc171b567b54f5a4c06e5d86264)
       nuqs:
         specifier: ^2.10.3
         version: 2.10.3(react-router@8.5.5(@types/react-dom@19.3.0(@types/react@19.3.4))(@types/react@19.3.4)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(react-router@8.5.5(@types/react-dom@19.3.0(@types/react@19.3.4))(@types/react@19.3.4)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(react@19.3.1)
@@ -781,10 +781,11 @@ packages:
     peerDependencies:
       react: ^19.2.0
 
-  '@mantine/hooks@10.0.0-alpha.0':
-    resolution: {integrity: sha512-swwEEm+Pkwn6Cfxj+OT2f7Pa2rdCtgUN91odsMU1y08vv0N/IiXc3BpxTJVXLo0je5OgH+/EfbE3Bz+lXD9kLA==}
+  '@mantine/hooks@10.0.0-alpha.1':
+    resolution: {integrity: sha512-+M8ehhe7k2BQYFG8PzjU4xHZDtnkQpVyeTyaAMgOnjA4FH8FG9Ga5eOMP1hzBs4aUsPApfUpglf+0R2GBSGt/Q==}
     peerDependencies:
       react: ^19.2.0
+      react-dom: ^19.2.0
 
   '@mantine/lightbox@10.0.0-alpha.0':
     resolution: {integrity: sha512-EPrpSStBv7TiZF0KVxt2G74paDQEGUytvQn7PaBtZbmFMDh96jN/lLGSNQA8Q5skQCQWSSneEFb5MZ284uAZ5Q==}
@@ -3903,28 +3904,28 @@ snapshots:
 
   '@lukeed/csprng@1.1.0': {}
 
-  '@mantine/charts@10.0.0-alpha.0(@mantine/core@10.0.0-alpha.0(@mantine/hooks@10.0.0-alpha.0(react@19.3.1))(@types/react@19.3.4)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(@mantine/hooks@10.0.0-alpha.0(react@19.3.1))(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(recharts@3.11.3(@types/react@19.3.4)(react-dom@19.3.1(react@19.3.1))(react-is@19.3.1)(react@19.3.1)(redux@5.0.1))':
+  '@mantine/charts@10.0.0-alpha.0(@mantine/core@10.0.0-alpha.0(@mantine/hooks@10.0.0-alpha.1(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(@types/react@19.3.4)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(@mantine/hooks@10.0.0-alpha.1(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(recharts@3.11.3(@types/react@19.3.4)(react-dom@19.3.1(react@19.3.1))(react-is@19.3.1)(react@19.3.1)(redux@5.0.1))':
     dependencies:
-      '@mantine/core': 10.0.0-alpha.0(@mantine/hooks@10.0.0-alpha.0(react@19.3.1))(@types/react@19.3.4)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
-      '@mantine/hooks': 10.0.0-alpha.0(react@19.3.1)
+      '@mantine/core': 10.0.0-alpha.0(@mantine/hooks@10.0.0-alpha.1(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(@types/react@19.3.4)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+      '@mantine/hooks': 10.0.0-alpha.1(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
       es-toolkit: 1.54.0
       react: 19.3.1
       react-dom: 19.3.1(react@19.3.1)
       recharts: 3.11.3(@types/react@19.3.4)(react-dom@19.3.1(react@19.3.1))(react-is@19.3.1)(react@19.3.1)(redux@5.0.1)
 
-  '@mantine/code-highlight@10.0.0-alpha.0(@mantine/core@10.0.0-alpha.0(@mantine/hooks@10.0.0-alpha.0(react@19.3.1))(@types/react@19.3.4)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(@mantine/hooks@10.0.0-alpha.0(react@19.3.1))(react-dom@19.3.1(react@19.3.1))(react@19.3.1)':
+  '@mantine/code-highlight@10.0.0-alpha.0(@mantine/core@10.0.0-alpha.0(@mantine/hooks@10.0.0-alpha.1(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(@types/react@19.3.4)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(@mantine/hooks@10.0.0-alpha.1(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(react-dom@19.3.1(react@19.3.1))(react@19.3.1)':
     dependencies:
-      '@mantine/core': 10.0.0-alpha.0(@mantine/hooks@10.0.0-alpha.0(react@19.3.1))(@types/react@19.3.4)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
-      '@mantine/hooks': 10.0.0-alpha.0(react@19.3.1)
+      '@mantine/core': 10.0.0-alpha.0(@mantine/hooks@10.0.0-alpha.1(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(@types/react@19.3.4)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+      '@mantine/hooks': 10.0.0-alpha.1(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
       clsx: 2.1.1
       diff: 9.0.0
       react: 19.3.1
       react-dom: 19.3.1(react@19.3.1)
 
-  '@mantine/core@10.0.0-alpha.0(@mantine/hooks@10.0.0-alpha.0(react@19.3.1))(@types/react@19.3.4)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)':
+  '@mantine/core@10.0.0-alpha.0(@mantine/hooks@10.0.0-alpha.1(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(@types/react@19.3.4)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)':
     dependencies:
       '@floating-ui/react': 0.27.20(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
-      '@mantine/hooks': 10.0.0-alpha.0(react@19.3.1)
+      '@mantine/hooks': 10.0.0-alpha.1(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
       clsx: 2.1.1
       react: 19.3.1
       react-dom: 19.3.1(react@19.3.1)
@@ -3933,19 +3934,19 @@ snapshots:
     transitivePeerDependencies:
       - '@types/react'
 
-  '@mantine/dates@10.0.0-alpha.0(@mantine/core@10.0.0-alpha.0(@mantine/hooks@10.0.0-alpha.0(react@19.3.1))(@types/react@19.3.4)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(@mantine/hooks@10.0.0-alpha.0(react@19.3.1))(dayjs@1.11.23)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)':
+  '@mantine/dates@10.0.0-alpha.0(@mantine/core@10.0.0-alpha.0(@mantine/hooks@10.0.0-alpha.1(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(@types/react@19.3.4)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(@mantine/hooks@10.0.0-alpha.1(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(dayjs@1.11.23)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)':
     dependencies:
-      '@mantine/core': 10.0.0-alpha.0(@mantine/hooks@10.0.0-alpha.0(react@19.3.1))(@types/react@19.3.4)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
-      '@mantine/hooks': 10.0.0-alpha.0(react@19.3.1)
+      '@mantine/core': 10.0.0-alpha.0(@mantine/hooks@10.0.0-alpha.1(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(@types/react@19.3.4)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+      '@mantine/hooks': 10.0.0-alpha.1(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
       clsx: 2.1.1
       dayjs: 1.11.23
       react: 19.3.1
       react-dom: 19.3.1(react@19.3.1)
 
-  '@mantine/dropzone@10.0.0-alpha.0(@mantine/core@10.0.0-alpha.0(@mantine/hooks@10.0.0-alpha.0(react@19.3.1))(@types/react@19.3.4)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(@mantine/hooks@10.0.0-alpha.0(react@19.3.1))(@types/react@19.3.4)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)':
+  '@mantine/dropzone@10.0.0-alpha.0(@mantine/core@10.0.0-alpha.0(@mantine/hooks@10.0.0-alpha.1(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(@types/react@19.3.4)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(@mantine/hooks@10.0.0-alpha.1(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(@types/react@19.3.4)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)':
     dependencies:
-      '@mantine/core': 10.0.0-alpha.0(@mantine/hooks@10.0.0-alpha.0(react@19.3.1))(@types/react@19.3.4)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
-      '@mantine/hooks': 10.0.0-alpha.0(react@19.3.1)
+      '@mantine/core': 10.0.0-alpha.0(@mantine/hooks@10.0.0-alpha.1(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(@types/react@19.3.4)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+      '@mantine/hooks': 10.0.0-alpha.1(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
       react: 19.3.1
       react-dom: 19.3.1(react@19.3.1)
       react-dropzone: 20.2.1(@types/react@19.3.4)(react@19.3.1)
@@ -3958,33 +3959,34 @@ snapshots:
       fast-deep-equal: 3.1.3
       react: 19.3.1
 
-  '@mantine/hooks@10.0.0-alpha.0(react@19.3.1)':
+  '@mantine/hooks@10.0.0-alpha.1(react-dom@19.3.1(react@19.3.1))(react@19.3.1)':
     dependencies:
       react: 19.3.1
+      react-dom: 19.3.1(react@19.3.1)
 
-  '@mantine/lightbox@10.0.0-alpha.0(@mantine/core@10.0.0-alpha.0(@mantine/hooks@10.0.0-alpha.0(react@19.3.1))(@types/react@19.3.4)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(@mantine/hooks@10.0.0-alpha.0(react@19.3.1))(embla-carousel-react@8.6.0(react@19.3.1))(embla-carousel@8.6.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)':
+  '@mantine/lightbox@10.0.0-alpha.0(@mantine/core@10.0.0-alpha.0(@mantine/hooks@10.0.0-alpha.1(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(@types/react@19.3.4)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(@mantine/hooks@10.0.0-alpha.1(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(embla-carousel-react@8.6.0(react@19.3.1))(embla-carousel@8.6.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)':
     dependencies:
-      '@mantine/core': 10.0.0-alpha.0(@mantine/hooks@10.0.0-alpha.0(react@19.3.1))(@types/react@19.3.4)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
-      '@mantine/hooks': 10.0.0-alpha.0(react@19.3.1)
+      '@mantine/core': 10.0.0-alpha.0(@mantine/hooks@10.0.0-alpha.1(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(@types/react@19.3.4)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+      '@mantine/hooks': 10.0.0-alpha.1(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
       '@mantine/store': 10.0.0-alpha.0(react@19.3.1)
       embla-carousel: 8.6.0
       embla-carousel-react: 8.6.0(react@19.3.1)
       react: 19.3.1
       react-dom: 19.3.1(react@19.3.1)
 
-  '@mantine/notifications@10.0.0-alpha.0(@mantine/core@10.0.0-alpha.0(@mantine/hooks@10.0.0-alpha.0(react@19.3.1))(@types/react@19.3.4)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(@mantine/hooks@10.0.0-alpha.0(react@19.3.1))(react-dom@19.3.1(react@19.3.1))(react@19.3.1)':
+  '@mantine/notifications@10.0.0-alpha.0(@mantine/core@10.0.0-alpha.0(@mantine/hooks@10.0.0-alpha.1(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(@types/react@19.3.4)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(@mantine/hooks@10.0.0-alpha.1(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(react-dom@19.3.1(react@19.3.1))(react@19.3.1)':
     dependencies:
-      '@mantine/core': 10.0.0-alpha.0(@mantine/hooks@10.0.0-alpha.0(react@19.3.1))(@types/react@19.3.4)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
-      '@mantine/hooks': 10.0.0-alpha.0(react@19.3.1)
+      '@mantine/core': 10.0.0-alpha.0(@mantine/hooks@10.0.0-alpha.1(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(@types/react@19.3.4)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+      '@mantine/hooks': 10.0.0-alpha.1(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
       '@mantine/store': 10.0.0-alpha.0(react@19.3.1)
       react: 19.3.1
       react-dom: 19.3.1(react@19.3.1)
       react-transition-group: 4.4.5(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
 
-  '@mantine/spotlight@10.0.0-alpha.0(@mantine/core@10.0.0-alpha.0(@mantine/hooks@10.0.0-alpha.0(react@19.3.1))(@types/react@19.3.4)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(@mantine/hooks@10.0.0-alpha.0(react@19.3.1))(react-dom@19.3.1(react@19.3.1))(react@19.3.1)':
+  '@mantine/spotlight@10.0.0-alpha.0(@mantine/core@10.0.0-alpha.0(@mantine/hooks@10.0.0-alpha.1(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(@types/react@19.3.4)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(@mantine/hooks@10.0.0-alpha.1(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(react-dom@19.3.1(react@19.3.1))(react@19.3.1)':
     dependencies:
-      '@mantine/core': 10.0.0-alpha.0(@mantine/hooks@10.0.0-alpha.0(react@19.3.1))(@types/react@19.3.4)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
-      '@mantine/hooks': 10.0.0-alpha.0(react@19.3.1)
+      '@mantine/core': 10.0.0-alpha.0(@mantine/hooks@10.0.0-alpha.1(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(@types/react@19.3.4)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+      '@mantine/hooks': 10.0.0-alpha.1(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
       '@mantine/store': 10.0.0-alpha.0(react@19.3.1)
       react: 19.3.1
       react-dom: 19.3.1(react@19.3.1)
@@ -5539,14 +5541,14 @@ snapshots:
     dependencies:
       '@jridgewell/sourcemap-codec': 1.6.0
 
-  mantine-admin-kit@0.0.1-alpha.2(3f4571700aa91e68a7a6b17429ff67de):
+  mantine-admin-kit@0.0.1-alpha.2(c6290046510e5bf114280efe9f4780e8):
     dependencies:
-      '@mantine/core': 10.0.0-alpha.0(@mantine/hooks@10.0.0-alpha.0(react@19.3.1))(@types/react@19.3.4)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
-      '@mantine/hooks': 10.0.0-alpha.0(react@19.3.1)
+      '@mantine/core': 10.0.0-alpha.0(@mantine/hooks@10.0.0-alpha.1(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(@types/react@19.3.4)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+      '@mantine/hooks': 10.0.0-alpha.1(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
       '@tabler/icons-react': 3.61.0(react@19.3.1)
       '@tanstack/react-query': 5.108.9(@types/react@19.3.4)(react@19.3.1)
-      mantine-blocks: 0.0.1-alpha.2(@mantine/core@10.0.0-alpha.0(@mantine/hooks@10.0.0-alpha.0(react@19.3.1))(@types/react@19.3.4)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(@mantine/hooks@10.0.0-alpha.0(react@19.3.1))(@tanstack/react-query@5.108.9(@types/react@19.3.4)(react@19.3.1))(@types/react-dom@19.3.0(@types/react@19.3.4))(@types/react@19.3.4)(immer@11.2.16)(nuqs@2.10.3(react-router@8.5.5(@types/react-dom@19.3.0(@types/react@19.3.4))(@types/react@19.3.4)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(react-router@8.5.5(@types/react-dom@19.3.0(@types/react@19.3.4))(@types/react@19.3.4)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(react@19.3.1))(react-dom@19.3.1(react@19.3.1))(react-is@19.3.1)(react-router@8.5.5(@types/react-dom@19.3.0(@types/react@19.3.4))(@types/react@19.3.4)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(react@19.3.1)(redux@5.0.1)(use-sync-external-store@1.7.0(react@19.3.1))
-      mantine-saas-kit: 0.0.1-alpha.2(1e0ab0cab0a258ab66ca73e008a56fcb)
+      mantine-blocks: 0.0.1-alpha.2(@mantine/core@10.0.0-alpha.0(@mantine/hooks@10.0.0-alpha.1(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(@types/react@19.3.4)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(@mantine/hooks@10.0.0-alpha.1(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(@tanstack/react-query@5.108.9(@types/react@19.3.4)(react@19.3.1))(@types/react-dom@19.3.0(@types/react@19.3.4))(@types/react@19.3.4)(immer@11.2.16)(nuqs@2.10.3(react-router@8.5.5(@types/react-dom@19.3.0(@types/react@19.3.4))(@types/react@19.3.4)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(react-router@8.5.5(@types/react-dom@19.3.0(@types/react@19.3.4))(@types/react@19.3.4)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(react@19.3.1))(react-dom@19.3.1(react@19.3.1))(react-is@19.3.1)(react-router@8.5.5(@types/react-dom@19.3.0(@types/react@19.3.4))(@types/react@19.3.4)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(react@19.3.1)(redux@5.0.1)(use-sync-external-store@1.7.0(react@19.3.1))
+      mantine-saas-kit: 0.0.1-alpha.2(02e62dc171b567b54f5a4c06e5d86264)
       nuqs: 2.10.3(react-router@8.5.5(@types/react-dom@19.3.0(@types/react@19.3.4))(@types/react@19.3.4)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(react-router@8.5.5(@types/react-dom@19.3.0(@types/react@19.3.4))(@types/react@19.3.4)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(react@19.3.1)
       ra-core: 5.15.9(@tanstack/react-query@5.108.9(@types/react@19.3.4)(react@19.3.1))(react-dom@19.3.1(react@19.3.1))(react-hook-form@7.94.0(@types/react@19.3.4)(react@19.3.1))(react-router@8.5.5(@types/react-dom@19.3.0(@types/react@19.3.4))(@types/react@19.3.4)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(react-router@8.5.5(@types/react-dom@19.3.0(@types/react@19.3.4))(@types/react@19.3.4)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(react@19.3.1)
       ra-i18n-polyglot: 5.15.9(@tanstack/react-query@5.108.9(@types/react@19.3.4)(react@19.3.1))(react-dom@19.3.1(react@19.3.1))(react-hook-form@7.94.0(@types/react@19.3.4)(react@19.3.1))(react-router@8.5.5(@types/react-dom@19.3.0(@types/react@19.3.4))(@types/react@19.3.4)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(react-router@8.5.5(@types/react-dom@19.3.0(@types/react@19.3.4))(@types/react@19.3.4)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(react@19.3.1)
@@ -5558,19 +5560,19 @@ snapshots:
       - react-router
       - react-router-dom
 
-  mantine-blocks@0.0.1-alpha.2(@mantine/core@10.0.0-alpha.0(@mantine/hooks@10.0.0-alpha.0(react@19.3.1))(@types/react@19.3.4)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(@mantine/hooks@10.0.0-alpha.0(react@19.3.1))(@tanstack/react-query@5.108.9(@types/react@19.3.4)(react@19.3.1))(@types/react-dom@19.3.0(@types/react@19.3.4))(@types/react@19.3.4)(immer@11.2.16)(nuqs@2.10.3(react-router@8.5.5(@types/react-dom@19.3.0(@types/react@19.3.4))(@types/react@19.3.4)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(react-router@8.5.5(@types/react-dom@19.3.0(@types/react@19.3.4))(@types/react@19.3.4)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(react@19.3.1))(react-dom@19.3.1(react@19.3.1))(react-is@19.3.1)(react-router@8.5.5(@types/react-dom@19.3.0(@types/react@19.3.4))(@types/react@19.3.4)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(react@19.3.1)(redux@5.0.1)(use-sync-external-store@1.7.0(react@19.3.1)):
+  mantine-blocks@0.0.1-alpha.2(@mantine/core@10.0.0-alpha.0(@mantine/hooks@10.0.0-alpha.1(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(@types/react@19.3.4)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(@mantine/hooks@10.0.0-alpha.1(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(@tanstack/react-query@5.108.9(@types/react@19.3.4)(react@19.3.1))(@types/react-dom@19.3.0(@types/react@19.3.4))(@types/react@19.3.4)(immer@11.2.16)(nuqs@2.10.3(react-router@8.5.5(@types/react-dom@19.3.0(@types/react@19.3.4))(@types/react@19.3.4)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(react-router@8.5.5(@types/react-dom@19.3.0(@types/react@19.3.4))(@types/react@19.3.4)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(react@19.3.1))(react-dom@19.3.1(react@19.3.1))(react-is@19.3.1)(react-router@8.5.5(@types/react-dom@19.3.0(@types/react@19.3.4))(@types/react@19.3.4)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(react@19.3.1)(redux@5.0.1)(use-sync-external-store@1.7.0(react@19.3.1)):
     dependencies:
       '@dagrejs/dagre': 3.1.5
-      '@mantine/charts': 10.0.0-alpha.0(@mantine/core@10.0.0-alpha.0(@mantine/hooks@10.0.0-alpha.0(react@19.3.1))(@types/react@19.3.4)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(@mantine/hooks@10.0.0-alpha.0(react@19.3.1))(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(recharts@3.11.3(@types/react@19.3.4)(react-dom@19.3.1(react@19.3.1))(react-is@19.3.1)(react@19.3.1)(redux@5.0.1))
-      '@mantine/code-highlight': 10.0.0-alpha.0(@mantine/core@10.0.0-alpha.0(@mantine/hooks@10.0.0-alpha.0(react@19.3.1))(@types/react@19.3.4)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(@mantine/hooks@10.0.0-alpha.0(react@19.3.1))(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
-      '@mantine/core': 10.0.0-alpha.0(@mantine/hooks@10.0.0-alpha.0(react@19.3.1))(@types/react@19.3.4)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
-      '@mantine/dates': 10.0.0-alpha.0(@mantine/core@10.0.0-alpha.0(@mantine/hooks@10.0.0-alpha.0(react@19.3.1))(@types/react@19.3.4)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(@mantine/hooks@10.0.0-alpha.0(react@19.3.1))(dayjs@1.11.23)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
-      '@mantine/dropzone': 10.0.0-alpha.0(@mantine/core@10.0.0-alpha.0(@mantine/hooks@10.0.0-alpha.0(react@19.3.1))(@types/react@19.3.4)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(@mantine/hooks@10.0.0-alpha.0(react@19.3.1))(@types/react@19.3.4)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+      '@mantine/charts': 10.0.0-alpha.0(@mantine/core@10.0.0-alpha.0(@mantine/hooks@10.0.0-alpha.1(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(@types/react@19.3.4)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(@mantine/hooks@10.0.0-alpha.1(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(recharts@3.11.3(@types/react@19.3.4)(react-dom@19.3.1(react@19.3.1))(react-is@19.3.1)(react@19.3.1)(redux@5.0.1))
+      '@mantine/code-highlight': 10.0.0-alpha.0(@mantine/core@10.0.0-alpha.0(@mantine/hooks@10.0.0-alpha.1(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(@types/react@19.3.4)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(@mantine/hooks@10.0.0-alpha.1(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+      '@mantine/core': 10.0.0-alpha.0(@mantine/hooks@10.0.0-alpha.1(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(@types/react@19.3.4)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+      '@mantine/dates': 10.0.0-alpha.0(@mantine/core@10.0.0-alpha.0(@mantine/hooks@10.0.0-alpha.1(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(@types/react@19.3.4)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(@mantine/hooks@10.0.0-alpha.1(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(dayjs@1.11.23)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+      '@mantine/dropzone': 10.0.0-alpha.0(@mantine/core@10.0.0-alpha.0(@mantine/hooks@10.0.0-alpha.1(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(@types/react@19.3.4)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(@mantine/hooks@10.0.0-alpha.1(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(@types/react@19.3.4)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
       '@mantine/form': 10.0.0-alpha.0(react@19.3.1)
-      '@mantine/hooks': 10.0.0-alpha.0(react@19.3.1)
-      '@mantine/lightbox': 10.0.0-alpha.0(@mantine/core@10.0.0-alpha.0(@mantine/hooks@10.0.0-alpha.0(react@19.3.1))(@types/react@19.3.4)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(@mantine/hooks@10.0.0-alpha.0(react@19.3.1))(embla-carousel-react@8.6.0(react@19.3.1))(embla-carousel@8.6.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
-      '@mantine/notifications': 10.0.0-alpha.0(@mantine/core@10.0.0-alpha.0(@mantine/hooks@10.0.0-alpha.0(react@19.3.1))(@types/react@19.3.4)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(@mantine/hooks@10.0.0-alpha.0(react@19.3.1))(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
-      '@mantine/spotlight': 10.0.0-alpha.0(@mantine/core@10.0.0-alpha.0(@mantine/hooks@10.0.0-alpha.0(react@19.3.1))(@types/react@19.3.4)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(@mantine/hooks@10.0.0-alpha.0(react@19.3.1))(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+      '@mantine/hooks': 10.0.0-alpha.1(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+      '@mantine/lightbox': 10.0.0-alpha.0(@mantine/core@10.0.0-alpha.0(@mantine/hooks@10.0.0-alpha.1(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(@types/react@19.3.4)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(@mantine/hooks@10.0.0-alpha.1(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(embla-carousel-react@8.6.0(react@19.3.1))(embla-carousel@8.6.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+      '@mantine/notifications': 10.0.0-alpha.0(@mantine/core@10.0.0-alpha.0(@mantine/hooks@10.0.0-alpha.1(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(@types/react@19.3.4)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(@mantine/hooks@10.0.0-alpha.1(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+      '@mantine/spotlight': 10.0.0-alpha.0(@mantine/core@10.0.0-alpha.0(@mantine/hooks@10.0.0-alpha.1(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(@types/react@19.3.4)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(@mantine/hooks@10.0.0-alpha.1(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
       '@mantine/store': 10.0.0-alpha.0(react@19.3.1)
       '@tabler/icons-react': 3.61.0(react@19.3.1)
       '@tanstack/react-query': 5.108.9(@types/react@19.3.4)(react@19.3.1)
@@ -5581,7 +5583,7 @@ snapshots:
       embla-carousel: 8.6.0
       embla-carousel-react: 8.6.0(react@19.3.1)
       ibantools: 4.5.4
-      mantine-datatable: 9.9.3(@mantine/core@10.0.0-alpha.0(@mantine/hooks@10.0.0-alpha.0(react@19.3.1))(@types/react@19.3.4)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(@mantine/hooks@10.0.0-alpha.0(react@19.3.1))(clsx@2.1.1)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+      mantine-datatable: 9.9.3(@mantine/core@10.0.0-alpha.0(@mantine/hooks@10.0.0-alpha.1(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(@types/react@19.3.4)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(@mantine/hooks@10.0.0-alpha.1(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(clsx@2.1.1)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
       nuqs: 2.10.3(react-router@8.5.5(@types/react-dom@19.3.0(@types/react@19.3.4))(@types/react@19.3.4)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(react-router@8.5.5(@types/react-dom@19.3.0(@types/react@19.3.4))(@types/react@19.3.4)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(react@19.3.1)
       react: 19.3.1
       react-dom: 19.3.1(react@19.3.1)
@@ -5597,21 +5599,21 @@ snapshots:
       - redux
       - use-sync-external-store
 
-  mantine-datatable@9.9.3(@mantine/core@10.0.0-alpha.0(@mantine/hooks@10.0.0-alpha.0(react@19.3.1))(@types/react@19.3.4)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(@mantine/hooks@10.0.0-alpha.0(react@19.3.1))(clsx@2.1.1)(react-dom@19.3.1(react@19.3.1))(react@19.3.1):
+  mantine-datatable@9.9.3(@mantine/core@10.0.0-alpha.0(@mantine/hooks@10.0.0-alpha.1(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(@types/react@19.3.4)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(@mantine/hooks@10.0.0-alpha.1(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(clsx@2.1.1)(react-dom@19.3.1(react@19.3.1))(react@19.3.1):
     dependencies:
-      '@mantine/core': 10.0.0-alpha.0(@mantine/hooks@10.0.0-alpha.0(react@19.3.1))(@types/react@19.3.4)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
-      '@mantine/hooks': 10.0.0-alpha.0(react@19.3.1)
+      '@mantine/core': 10.0.0-alpha.0(@mantine/hooks@10.0.0-alpha.1(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(@types/react@19.3.4)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+      '@mantine/hooks': 10.0.0-alpha.1(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
       clsx: 2.1.1
       react: 19.3.1
       react-dom: 19.3.1(react@19.3.1)
 
-  mantine-saas-kit@0.0.1-alpha.2(1e0ab0cab0a258ab66ca73e008a56fcb):
+  mantine-saas-kit@0.0.1-alpha.2(02e62dc171b567b54f5a4c06e5d86264):
     dependencies:
-      '@mantine/code-highlight': 10.0.0-alpha.0(@mantine/core@10.0.0-alpha.0(@mantine/hooks@10.0.0-alpha.0(react@19.3.1))(@types/react@19.3.4)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(@mantine/hooks@10.0.0-alpha.0(react@19.3.1))(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
-      '@mantine/core': 10.0.0-alpha.0(@mantine/hooks@10.0.0-alpha.0(react@19.3.1))(@types/react@19.3.4)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
-      '@mantine/hooks': 10.0.0-alpha.0(react@19.3.1)
+      '@mantine/code-highlight': 10.0.0-alpha.0(@mantine/core@10.0.0-alpha.0(@mantine/hooks@10.0.0-alpha.1(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(@types/react@19.3.4)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(@mantine/hooks@10.0.0-alpha.1(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+      '@mantine/core': 10.0.0-alpha.0(@mantine/hooks@10.0.0-alpha.1(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(@types/react@19.3.4)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+      '@mantine/hooks': 10.0.0-alpha.1(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
       '@tabler/icons-react': 3.61.0(react@19.3.1)
-      mantine-blocks: 0.0.1-alpha.2(@mantine/core@10.0.0-alpha.0(@mantine/hooks@10.0.0-alpha.0(react@19.3.1))(@types/react@19.3.4)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(@mantine/hooks@10.0.0-alpha.0(react@19.3.1))(@tanstack/react-query@5.108.9(@types/react@19.3.4)(react@19.3.1))(@types/react-dom@19.3.0(@types/react@19.3.4))(@types/react@19.3.4)(immer@11.2.16)(nuqs@2.10.3(react-router@8.5.5(@types/react-dom@19.3.0(@types/react@19.3.4))(@types/react@19.3.4)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(react-router@8.5.5(@types/react-dom@19.3.0(@types/react@19.3.4))(@types/react@19.3.4)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(react@19.3.1))(react-dom@19.3.1(react@19.3.1))(react-is@19.3.1)(react-router@8.5.5(@types/react-dom@19.3.0(@types/react@19.3.4))(@types/react@19.3.4)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(react@19.3.1)(redux@5.0.1)(use-sync-external-store@1.7.0(react@19.3.1))
+      mantine-blocks: 0.0.1-alpha.2(@mantine/core@10.0.0-alpha.0(@mantine/hooks@10.0.0-alpha.1(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(@types/react@19.3.4)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(@mantine/hooks@10.0.0-alpha.1(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(@tanstack/react-query@5.108.9(@types/react@19.3.4)(react@19.3.1))(@types/react-dom@19.3.0(@types/react@19.3.4))(@types/react@19.3.4)(immer@11.2.16)(nuqs@2.10.3(react-router@8.5.5(@types/react-dom@19.3.0(@types/react@19.3.4))(@types/react@19.3.4)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(react-router@8.5.5(@types/react-dom@19.3.0(@types/react@19.3.4))(@types/react@19.3.4)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(react@19.3.1))(react-dom@19.3.1(react@19.3.1))(react-is@19.3.1)(react-router@8.5.5(@types/react-dom@19.3.0(@types/react@19.3.4))(@types/react@19.3.4)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(react@19.3.1)(redux@5.0.1)(use-sync-external-store@1.7.0(react@19.3.1))
       react: 19.3.1
       react-dom: 19.3.1(react@19.3.1)
 

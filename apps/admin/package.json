@@ -11,7 +11,7 @@
 	},
 	"dependencies": {
 		"@mantine/core": "10.0.0-alpha.0",
-		"@mantine/hooks": "10.0.0-alpha.0",
+		"@mantine/hooks": "10.0.0-alpha.1",
 		"@saas/contracts": "workspace:*",
 		"@supabase/supabase-js": "^2.121.0",
 		"@tabler/icons-react": "^3.61.0",
