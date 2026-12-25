@@ -34,7 +34,8 @@
 				"noFocusedTests": "error",
 				"noSkippedTests": "error",
 				"noExplicitAny": "error",
-				"noUnusedExpressions": "error"
+				"noUnusedExpressions": "error",
+				"noUndeclaredEnvVars": { "level": "warn", "options": { "allowedEnvVars": ["DEV", "MODE"] } }
 			},
 			"nursery": {
 				"noFloatingPromises": "error",

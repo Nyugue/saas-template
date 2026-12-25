@@ -36,6 +36,7 @@ export const loggerParams: Params = {
 	nativeLogger: { flattenParams: true },
 	pinoHttp: {
 		logger,
+		autoLogging: { ignore: ({ url }) => pathOf(url) === "/api/health" },
 		genReqId: (_request, response) => {
 			const id = randomUUID();
 

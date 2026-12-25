@@ -16,6 +16,20 @@ pnpm test
 pnpm dev           # http://localhost:5173
 ```
 
+## Docker image
+
+```bash
+docker compose up --build 
+```
+
+## Traces
+
+```bash
+docker compose --profile tracing up -d jaeger  # http://localhost:16686
+```
+
+Then set `OTEL_EXPORTER_OTLP_ENDPOINT` in `.env`.
+
 ## Sign-in
 
 Authentication with Supabase Auth for example.

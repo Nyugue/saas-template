@@ -20,6 +20,7 @@ A change is done when `pnpm format`, `pnpm lint`, `pnpm typecheck` and `pnpm tes
 - A call to an outside service would hold that transaction and its connection open, so it goes in a job. Add it with `Outbox.add(database.tx(), …)`, carrying ids and the `organizationId`; an `@OnOutboxMessage()` handler runs it after the commit. Ask before adding a route that must make the call itself.
 - A job's handler starts with no transaction and no tenant: it opens one with `Database.asTenant`. It has 10 seconds, and runs again after a failure.
 - An email is a `Mailable` class in a `.mail.tsx` file, whose `render()` returns React Email's HTML. A job sends it with `Mailer.send`.
+- A failure is reported by logging it: `logger.error(error)` reaches Sentry with its trace. Sentry and OpenTelemetry are set up in `apps/api/src/instrument.ts`.
 - A route with `:organizationId` in its path runs as that tenant, for its members only. Read the organization with `@CurrentOrganization()`; membership and role are read again on every request.
 - Such a route declares `@Can([action, subject])`, from the rules in `packages/contracts/src/permissions.ts`. Where a rule has conditions, the handler checks the loaded row with `authorize`.
 - A controller with `@PlatformAdminOnly()` reads every tenant's rows, in a read-only `systemTransaction`, for the accounts in `identity_platform_admins`.

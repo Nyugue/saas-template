@@ -8,7 +8,7 @@ import { afterAll, beforeAll, expect, test } from "vitest";
 import { ErrorDto } from "./http.ts";
 import { createTestApp, type Route, routesOf, type TestApp } from "./testing.ts";
 
-const PUBLIC_ROUTES = ["GET /config"];
+const PUBLIC_ROUTES = ["GET /config", "GET /health"];
 
 const SERIALIZER = ZodSerializerDto(ErrorDto).KEY;
 const CLIENT_INPUT: Record<string, string> = { 3: "body", 4: "query", 5: "param" };

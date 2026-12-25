@@ -50,8 +50,8 @@ export class Database {
 		return this.transaction(async () => {
 			const setTenant = (id: string) =>
 				sql<{ previous: string | null }>`
-					WITH before AS MATERIALIZED (SELECT current_setting(${TENANT_SETTING}, true) AS previous)
-					SELECT previous, set_config(${TENANT_SETTING}, ${id}, true) FROM before
+					WITH tenant AS MATERIALIZED (SELECT current_setting(${TENANT_SETTING}, true) AS previous)
+					SELECT previous, set_config(${TENANT_SETTING}, ${id}, true) FROM tenant
 				`.execute(this.tx());
 
 			const previous = (await setTenant(tenantId)).rows[0]?.previous ?? "";

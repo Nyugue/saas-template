@@ -19,4 +19,4 @@ COPY --from=build /app/apps/admin/dist apps/admin/dist
 USER node
 EXPOSE 3000
 
-CMD ["sh", "-c", "node apps/api/dist/migrate.js && exec env -u DATABASE_MIGRATION_URL node apps/api/dist/main.js"]
+CMD ["sh", "-c", "node apps/api/dist/migrate.js && exec env -u DATABASE_MIGRATION_URL node --import ./apps/api/dist/instrument.js apps/api/dist/main.js"]

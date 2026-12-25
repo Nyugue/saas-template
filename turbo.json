@@ -1,11 +1,12 @@
 {
 	"$schema": "https://turborepo.dev/schema.json",
 	"globalDependencies": ["tsconfig.base.json"],
-	"globalPassThroughEnv": ["LOG_LEVEL"],
+	"globalPassThroughEnv": ["LOG_LEVEL", "OTEL_*", "SENTRY_*"],
 	"tasks": {
 		"build": {
 			"dependsOn": ["^build"],
 			"inputs": ["$TURBO_DEFAULT$", "!src/**/*.test.ts"],
+			"env": ["SENTRY_*"],
 			"outputs": ["dist/**"]
 		},
 		"typecheck": {

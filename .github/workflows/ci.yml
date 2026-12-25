@@ -43,3 +43,9 @@ jobs:
 
       - name: Check that the generated API client is up to date
         run: pnpm api:generate && git diff --exit-code
+
+      - name: Validate the Docker image
+        run: cp .env.example .env && docker compose up --build --wait app
+        env:
+          SUPABASE_URL: https://example.supabase.co
+          SUPABASE_PUBLISHABLE_KEY: unused

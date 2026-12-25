@@ -15,5 +15,6 @@ export const updateProfileSchema = z.strictObject({
 export const publicConfigSchema = z.object({
 	supabaseUrl: z.url(),
 	supabasePublishableKey: z.string(),
+	sentryDsn: z.url().optional(),
 });
 export type PublicConfig = z.infer<typeof publicConfigSchema>;

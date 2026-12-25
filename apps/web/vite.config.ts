@@ -1,8 +1,9 @@
+import { sentryVitePlugin } from "@sentry/vite-plugin";
 import react from "@vitejs/plugin-react";
 import { defineConfig } from "vitest/config";
 
 export default defineConfig({
-	plugins: [react()],
+	plugins: [react(), sentryVitePlugin({ disable: !process.env.SENTRY_AUTH_TOKEN, telemetry: false })],
 	server: { proxy: { "/api": "http://localhost:3000" } },
 	test: { environment: "jsdom", setupFiles: ["src/test-setup.ts"], css: false },
 });

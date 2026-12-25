@@ -14,6 +14,8 @@ import { LoggerModule } from "nestjs-pino";
 import { ZodSerializerInterceptor } from "nestjs-zod";
 import { AdminController } from "./admin.controller.ts";
 import { ConfigController, PublicConfig } from "./config.controller.ts";
+import { DeadLetterReporter } from "./dead-letters.ts";
+import { HealthController } from "./health.controller.ts";
 import { ErrorFilter, ValidationPipe } from "./http.ts";
 import { InvitationsController } from "./invitations.controller.ts";
 import { loggerParams } from "./logger.ts";
@@ -44,6 +46,7 @@ export class AppModule {
 			],
 			controllers: [
 				ConfigController,
+				HealthController,
 				MeController,
 				OrganizationsController,
 				InvitationsController,
@@ -51,6 +54,7 @@ export class AppModule {
 				AdminController,
 			],
 			providers: [
+				DeadLetterReporter,
 				{ provide: PublicConfig, useValue: options.publicConfig },
 				{ provide: APP_GUARD, useExisting: AuthenticationGuard },
 				{ provide: APP_FILTER, useClass: ErrorFilter },

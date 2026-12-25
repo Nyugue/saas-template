@@ -18,20 +18,21 @@ export async function createApp(options: AppOptions): Promise<NestExpressApplica
 
 	app.useLogger(app.get(NativeLogger));
 
+	const { supabaseUrl, sentryDsn } = options.publicConfig;
+
 	app.useSecurityHeaders({
 		contentSecurityPolicy: {
-			directives: { connectSrc: ["'self'", new URL(options.publicConfig.supabaseUrl).origin] },
+			directives: {
+				connectSrc: ["'self'", ...[supabaseUrl, sentryDsn].flatMap((url) => (url ? new URL(url).origin : []))],
+				...(sentryDsn ? { workerSrc: ["'self'", "blob:"] } : {}),
+			},
 		},
 	});
 
 	app.useBodyParser("json", { limit: "100kb" });
 
 	app.setGlobalPrefix("api");
-	app.use("/api", (_request: unknown, response: { setHeader(name: string, value: string): void }, next: () => void) => {
-		response.setHeader("Cache-Control", "no-store");
-
-		next();
-	});
+	app.use("/api", noStore);
 
 	SwaggerModule.setup("api/docs", app, () => createOpenApiDocument(app), {
 		customCss: getThemeSync().toString(),
@@ -47,6 +48,12 @@ export async function createApp(options: AppOptions): Promise<NestExpressApplica
 	}
 
 	return app;
+}
+
+function noStore(_request: unknown, response: { setHeader(name: string, value: string): void }, next: () => void) {
+	response.setHeader("Cache-Control", "no-store");
+
+	next();
 }
 
 function serveWebApp(app: NestExpressApplication, root: string, base = "") {

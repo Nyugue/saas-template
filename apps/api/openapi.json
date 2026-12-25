@@ -44,6 +44,49 @@
 				]
 			}
 		},
+		"/api/health": {
+			"get": {
+				"operationId": "HealthController_get",
+				"parameters": [],
+				"responses": {
+					"200": {
+						"description": "",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/HealthDto_Output"
+								}
+							}
+						}
+					},
+					"4XX": {
+						"description": "Client error",
+						"content": {
+							"application/problem+json": {
+								"schema": {
+									"$ref": "#/components/schemas/ErrorDto_Output"
+								}
+							}
+						}
+					},
+					"5XX": {
+						"description": "Server error",
+						"content": {
+							"application/problem+json": {
+								"schema": {
+									"$ref": "#/components/schemas/ServerErrorDto_Output"
+								}
+							}
+						}
+					}
+				},
+				"security": [],
+				"summary": "",
+				"tags": [
+					"Health"
+				]
+			}
+		},
 		"/api/me": {
 			"get": {
 				"operationId": "MeController_get",
@@ -1351,11 +1394,30 @@
 					},
 					"supabasePublishableKey": {
 						"type": "string"
+					},
+					"sentryDsn": {
+						"type": "string",
+						"format": "uri"
 					}
 				},
 				"required": [
 					"supabaseUrl",
 					"supabasePublishableKey"
+				],
+				"additionalProperties": false
+			},
+			"HealthDto_Output": {
+				"type": "object",
+				"properties": {
+					"status": {
+						"type": "string",
+						"enum": [
+							"ok"
+						]
+					}
+				},
+				"required": [
+					"status"
 				],
 				"additionalProperties": false
 			},

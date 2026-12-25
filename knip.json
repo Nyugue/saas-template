@@ -3,7 +3,7 @@
 	"ignore": ["**/*.generated.ts"],
 	"workspaces": {
 		"apps/api": {
-			"entry": ["src/{main,migrate,db-bootstrap,generate-openapi,platform-admin}.ts"],
+			"entry": ["src/{main,instrument,migrate,db-bootstrap,generate-openapi,platform-admin}.ts"],
 			"ignoreDependencies": ["pino-pretty"]
 		},
 		"packages/*": {
