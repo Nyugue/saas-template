@@ -11,5 +11,5 @@ await generateTables({
 		"crm_deals.owner_id": "UserId | null",
 		"crm_deals.stage": "DealStage",
 	},
-	outFile: "src/features/crm/tables.generated.ts",
+	outFile: "src/domains/crm/tables.generated.ts",
 });

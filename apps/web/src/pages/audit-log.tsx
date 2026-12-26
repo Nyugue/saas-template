@@ -1,45 +1,41 @@
-import { keepPreviousData } from "@tanstack/react-query";
-import { AsyncState, AuditLog, PageHeader } from "mantine-blocks";
-import { useState } from "react";
+import { ActivityTimeline, AsyncState } from "mantine-blocks";
 import { useApi, useOrganizationId } from "../services.ts";
 
 const PER_PAGE = 25;
 
-const verbs: Record<string, string> = { create: "Created", update: "Updated", delete: "Deleted" };
+const verbs: Record<string, string> = { create: "created", update: "updated", delete: "deleted" };
 
 export function AuditLogPage() {
-	const api = useApi();
 	const path = { organizationId: useOrganizationId() };
 
-	const [page, setPage] = useState(1);
-
-	const entries = api.useQuery(
+	const entries = useApi().useInfiniteQuery(
 		"get",
 		"/api/organizations/{organizationId}/audit-entries",
-		{ params: { path, query: { page, perPage: PER_PAGE } } },
-		{ placeholderData: keepPreviousData },
+		{ params: { path, query: { perPage: PER_PAGE } } },
+		{
+			pageParamName: "page",
+			initialPageParam: 1,
+			getNextPageParam: ({ total }, pages) => (pages.length * PER_PAGE < total ? pages.length + 1 : undefined),
+		},
 	);
 
 	return (
 		<AsyncState query={entries}>
-			{({ data, total }) => (
+			{({ pages }) => (
 				<>
-					<PageHeader title="Audit log" />
-					<AuditLog
-						events={data.map(({ id, createdAt, actor, action, subject, subjectId, label, changes }) => ({
-							id,
-							at: createdAt,
-							actor: actor
-								? { name: actor.name ?? actor.email, email: actor.email }
-								: { name: "System", type: "system" },
-							action: `${verbs[action] ?? action} ${subject.toLowerCase()}`,
-							target: label ?? subjectId,
-							changes,
-						}))}
-						totalRecords={total}
-						recordsPerPage={PER_PAGE}
-						page={page}
-						onPageChange={setPage}
+					<ActivityTimeline
+						groupByDay
+						items={pages
+							.flatMap(({ data }) => data)
+							.map(({ id, createdAt, actor, action, subject, subjectId, label, changes }) => ({
+								id,
+								at: createdAt,
+								...(actor && { actor: { name: actor.name ?? actor.email, email: actor.email } }),
+								title: `${verbs[action] ?? action} ${subject.toLowerCase()} ${label ?? subjectId ?? ""}`,
+								changes,
+							}))}
+						hasMore={entries.hasNextPage}
+						onLoadMore={entries.fetchNextPage}
 					/>
 				</>
 			)}

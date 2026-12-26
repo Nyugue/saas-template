@@ -12,6 +12,7 @@ const env = parseEnv(
 		WEB_ROOT: z.string().min(1).optional(),
 		ADMIN_ROOT: z.string().min(1).optional(),
 		SMTP_URL: z.url({ protocol: /^smtps?$/ }),
+		SMTP_STARTTLS: z.enum(["required", "opportunistic", "never"]).optional(),
 		MAIL_FROM: z.string().min(1),
 		WEB_URL: z.url(),
 	}),
@@ -20,7 +21,10 @@ const env = parseEnv(
 const app = await createApp({
 	database: { appUrl: env.DATABASE_URL, systemUrl: env.DATABASE_SYSTEM_URL, poolSize: env.DATABASE_POOL_SIZE },
 	identityProvider: new SupabaseIdentityProvider(env.SUPABASE_URL),
-	mail: { transport: new SmtpTransport({ url: env.SMTP_URL }), from: env.MAIL_FROM },
+	mail: {
+		transport: new SmtpTransport({ url: env.SMTP_URL, ...(env.SMTP_STARTTLS && { startTls: env.SMTP_STARTTLS }) }),
+		from: env.MAIL_FROM,
+	},
 	publicConfig: {
 		supabaseUrl: env.SUPABASE_URL,
 		supabasePublishableKey: env.SUPABASE_PUBLISHABLE_KEY,

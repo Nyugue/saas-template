@@ -19,7 +19,14 @@ pnpm dev           # http://localhost:5173
 ## Docker image
 
 ```bash
-docker compose up --build 
+docker compose up --build  # http://localhost:3000
+```
+
+The image migrates the database each time it starts. On a host, give it the variables of `.env.example`, and run these in it when needed:
+
+```bash
+node apps/api/dist/db-bootstrap.js                        # once, with DATABASE_ADMIN_URL
+node apps/api/dist/platform-admin.js add ada@example.com
 ```
 
 ## Traces
