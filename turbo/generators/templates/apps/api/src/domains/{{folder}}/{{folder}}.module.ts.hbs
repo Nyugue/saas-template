@@ -1,0 +1,12 @@
+import { Module } from "@nestjs/common";
+import { AuditModule } from "@saas/audit";
+import { Admin{{Entities}}Controller } from "./admin-{{file}}.controller.ts";
+import { {{Entities}}Controller } from "./{{file}}.controller.ts";
+import { {{Entities}}Service } from "./{{file}}.service.ts";
+
+@Module({
+	imports: [AuditModule],
+	controllers: [{{Entities}}Controller, Admin{{Entities}}Controller],
+	providers: [{{Entities}}Service],
+})
+export class {{Domain}}Module {}

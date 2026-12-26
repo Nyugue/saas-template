@@ -1336,6 +1336,307 @@
 				]
 			}
 		},
+		"/api/organizations/{organizationId}/companies": {
+			"get": {
+				"operationId": "CompaniesController_list",
+				"parameters": [
+					{
+						"name": "page",
+						"required": false,
+						"in": "query",
+						"schema": {
+							"minimum": 1,
+							"maximum": 9007199254740991,
+							"default": 1,
+							"type": "integer"
+						}
+					},
+					{
+						"name": "perPage",
+						"required": false,
+						"in": "query",
+						"schema": {
+							"minimum": 1,
+							"maximum": 1000,
+							"default": 25,
+							"type": "integer"
+						}
+					},
+					{
+						"name": "order",
+						"required": false,
+						"in": "query",
+						"schema": {
+							"default": "DESC",
+							"type": "string",
+							"enum": [
+								"ASC",
+								"DESC"
+							]
+						}
+					},
+					{
+						"name": "sort",
+						"required": false,
+						"in": "query",
+						"schema": {
+							"default": "createdAt",
+							"type": "string",
+							"enum": [
+								"createdAt",
+								"name"
+							]
+						}
+					},
+					{
+						"name": "q",
+						"required": false,
+						"in": "query",
+						"schema": {
+							"maxLength": 200,
+							"type": "string"
+						}
+					},
+					{
+						"name": "organizationId",
+						"required": true,
+						"in": "path",
+						"schema": {
+							"type": "string",
+							"pattern": "^org_[0-7][0-9a-hjkmnp-tv-z]{25}$",
+							"example": "org_01h455vb4pex5vsknk084sn02q"
+						}
+					}
+				],
+				"responses": {
+					"200": {
+						"description": "",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/CompanyListDto"
+								}
+							}
+						}
+					},
+					"4XX": {
+						"description": "Client error",
+						"content": {
+							"application/problem+json": {
+								"schema": {
+									"$ref": "#/components/schemas/ErrorDto_Output"
+								}
+							}
+						}
+					},
+					"5XX": {
+						"description": "Server error",
+						"content": {
+							"application/problem+json": {
+								"schema": {
+									"$ref": "#/components/schemas/ServerErrorDto_Output"
+								}
+							}
+						}
+					}
+				},
+				"tags": [
+					"Companies"
+				]
+			},
+			"post": {
+				"operationId": "CompaniesController_create",
+				"parameters": [
+					{
+						"name": "organizationId",
+						"required": true,
+						"in": "path",
+						"schema": {
+							"type": "string",
+							"pattern": "^org_[0-7][0-9a-hjkmnp-tv-z]{25}$",
+							"example": "org_01h455vb4pex5vsknk084sn02q"
+						}
+					}
+				],
+				"requestBody": {
+					"required": true,
+					"content": {
+						"application/json": {
+							"schema": {
+								"$ref": "#/components/schemas/CreateCompanyDto"
+							}
+						}
+					}
+				},
+				"responses": {
+					"201": {
+						"description": "",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/CompanyDto"
+								}
+							}
+						}
+					},
+					"4XX": {
+						"description": "Client error",
+						"content": {
+							"application/problem+json": {
+								"schema": {
+									"$ref": "#/components/schemas/ErrorDto_Output"
+								}
+							}
+						}
+					},
+					"5XX": {
+						"description": "Server error",
+						"content": {
+							"application/problem+json": {
+								"schema": {
+									"$ref": "#/components/schemas/ServerErrorDto_Output"
+								}
+							}
+						}
+					}
+				},
+				"tags": [
+					"Companies"
+				]
+			}
+		},
+		"/api/organizations/{organizationId}/companies/{companyId}": {
+			"patch": {
+				"operationId": "CompaniesController_update",
+				"parameters": [
+					{
+						"name": "organizationId",
+						"required": true,
+						"in": "path",
+						"schema": {
+							"pattern": "^org_[0-7][0-9a-hjkmnp-tv-z]{25}$",
+							"example": "org_01h455vb4pex5vsknk084sn02q",
+							"type": "string"
+						}
+					},
+					{
+						"name": "companyId",
+						"required": true,
+						"in": "path",
+						"schema": {
+							"pattern": "^company_[0-7][0-9a-hjkmnp-tv-z]{25}$",
+							"example": "company_01h455vb4pex5vsknk084sn02q",
+							"type": "string"
+						}
+					}
+				],
+				"requestBody": {
+					"required": true,
+					"content": {
+						"application/json": {
+							"schema": {
+								"$ref": "#/components/schemas/UpdateCompanyDto"
+							}
+						}
+					}
+				},
+				"responses": {
+					"200": {
+						"description": "",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/CompanyDto"
+								}
+							}
+						}
+					},
+					"4XX": {
+						"description": "Client error",
+						"content": {
+							"application/problem+json": {
+								"schema": {
+									"$ref": "#/components/schemas/ErrorDto_Output"
+								}
+							}
+						}
+					},
+					"5XX": {
+						"description": "Server error",
+						"content": {
+							"application/problem+json": {
+								"schema": {
+									"$ref": "#/components/schemas/ServerErrorDto_Output"
+								}
+							}
+						}
+					}
+				},
+				"tags": [
+					"Companies"
+				]
+			},
+			"delete": {
+				"operationId": "CompaniesController_remove",
+				"parameters": [
+					{
+						"name": "organizationId",
+						"required": true,
+						"in": "path",
+						"schema": {
+							"pattern": "^org_[0-7][0-9a-hjkmnp-tv-z]{25}$",
+							"example": "org_01h455vb4pex5vsknk084sn02q",
+							"type": "string"
+						}
+					},
+					{
+						"name": "companyId",
+						"required": true,
+						"in": "path",
+						"schema": {
+							"pattern": "^company_[0-7][0-9a-hjkmnp-tv-z]{25}$",
+							"example": "company_01h455vb4pex5vsknk084sn02q",
+							"type": "string"
+						}
+					}
+				],
+				"responses": {
+					"200": {
+						"description": "",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/CompanyDto"
+								}
+							}
+						}
+					},
+					"4XX": {
+						"description": "Client error",
+						"content": {
+							"application/problem+json": {
+								"schema": {
+									"$ref": "#/components/schemas/ErrorDto_Output"
+								}
+							}
+						}
+					},
+					"5XX": {
+						"description": "Server error",
+						"content": {
+							"application/problem+json": {
+								"schema": {
+									"$ref": "#/components/schemas/ServerErrorDto_Output"
+								}
+							}
+						}
+					}
+				},
+				"tags": [
+					"Companies"
+				]
+			}
+		},
 		"/api/organizations/{organizationId}/deals": {
 			"get": {
 				"operationId": "DealsController_list",
@@ -1636,6 +1937,115 @@
 				},
 				"tags": [
 					"Deals"
+				]
+			}
+		},
+		"/api/admin/companies": {
+			"get": {
+				"operationId": "AdminCompaniesController_list",
+				"parameters": [
+					{
+						"name": "page",
+						"required": false,
+						"in": "query",
+						"schema": {
+							"minimum": 1,
+							"maximum": 9007199254740991,
+							"default": 1,
+							"type": "integer"
+						}
+					},
+					{
+						"name": "perPage",
+						"required": false,
+						"in": "query",
+						"schema": {
+							"minimum": 1,
+							"maximum": 1000,
+							"default": 25,
+							"type": "integer"
+						}
+					},
+					{
+						"name": "order",
+						"required": false,
+						"in": "query",
+						"schema": {
+							"default": "DESC",
+							"type": "string",
+							"enum": [
+								"ASC",
+								"DESC"
+							]
+						}
+					},
+					{
+						"name": "sort",
+						"required": false,
+						"in": "query",
+						"schema": {
+							"default": "createdAt",
+							"type": "string",
+							"enum": [
+								"createdAt",
+								"name"
+							]
+						}
+					},
+					{
+						"name": "q",
+						"required": false,
+						"in": "query",
+						"schema": {
+							"maxLength": 200,
+							"type": "string"
+						}
+					},
+					{
+						"name": "organizationId",
+						"required": false,
+						"in": "query",
+						"schema": {
+							"pattern": "^org_[0-7][0-9a-hjkmnp-tv-z]{25}$",
+							"example": "org_01h455vb4pex5vsknk084sn02q",
+							"type": "string"
+						}
+					}
+				],
+				"responses": {
+					"200": {
+						"description": "",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/AdminCompanyListDto"
+								}
+							}
+						}
+					},
+					"4XX": {
+						"description": "Client error",
+						"content": {
+							"application/problem+json": {
+								"schema": {
+									"$ref": "#/components/schemas/ErrorDto_Output"
+								}
+							}
+						}
+					},
+					"5XX": {
+						"description": "Server error",
+						"content": {
+							"application/problem+json": {
+								"schema": {
+									"$ref": "#/components/schemas/ServerErrorDto_Output"
+								}
+							}
+						}
+					}
+				},
+				"tags": [
+					"AdminCompanies"
 				]
 			}
 		},
@@ -2642,6 +3052,125 @@
 					"total"
 				]
 			},
+			"CompanyListDto": {
+				"type": "object",
+				"properties": {
+					"data": {
+						"type": "array",
+						"items": {
+							"type": "object",
+							"properties": {
+								"id": {
+									"type": "string",
+									"pattern": "^company_[0-7][0-9a-hjkmnp-tv-z]{25}$",
+									"example": "company_01h455vb4pex5vsknk084sn02q"
+								},
+								"name": {
+									"type": "string",
+									"minLength": 1,
+									"maxLength": 200
+								},
+								"website": {
+									"type": "string",
+									"maxLength": 500,
+									"format": "uri",
+									"nullable": true
+								},
+								"createdAt": {
+									"type": "string",
+									"format": "date-time",
+									"pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z))$"
+								}
+							},
+							"required": [
+								"id",
+								"name",
+								"website",
+								"createdAt"
+							]
+						}
+					},
+					"total": {
+						"type": "integer",
+						"minimum": -9007199254740991,
+						"maximum": 9007199254740991
+					}
+				},
+				"required": [
+					"data",
+					"total"
+				]
+			},
+			"CreateCompanyDto": {
+				"type": "object",
+				"properties": {
+					"name": {
+						"type": "string",
+						"minLength": 1,
+						"maxLength": 200
+					},
+					"website": {
+						"type": "string",
+						"maxLength": 500,
+						"format": "uri",
+						"nullable": true
+					}
+				},
+				"required": [
+					"name",
+					"website"
+				],
+				"additionalProperties": false
+			},
+			"CompanyDto": {
+				"type": "object",
+				"properties": {
+					"id": {
+						"type": "string",
+						"pattern": "^company_[0-7][0-9a-hjkmnp-tv-z]{25}$",
+						"example": "company_01h455vb4pex5vsknk084sn02q"
+					},
+					"name": {
+						"type": "string",
+						"minLength": 1,
+						"maxLength": 200
+					},
+					"website": {
+						"type": "string",
+						"maxLength": 500,
+						"format": "uri",
+						"nullable": true
+					},
+					"createdAt": {
+						"type": "string",
+						"format": "date-time",
+						"pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z))$"
+					}
+				},
+				"required": [
+					"id",
+					"name",
+					"website",
+					"createdAt"
+				]
+			},
+			"UpdateCompanyDto": {
+				"type": "object",
+				"properties": {
+					"name": {
+						"type": "string",
+						"minLength": 1,
+						"maxLength": 200
+					},
+					"website": {
+						"type": "string",
+						"maxLength": 500,
+						"format": "uri",
+						"nullable": true
+					}
+				},
+				"additionalProperties": false
+			},
 			"DealListDto": {
 				"type": "object",
 				"properties": {
@@ -2681,6 +3210,12 @@
 									"example": "usr_01h455vb4pex5vsknk084sn02q",
 									"nullable": true
 								},
+								"companyId": {
+									"type": "string",
+									"pattern": "^company_[0-7][0-9a-hjkmnp-tv-z]{25}$",
+									"example": "company_01h455vb4pex5vsknk084sn02q",
+									"nullable": true
+								},
 								"createdAt": {
 									"type": "string",
 									"format": "date-time",
@@ -2693,6 +3228,7 @@
 								"amount",
 								"stage",
 								"ownerId",
+								"companyId",
 								"createdAt"
 							]
 						}
@@ -2736,13 +3272,20 @@
 						"pattern": "^usr_[0-7][0-9a-hjkmnp-tv-z]{25}$",
 						"example": "usr_01h455vb4pex5vsknk084sn02q",
 						"nullable": true
+					},
+					"companyId": {
+						"type": "string",
+						"pattern": "^company_[0-7][0-9a-hjkmnp-tv-z]{25}$",
+						"example": "company_01h455vb4pex5vsknk084sn02q",
+						"nullable": true
 					}
 				},
 				"required": [
 					"name",
 					"amount",
 					"stage",
-					"ownerId"
+					"ownerId",
+					"companyId"
 				],
 				"additionalProperties": false
 			},
@@ -2780,6 +3323,12 @@
 						"example": "usr_01h455vb4pex5vsknk084sn02q",
 						"nullable": true
 					},
+					"companyId": {
+						"type": "string",
+						"pattern": "^company_[0-7][0-9a-hjkmnp-tv-z]{25}$",
+						"example": "company_01h455vb4pex5vsknk084sn02q",
+						"nullable": true
+					},
 					"createdAt": {
 						"type": "string",
 						"format": "date-time",
@@ -2792,6 +3341,7 @@
 					"amount",
 					"stage",
 					"ownerId",
+					"companyId",
 					"createdAt"
 				]
 			},
@@ -2823,9 +3373,70 @@
 						"pattern": "^usr_[0-7][0-9a-hjkmnp-tv-z]{25}$",
 						"example": "usr_01h455vb4pex5vsknk084sn02q",
 						"nullable": true
+					},
+					"companyId": {
+						"type": "string",
+						"pattern": "^company_[0-7][0-9a-hjkmnp-tv-z]{25}$",
+						"example": "company_01h455vb4pex5vsknk084sn02q",
+						"nullable": true
 					}
 				},
 				"additionalProperties": false
+			},
+			"AdminCompanyListDto": {
+				"type": "object",
+				"properties": {
+					"data": {
+						"type": "array",
+						"items": {
+							"type": "object",
+							"properties": {
+								"id": {
+									"type": "string",
+									"pattern": "^company_[0-7][0-9a-hjkmnp-tv-z]{25}$",
+									"example": "company_01h455vb4pex5vsknk084sn02q"
+								},
+								"name": {
+									"type": "string",
+									"minLength": 1,
+									"maxLength": 200
+								},
+								"website": {
+									"type": "string",
+									"maxLength": 500,
+									"format": "uri",
+									"nullable": true
+								},
+								"createdAt": {
+									"type": "string",
+									"format": "date-time",
+									"pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z))$"
+								},
+								"organizationId": {
+									"type": "string",
+									"pattern": "^org_[0-7][0-9a-hjkmnp-tv-z]{25}$",
+									"example": "org_01h455vb4pex5vsknk084sn02q"
+								}
+							},
+							"required": [
+								"id",
+								"name",
+								"website",
+								"createdAt",
+								"organizationId"
+							]
+						}
+					},
+					"total": {
+						"type": "integer",
+						"minimum": -9007199254740991,
+						"maximum": 9007199254740991
+					}
+				},
+				"required": [
+					"data",
+					"total"
+				]
 			},
 			"AdminDealListDto": {
 				"type": "object",
@@ -2866,6 +3477,12 @@
 									"example": "usr_01h455vb4pex5vsknk084sn02q",
 									"nullable": true
 								},
+								"companyId": {
+									"type": "string",
+									"pattern": "^company_[0-7][0-9a-hjkmnp-tv-z]{25}$",
+									"example": "company_01h455vb4pex5vsknk084sn02q",
+									"nullable": true
+								},
 								"createdAt": {
 									"type": "string",
 									"format": "date-time",
@@ -2883,6 +3500,7 @@
 								"amount",
 								"stage",
 								"ownerId",
+								"companyId",
 								"createdAt",
 								"organizationId"
 							]

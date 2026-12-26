@@ -5,6 +5,7 @@ import { OnOutboxMessage, Outbox, type OutboxHandlerContext } from "@nestjs/outb
 import {
 	type AdminDealList,
 	type AdminDealQuery,
+	type CompanyId,
 	type CreateDeal,
 	type Deal,
 	type DealId,
@@ -22,7 +23,15 @@ import type { CrmTables } from "./tables.ts";
 
 const WON = "crm.deal.won";
 
-const columns = ["id", "name", "amount", "stage", "owner_id as ownerId", "created_at as createdAt"] as const;
+const columns = [
+	"id",
+	"name",
+	"amount",
+	"stage",
+	"owner_id as ownerId",
+	"company_id as companyId",
+	"created_at as createdAt",
+] as const;
 
 @Injectable()
 export class DealsService {
@@ -69,12 +78,19 @@ export class DealsService {
 			.executeTakeFirstOrThrow(() => new NotFoundException());
 	}
 
-	async create(organizationId: OrganizationId, { ownerId, ...values }: CreateDeal): Promise<Deal> {
+	async create(organizationId: OrganizationId, { ownerId, companyId, ...values }: CreateDeal): Promise<Deal> {
 		await this.requireMember(organizationId, ownerId);
+		await this.requireCompany(organizationId, companyId);
 
 		const deal = await this.db
 			.insertInto("crm_deals")
-			.values({ ...values, id: randomUUIDv7() as DealId, tenant_id: organizationId, owner_id: ownerId })
+			.values({
+				...values,
+				id: randomUUIDv7() as DealId,
+				tenant_id: organizationId,
+				owner_id: ownerId,
+				company_id: companyId,
+			})
 			.returning(columns)
 			.executeTakeFirstOrThrow();
 
@@ -83,12 +99,22 @@ export class DealsService {
 		return deal;
 	}
 
-	async update(organizationId: OrganizationId, before: Deal, { ownerId, ...values }: UpdateDeal): Promise<Deal> {
+	async update(
+		organizationId: OrganizationId,
+		before: Deal,
+		{ ownerId, companyId, ...values }: UpdateDeal,
+	): Promise<Deal> {
 		await this.requireMember(organizationId, ownerId);
+		await this.requireCompany(organizationId, companyId);
 
 		const deal = await this.db
 			.updateTable("crm_deals")
-			.set({ ...values, ...(ownerId !== undefined && { owner_id: ownerId }), updated_at: sql`now()` })
+			.set({
+				...values,
+				...(ownerId !== undefined && { owner_id: ownerId }),
+				...(companyId !== undefined && { company_id: companyId }),
+				updated_at: sql`now()`,
+			})
 			.where("tenant_id", "=", organizationId)
 			.where("id", "=", before.id)
 			.returning(columns)
@@ -146,6 +172,23 @@ export class DealsService {
 
 		if (!member) {
 			throw new BadRequestException("The owner must be a member of the organization");
+		}
+	}
+
+	private async requireCompany(organizationId: OrganizationId, companyId: CompanyId | null | undefined) {
+		if (!companyId) {
+			return;
+		}
+
+		const company = await this.db
+			.selectFrom("crm_companies")
+			.select("id")
+			.where("tenant_id", "=", organizationId)
+			.where("id", "=", companyId)
+			.executeTakeFirst();
+
+		if (!company) {
+			throw new BadRequestException("The company does not exist in the organization");
 		}
 	}
 

@@ -1,3 +1,4 @@
+import { useView } from "mantine-blocks";
 import { createContext, use, useSyncExternalStore } from "react";
 import { useParams, useSearchParams } from "react-router";
 import type { Api } from "./api/client.ts";
@@ -31,6 +32,18 @@ export function useOrganizationId(): string {
 	}
 
 	return organizationId;
+}
+
+export function useListQuery<Sort>(sorts: { parse: (field: unknown) => Sort }) {
+	const { search, sort, page, pageSize } = useView().state;
+
+	return {
+		page,
+		perPage: pageSize,
+		sort: sorts.parse(sort?.field),
+		order: sort?.direction === "asc" ? ("ASC" as const) : ("DESC" as const),
+		...(search && { q: search }),
+	};
 }
 
 export function useRedirect(): string {

@@ -3,7 +3,7 @@
  * Please do not edit it manually.
  */
 
-import type { DealId, DealStage, OrganizationId, UserId } from "@saas/contracts";
+import type { CompanyId, DealId, DealStage, OrganizationId, UserId } from "@saas/contracts";
 import type { ColumnType } from "kysely";
 
 export type Generated<T> = T extends ColumnType<infer S, infer I, infer U>
@@ -12,8 +12,18 @@ export type Generated<T> = T extends ColumnType<infer S, infer I, infer U>
 
 export type Timestamp = ColumnType<Date, Date | string, Date | string>;
 
+export interface CrmCompanies {
+  created_at: Generated<Timestamp>;
+  id: CompanyId;
+  name: string;
+  tenant_id: OrganizationId;
+  updated_at: Generated<Timestamp>;
+  website: string | null;
+}
+
 export interface CrmDeals {
   amount: number;
+  company_id: CompanyId | null;
   created_at: Generated<Timestamp>;
   id: DealId;
   name: string;
@@ -24,5 +34,6 @@ export interface CrmDeals {
 }
 
 export interface DB {
+  crm_companies: CrmCompanies;
   crm_deals: CrmDeals;
 }

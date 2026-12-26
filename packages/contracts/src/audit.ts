@@ -32,7 +32,7 @@ export type AuditPermission = ["read", "AuditEntry"];
 export function auditRules({ role }: Actor) {
 	const { can, rules } = new AbilityBuilder<MongoAbility<AuditPermission>>(createMongoAbility);
 
-	if (role !== "member") {
+	if (role === "owner" || role === "admin") {
 		can("read", "AuditEntry");
 	}
 

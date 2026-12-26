@@ -22,7 +22,7 @@ A change is done when `pnpm format`, `pnpm lint`, `pnpm typecheck` and `pnpm tes
 - A package or a domain owns its routes. `apps/api/src` keeps what composes them and what every route shares.
 - A domain, such as `crm`, holds all its entities. In `apps/api/src/domains/<name>` it is a Nest module with its controllers, services, migrations and tables. In `apps/web/src/domains/<name>` it is its pages, routes and navigation, and in `apps/admin/src/domains/<name>` its resources. Code outside a domain imports its `index` only.
 - Its contracts are one file, `packages/contracts/src/<name>.ts`: schemas, ids and permission rules.
-- A domain is registered in the API's `app.module.ts`, `migrations.ts` and `db:types` script, in the contracts' `index.ts` and `permissions.ts`, and in the web's and the admin's `domains/index.ts`.
+- A domain is registered in the API's `app.module.ts`, `migrations.ts` and `db:types` script, in the contracts' `index.ts` and `permissions.ts`, and in the web's and the admin's `domains/index.ts`. `pnpm turbo gen domain` writes a new one with its first entity and registers it.
 
 ## Outside services
 
@@ -45,6 +45,7 @@ A change is done when `pnpm format`, `pnpm lint`, `pnpm typecheck` and `pnpm tes
 - A failure is reported by logging it: `logger.error(error)` reaches Sentry with its trace. Sentry and OpenTelemetry are set up in `apps/api/src/instrument.ts`.
 - A route with `:organizationId` in its path runs as that tenant, for its members only. Read the organization with `@CurrentOrganization()`; membership and role are read again on every request.
 - Such a route declares `@Can([action, subject])`, from its domain's rules, which `packages/contracts/src/permissions.ts` combines. Where a rule has conditions, the handler checks the loaded row with `authorize`.
+- Rules give permissions and never take them away. What every member may do is granted outright, and anything more to the roles it names, as in `role === "owner" || role === "admin"`, so a new role starts with the least. A `cannot` only gives the reason, with `because`, for what no `can` grants.
 - A route that changes an organization writes its audit entry by itself, from its `@Can`. The handler adds what only it knows with `Audit.detail({ label, changes })`; a change made outside such a route must call `Audit.record`.
 - A controller with `@PlatformAdminOnly()` reads every tenant's rows, in a read-only `systemTransaction`, for the accounts in `identity_platform_admins`.
 - `systemTransaction` bypasses row-level security and commits on its own, even when the request fails. Ask before adding a use.

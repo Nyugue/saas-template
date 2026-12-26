@@ -1,0 +1,13 @@
+import { generateTables } from "@saas/core/codegen";
+import { identityMigrations } from "@saas/identity";
+import { {{domain}}Migrations } from "./migrations/index.ts";
+
+await generateTables({
+	migrations: [identityMigrations, {{domain}}Migrations],
+	includePattern: "{{table}}",
+	columns: {
+		"{{table}}.id": "{{Entity}}Id",
+		"{{table}}.tenant_id": "OrganizationId",
+	},
+	outFile: "src/domains/{{folder}}/tables.generated.ts",
+});

@@ -1,0 +1,111 @@
+import { abilityFor, type Create{{Entity}}, {{entity}}QuerySchema, create{{Entity}}Schema, refusal } from "@saas/contracts";
+import { IconPencil, IconPlus, IconTrash } from "@tabler/icons-react";
+import { keepPreviousData } from "@tanstack/react-query";
+import {
+	AsyncState,
+	type FieldDefinition,
+	FilterBar,
+	PageHeader,
+	RecordTable,
+	useFieldColumns,
+	ViewScope,
+} from "mantine-blocks";
+import type { components } from "../../api/schema.d.ts";
+import { useApi, useListQuery, useOrganizationId } from "../../services.ts";
+
+type {{Entity}} = components["schemas"]["{{Entity}}Dto"];
+
+const fields: FieldDefinition[] = [
+	{ name: "name", label: "Name", type: "text", required: true, sortable: true },
+];
+
+export function {{Entities}}Page() {
+	const api = useApi();
+	const params = { path: { organizationId: useOrganizationId() } };
+
+	const create = api.useMutation("post", "/api/organizations/{organizationId}/{{file}}");
+
+	return (
+		<ViewScope
+			urlKey="{{file}}"
+			fields={[...fields, { name: "createdAt", label: "Created", type: "date", sortable: true }]}
+			defaultValue=\{{ sort: { field: "createdAt", direction: "desc" }, pageSize: 25 }}
+		>
+			<PageHeader
+				title="{{label}}"
+				actions={[
+					{
+						id: "create",
+						label: "New {{word}}",
+						icon: <IconPlus />,
+						fields,
+						schema: create{{Entity}}Schema,
+						run: (values: Create{{Entity}}) => create.mutateAsync({ params, body: values }),
+					},
+				]}
+			/>
+			<FilterBar searchPlaceholder="Search {{words}}" />
+			<{{Entities}}Table />
+		</ViewScope>
+	);
+}
+
+function {{Entities}}Table() {
+	const api = useApi();
+	const path = { organizationId: useOrganizationId() };
+
+	const { storageKey, ...table } = useFieldColumns<{{Entity}}>(["name", "createdAt"]);
+	const query = useListQuery({{entity}}QuerySchema.shape.sort);
+
+	const me = api.useQuery("get", "/api/me");
+	const organization = api.useQuery("get", "/api/organizations/{organizationId}", { params: { path } });
+	const {{entities}} = api.useQuery(
+		"get",
+		"/api/organizations/{organizationId}/{{file}}",
+		{ params: { path, query } },
+		{ placeholderData: keepPreviousData },
+	);
+
+	const update = api.useMutation("patch", "/api/organizations/{organizationId}/{{file}}/{{idParam}}");
+	const remove = api.useMutation("delete", "/api/organizations/{organizationId}/{{file}}/{{idParam}}");
+
+	return (
+		<AsyncState query={[me, organization, {{entities}}]}>
+			{([user, { role }, { data, total }]) => {
+				const deleteRefusal = refusal(abilityFor({ id: user.id, role }), "delete", "{{Entity}}");
+
+				return (
+				<RecordTable
+					{...table}
+					records={data}
+					totalRecords={total}
+					fetching={ {{entities}}.isPlaceholderData }
+					noRecordsText="No {{words}} yet"
+					rowActions={({ id, name }) => {
+						const params = { path: { ...path, {{entity}}Id: id } };
+
+						return [
+							{
+								label: "Edit",
+								icon: <IconPencil />,
+								fields,
+								schema: create{{Entity}}Schema,
+								defaultValues: { name },
+								run: (values: Create{{Entity}}) => update.mutateAsync({ params, body: values }),
+							},
+							{
+								label: "Delete",
+								icon: <IconTrash />,
+								tone: "danger",
+								disabledReason: deleteRefusal,
+								confirm: `${name} will be deleted.`,
+								run: () => remove.mutateAsync({ params }),
+							},
+						];
+					}}
+				/>
+				);
+			}}
+		</AsyncState>
+	);
+}

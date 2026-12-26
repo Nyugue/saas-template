@@ -30,17 +30,21 @@ export function identityRules({ id, role }: Actor) {
 
 	can("read", ["Organization", "Member", "Invitation"]);
 
-	if (role === "member") {
+	if (role !== "owner" && role !== "admin") {
 		return rules;
 	}
 
 	can(["create", "delete"], "Invitation");
-	can(["update", "delete"], "Member");
 	cannot(["update", "delete"], "Member", { id }).because("Someone else has to change your own membership");
 
-	if (role === "admin") {
-		cannot(["update", "delete"], "Member", { role: "owner" }).because("Only an owner can do that");
+	if (role === "owner") {
+		can(["update", "delete"], "Member", { id: { $ne: id } });
+
+		return rules;
 	}
+
+	can(["update", "delete"], "Member", { id: { $ne: id }, role: { $in: ["admin", "member"] } });
+	cannot(["update", "delete"], "Member", { role: "owner" }).because("Only an owner can do that");
 
 	return rules;
 }

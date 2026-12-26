@@ -1,0 +1,22 @@
+import type { Admin{{Entity}} } from "@saas/contracts";
+import { IconFolder } from "@tabler/icons-react";
+import { defineResource } from "mantine-admin-kit";
+import { readOnly } from "../../read-only.ts";
+
+const {{entities}} = defineResource<Admin{{Entity}}>({
+	...readOnly,
+	name: "{{file}}",
+	label: "{{label}}",
+	group: "{{group}}",
+	icon: <IconFolder />,
+	title: "name",
+	show: false,
+	sort: { field: "createdAt", order: "DESC" },
+	fields: [
+		{ name: "name", label: "Name", type: "text", sortable: true },
+		{ name: "organizationId", label: "Organization", type: "relation", resource: "organizations" },
+		{ name: "createdAt", label: "Created", type: "datetime", sortable: true },
+	],
+});
+
+export const {{domain}} = [{{entities}}];

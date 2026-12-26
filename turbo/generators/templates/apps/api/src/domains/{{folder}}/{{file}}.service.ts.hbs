@@ -1,0 +1,82 @@
+import { randomUUIDv7 } from "node:crypto";
+import { Injectable, NotFoundException } from "@nestjs/common";
+import type {
+	Admin{{Entity}}List,
+	Admin{{Entity}}Query,
+	{{Entity}},
+	{{Entity}}Id,
+	{{Entity}}List,
+	{{Entity}}Query,
+	Create{{Entity}},
+	OrganizationId,
+	Update{{Entity}},
+} from "@saas/contracts";
+import { contains, Database, pageOf } from "@saas/core";
+import { sql } from "kysely";
+import type { DB } from "./tables.generated.ts";
+
+const columns = ["id", "name", "created_at as createdAt"] as const;
+
+@Injectable()
+export class {{Entities}}Service {
+	constructor(private readonly database: Database) {}
+
+	private get db() {
+		return this.database.tx<DB>();
+	}
+
+	list(organizationId: OrganizationId, { q, ...page }: {{Entity}}Query): Promise<{{Entity}}List> {
+		const {{entities}} = this.db.selectFrom("{{table}}").select(columns).where("tenant_id", "=", organizationId);
+
+		return pageOf(q ? {{entities}}.where("name", "ilike", contains(q)) : {{entities}}, page);
+	}
+
+	listEverywhere({ q, organizationId, ...page }: Admin{{Entity}}Query): Promise<Admin{{Entity}}List> {
+		let {{entities}} = this.db.selectFrom("{{table}}").select([...columns, "tenant_id as organizationId"]);
+
+		if (q) {
+			{{entities}} = {{entities}}.where("name", "ilike", contains(q));
+		}
+
+		if (organizationId) {
+			{{entities}} = {{entities}}.where("tenant_id", "=", organizationId);
+		}
+
+		return pageOf({{entities}}, page);
+	}
+
+	find(organizationId: OrganizationId, {{entity}}Id: {{Entity}}Id): Promise<{{Entity}}> {
+		return this.db
+			.selectFrom("{{table}}")
+			.select(columns)
+			.where("tenant_id", "=", organizationId)
+			.where("id", "=", {{entity}}Id)
+			.executeTakeFirstOrThrow(() => new NotFoundException());
+	}
+
+	create(organizationId: OrganizationId, values: Create{{Entity}}): Promise<{{Entity}}> {
+		return this.db
+			.insertInto("{{table}}")
+			.values({ ...values, id: randomUUIDv7() as {{Entity}}Id, tenant_id: organizationId })
+			.returning(columns)
+			.executeTakeFirstOrThrow();
+	}
+
+	update(organizationId: OrganizationId, {{entity}}Id: {{Entity}}Id, values: Update{{Entity}}): Promise<{{Entity}}> {
+		return this.db
+			.updateTable("{{table}}")
+			.set({ ...values, updated_at: sql`now()` })
+			.where("tenant_id", "=", organizationId)
+			.where("id", "=", {{entity}}Id)
+			.returning(columns)
+			.executeTakeFirstOrThrow(() => new NotFoundException());
+	}
+
+	async remove(organizationId: OrganizationId, {{entity}}Id: {{Entity}}Id) {
+		await this.db
+			.deleteFrom("{{table}}")
+			.where("tenant_id", "=", organizationId)
+			.where("id", "=", {{entity}}Id)
+			.execute();
+	}
+}

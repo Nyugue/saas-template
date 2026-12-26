@@ -1,0 +1,58 @@
+import { AbilityBuilder, createMongoAbility, type MongoAbility } from "@casl/ability";
+import { z } from "zod";
+import { idSchema, organizationIdSchema } from "./id.ts";
+import { dateTimeSchema, listOf, page } from "./list.ts";
+import type { Actor } from "./member.ts";
+
+export const {{entity}}IdSchema = idSchema("{{prefix}}", "{{anEntity}}");
+export type {{Entity}}Id = z.infer<typeof {{entity}}IdSchema>;
+
+export const create{{Entity}}Schema = z.strictObject({ name: z.string().trim().min(1).max(200) });
+export type Create{{Entity}} = z.infer<typeof create{{Entity}}Schema>;
+
+export const update{{Entity}}Schema = create{{Entity}}Schema.partial();
+export type Update{{Entity}} = z.infer<typeof update{{Entity}}Schema>;
+
+export const {{entity}}Schema = z.object({
+	id: {{entity}}IdSchema,
+	...create{{Entity}}Schema.shape,
+	createdAt: dateTimeSchema,
+});
+export type {{Entity}} = z.infer<typeof {{entity}}Schema>;
+
+export const {{entity}}ListSchema = listOf({{entity}}Schema);
+export type {{Entity}}List = z.infer<typeof {{entity}}ListSchema>;
+
+export const {{entity}}QuerySchema = z.strictObject({
+	...page,
+	sort: z.enum(["createdAt", "name"]).default("createdAt"),
+	q: z.string().max(200).optional(),
+});
+export type {{Entity}}Query = z.infer<typeof {{entity}}QuerySchema>;
+
+export const admin{{Entity}}Schema = {{entity}}Schema.extend({ organizationId: organizationIdSchema });
+export type Admin{{Entity}} = z.infer<typeof admin{{Entity}}Schema>;
+
+export const admin{{Entity}}ListSchema = listOf(admin{{Entity}}Schema);
+export type Admin{{Entity}}List = z.infer<typeof admin{{Entity}}ListSchema>;
+
+export const admin{{Entity}}QuerySchema = {{entity}}QuerySchema.extend({ organizationId: organizationIdSchema.optional() });
+export type Admin{{Entity}}Query = z.infer<typeof admin{{Entity}}QuerySchema>;
+
+export type {{Domain}}Permission = ["read" | "create" | "update" | "delete", "{{Entity}}"];
+
+export function {{domain}}Rules({ role }: Actor) {
+	const { can, cannot, rules } = new AbilityBuilder<MongoAbility<{{Domain}}Permission>>(createMongoAbility);
+
+	can(["read", "create", "update"], "{{Entity}}");
+
+	if (role === "owner" || role === "admin") {
+		can("delete", "{{Entity}}");
+
+		return rules;
+	}
+
+	cannot("delete", "{{Entity}}").because("Only an admin can delete {{anEntity}}");
+
+	return rules;
+}

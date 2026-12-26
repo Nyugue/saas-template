@@ -1,0 +1,26 @@
+import type { MigrationSet } from "@saas/core";
+import { sql } from "kysely";
+
+export const {{domain}}Migrations: MigrationSet = {
+	"{{timestamp}}_{{table}}": {
+		up: async (db) => {
+			await sql`
+				CREATE TABLE {{table}} (
+					id uuid PRIMARY KEY,
+					tenant_id uuid NOT NULL REFERENCES identity_organizations (id),
+					name text NOT NULL,
+					created_at timestamptz NOT NULL DEFAULT now(),
+					updated_at timestamptz NOT NULL DEFAULT now(),
+					UNIQUE (tenant_id, id)
+				)
+			`.execute(db);
+
+			await sql`ALTER TABLE {{table}} ENABLE ROW LEVEL SECURITY, FORCE ROW LEVEL SECURITY`.execute(db);
+
+			await sql`
+				CREATE POLICY tenant ON {{table}}
+				USING (tenant_id = (SELECT nullif(current_setting('app.tenant_id', true), '')::uuid))
+			`.execute(db);
+		},
+	},
+};

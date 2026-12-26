@@ -292,6 +292,38 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/organizations/{organizationId}/companies": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["CompaniesController_list"];
+        put?: never;
+        post: operations["CompaniesController_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/organizations/{organizationId}/companies/{companyId}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        delete: operations["CompaniesController_remove"];
+        options?: never;
+        head?: never;
+        patch: operations["CompaniesController_update"];
+        trace?: never;
+    };
     "/api/organizations/{organizationId}/deals": {
         parameters: {
             query?: never;
@@ -322,6 +354,22 @@ export interface paths {
         options?: never;
         head?: never;
         patch: operations["DealsController_update"];
+        trace?: never;
+    };
+    "/api/admin/companies": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["AdminCompaniesController_list"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
         trace?: never;
     };
     "/api/admin/deals": {
@@ -558,6 +606,37 @@ export interface components {
             }[];
             total: number;
         };
+        CompanyListDto: {
+            data: {
+                /** @example company_01h455vb4pex5vsknk084sn02q */
+                id: string;
+                name: string;
+                /** Format: uri */
+                website: string | null;
+                /** Format: date-time */
+                createdAt: string;
+            }[];
+            total: number;
+        };
+        CreateCompanyDto: {
+            name: string;
+            /** Format: uri */
+            website: string | null;
+        };
+        CompanyDto: {
+            /** @example company_01h455vb4pex5vsknk084sn02q */
+            id: string;
+            name: string;
+            /** Format: uri */
+            website: string | null;
+            /** Format: date-time */
+            createdAt: string;
+        };
+        UpdateCompanyDto: {
+            name?: string;
+            /** Format: uri */
+            website?: string | null;
+        };
         DealListDto: {
             data: {
                 /** @example deal_01h455vb4pex5vsknk084sn02q */
@@ -568,6 +647,8 @@ export interface components {
                 stage: "lead" | "qualified" | "proposal" | "won" | "lost";
                 /** @example usr_01h455vb4pex5vsknk084sn02q */
                 ownerId: string | null;
+                /** @example company_01h455vb4pex5vsknk084sn02q */
+                companyId: string | null;
                 /** Format: date-time */
                 createdAt: string;
             }[];
@@ -580,6 +661,8 @@ export interface components {
             stage: "lead" | "qualified" | "proposal" | "won" | "lost";
             /** @example usr_01h455vb4pex5vsknk084sn02q */
             ownerId: string | null;
+            /** @example company_01h455vb4pex5vsknk084sn02q */
+            companyId: string | null;
         };
         DealDto: {
             /** @example deal_01h455vb4pex5vsknk084sn02q */
@@ -590,6 +673,8 @@ export interface components {
             stage: "lead" | "qualified" | "proposal" | "won" | "lost";
             /** @example usr_01h455vb4pex5vsknk084sn02q */
             ownerId: string | null;
+            /** @example company_01h455vb4pex5vsknk084sn02q */
+            companyId: string | null;
             /** Format: date-time */
             createdAt: string;
         };
@@ -600,6 +685,22 @@ export interface components {
             stage?: "lead" | "qualified" | "proposal" | "won" | "lost";
             /** @example usr_01h455vb4pex5vsknk084sn02q */
             ownerId?: string | null;
+            /** @example company_01h455vb4pex5vsknk084sn02q */
+            companyId?: string | null;
+        };
+        AdminCompanyListDto: {
+            data: {
+                /** @example company_01h455vb4pex5vsknk084sn02q */
+                id: string;
+                name: string;
+                /** Format: uri */
+                website: string | null;
+                /** Format: date-time */
+                createdAt: string;
+                /** @example org_01h455vb4pex5vsknk084sn02q */
+                organizationId: string;
+            }[];
+            total: number;
         };
         AdminDealListDto: {
             data: {
@@ -611,6 +712,8 @@ export interface components {
                 stage: "lead" | "qualified" | "proposal" | "won" | "lost";
                 /** @example usr_01h455vb4pex5vsknk084sn02q */
                 ownerId: string | null;
+                /** @example company_01h455vb4pex5vsknk084sn02q */
+                companyId: string | null;
                 /** Format: date-time */
                 createdAt: string;
                 /** @example org_01h455vb4pex5vsknk084sn02q */
@@ -1510,6 +1613,178 @@ export interface operations {
             };
         };
     };
+    CompaniesController_list: {
+        parameters: {
+            query?: {
+                page?: number;
+                perPage?: number;
+                order?: "ASC" | "DESC";
+                sort?: "createdAt" | "name";
+                q?: string;
+            };
+            header?: never;
+            path: {
+                organizationId: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["CompanyListDto"];
+                };
+            };
+            /** @description Client error */
+            "4XX": {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["ErrorDto_Output"];
+                };
+            };
+            /** @description Server error */
+            "5XX": {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["ServerErrorDto_Output"];
+                };
+            };
+        };
+    };
+    CompaniesController_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                organizationId: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["CreateCompanyDto"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["CompanyDto"];
+                };
+            };
+            /** @description Client error */
+            "4XX": {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["ErrorDto_Output"];
+                };
+            };
+            /** @description Server error */
+            "5XX": {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["ServerErrorDto_Output"];
+                };
+            };
+        };
+    };
+    CompaniesController_remove: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                organizationId: string;
+                companyId: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["CompanyDto"];
+                };
+            };
+            /** @description Client error */
+            "4XX": {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["ErrorDto_Output"];
+                };
+            };
+            /** @description Server error */
+            "5XX": {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["ServerErrorDto_Output"];
+                };
+            };
+        };
+    };
+    CompaniesController_update: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                organizationId: string;
+                companyId: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["UpdateCompanyDto"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["CompanyDto"];
+                };
+            };
+            /** @description Client error */
+            "4XX": {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["ErrorDto_Output"];
+                };
+            };
+            /** @description Server error */
+            "5XX": {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["ServerErrorDto_Output"];
+                };
+            };
+        };
+    };
     DealsController_list: {
         parameters: {
             query?: {
@@ -1660,6 +1935,50 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["DealDto"];
+                };
+            };
+            /** @description Client error */
+            "4XX": {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["ErrorDto_Output"];
+                };
+            };
+            /** @description Server error */
+            "5XX": {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["ServerErrorDto_Output"];
+                };
+            };
+        };
+    };
+    AdminCompaniesController_list: {
+        parameters: {
+            query?: {
+                page?: number;
+                perPage?: number;
+                order?: "ASC" | "DESC";
+                sort?: "createdAt" | "name";
+                q?: string;
+                organizationId?: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AdminCompanyListDto"];
                 };
             };
             /** @description Client error */

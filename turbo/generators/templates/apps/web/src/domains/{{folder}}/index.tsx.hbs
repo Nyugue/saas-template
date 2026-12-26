@@ -1,0 +1,11 @@
+import { IconFolder } from "@tabler/icons-react";
+import type { Domain } from "../domain.ts";
+import { {{Entities}}Page } from "./{{file}}.tsx";
+
+export const {{domain}}: Domain = {
+	routes: [{ path: "{{file}}", element: <{{Entities}}Page /> }],
+	nav: (root) => ({
+		label: "{{group}}",
+		items: [{ label: "{{label}}", href: `${root}/{{file}}`, icon: <IconFolder /> }],
+	}),
+};

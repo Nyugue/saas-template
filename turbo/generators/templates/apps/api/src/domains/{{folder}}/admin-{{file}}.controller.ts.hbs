@@ -1,0 +1,20 @@
+import { Controller, Get, Query } from "@nestjs/common";
+import { admin{{Entity}}ListSchema, admin{{Entity}}QuerySchema } from "@saas/contracts";
+import { PlatformAdminOnly } from "@saas/identity";
+import { createZodDto, ZodResponse } from "nestjs-zod";
+import { {{Entities}}Service } from "./{{file}}.service.ts";
+
+class Admin{{Entity}}ListDto extends createZodDto(admin{{Entity}}ListSchema, { codec: true }) {}
+class Admin{{Entity}}QueryDto extends createZodDto(admin{{Entity}}QuerySchema) {}
+
+@Controller("admin/{{file}}")
+@PlatformAdminOnly()
+export class Admin{{Entities}}Controller {
+	constructor(private readonly {{entities}}: {{Entities}}Service) {}
+
+	@Get()
+	@ZodResponse({ status: 200, type: Admin{{Entity}}ListDto })
+	list(@Query() query: Admin{{Entity}}QueryDto) {
+		return this.{{entities}}.listEverywhere(query);
+	}
+}

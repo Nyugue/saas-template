@@ -1,0 +1,86 @@
+import { Body, Controller, Delete, Get, Param, Patch, Post, Query } from "@nestjs/common";
+import { Audit, changesBetween } from "@saas/audit";
+import {
+	{{entity}}IdSchema,
+	{{entity}}ListSchema,
+	{{entity}}QuerySchema,
+	{{entity}}Schema,
+	create{{Entity}}Schema,
+	type Organization,
+	organizationIdSchema,
+	update{{Entity}}Schema,
+} from "@saas/contracts";
+import { Can, CurrentOrganization, OrganizationIdParam } from "@saas/core";
+import { createZodDto, ZodResponse } from "nestjs-zod";
+import { z } from "zod";
+import { {{Entities}}Service } from "./{{file}}.service.ts";
+
+class {{Entity}}Dto extends createZodDto({{entity}}Schema, { codec: true }) {}
+class {{Entity}}ListDto extends createZodDto({{entity}}ListSchema, { codec: true }) {}
+class {{Entity}}QueryDto extends createZodDto({{entity}}QuerySchema) {}
+class Create{{Entity}}Dto extends createZodDto(create{{Entity}}Schema) {}
+class Update{{Entity}}Dto extends createZodDto(update{{Entity}}Schema) {}
+
+class {{Entity}}ParamsDto extends createZodDto(
+	z.object({ organizationId: organizationIdSchema, {{entity}}Id: {{entity}}IdSchema }),
+) {}
+
+@Controller("organizations/:organizationId/{{file}}")
+export class {{Entities}}Controller {
+	constructor(
+		private readonly {{entities}}: {{Entities}}Service,
+		private readonly audit: Audit,
+	) {}
+
+	@Get()
+	@Can(["read", "{{Entity}}"])
+	@OrganizationIdParam()
+	@ZodResponse({ status: 200, type: {{Entity}}ListDto })
+	list(@CurrentOrganization() organization: Organization, @Query() query: {{Entity}}QueryDto) {
+		return this.{{entities}}.list(organization.id, query);
+	}
+
+	@Post()
+	@Can(["create", "{{Entity}}"])
+	@OrganizationIdParam()
+	@ZodResponse({ status: 201, type: {{Entity}}Dto })
+	async create(@CurrentOrganization() organization: Organization, @Body() body: Create{{Entity}}Dto) {
+		const {{entity}} = await this.{{entities}}.create(organization.id, body);
+
+		this.audit.detail({ label: {{entity}}.name });
+
+		return {{entity}};
+	}
+
+	@Patch(":{{entity}}Id")
+	@Can(["update", "{{Entity}}"])
+	@ZodResponse({ status: 200, type: {{Entity}}Dto })
+	async update(
+		@CurrentOrganization() organization: Organization,
+		@Param() { {{entity}}Id }: {{Entity}}ParamsDto,
+		@Body() body: Update{{Entity}}Dto,
+	) {
+		const before = await this.{{entities}}.find(organization.id, {{entity}}Id);
+		const {{entity}} = await this.{{entities}}.update(organization.id, {{entity}}Id, body);
+
+		this.audit.detail({
+			label: {{entity}}.name,
+			changes: changesBetween({{entity}}Schema.encode(before), {{entity}}Schema.encode({{entity}})),
+		});
+
+		return {{entity}};
+	}
+
+	@Delete(":{{entity}}Id")
+	@Can(["delete", "{{Entity}}"])
+	@ZodResponse({ status: 200, type: {{Entity}}Dto })
+	async remove(@CurrentOrganization() organization: Organization, @Param() { {{entity}}Id }: {{Entity}}ParamsDto) {
+		const {{entity}} = await this.{{entities}}.find(organization.id, {{entity}}Id);
+
+		await this.{{entities}}.remove(organization.id, {{entity}}Id);
+
+		this.audit.detail({ label: {{entity}}.name });
+
+		return {{entity}};
+	}
+}
