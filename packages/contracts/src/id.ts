@@ -1,17 +1,21 @@
 import { TypeID } from "typeid-js";
 import { z } from "zod";
 
-const owners = { usr: "a user", org: "an organization", inv: "an invitation" } as const;
+const owners = new Map<string, string>();
 
-type Prefix = keyof typeof owners;
+export function idSchema<P extends string>(prefix: P, owner: string) {
+	if (owners.has(prefix)) {
+		throw new Error(`Two ids use the prefix "${prefix}"`);
+	}
 
-function id<P extends Prefix>(prefix: P) {
+	owners.set(prefix, owner);
+
 	const example = `${prefix}_01h455vb4pex5vsknk084sn02q`;
 
 	const mismatch = (input: unknown) => {
-		const other = Object.entries(owners).find(([known]) => known !== prefix && String(input).startsWith(`${known}_`));
+		const other = [...owners].find(([known]) => known !== prefix && String(input).startsWith(`${known}_`));
 
-		return `Expected ${owners[prefix]} id, like "${example}"${other ? `, not ${other[1]} id` : ""}`;
+		return `Expected ${owner} id, like "${example}"${other ? `, not ${other[1]} id` : ""}`;
 	};
 
 	const wire = z
@@ -27,11 +31,11 @@ function id<P extends Prefix>(prefix: P) {
 	});
 }
 
-export const userIdSchema = id("usr");
+export const userIdSchema = idSchema("usr", "a user");
 export type UserId = z.infer<typeof userIdSchema>;
 
-export const organizationIdSchema = id("org");
+export const organizationIdSchema = idSchema("org", "an organization");
 export type OrganizationId = z.infer<typeof organizationIdSchema>;
 
-export const invitationIdSchema = id("inv");
+export const invitationIdSchema = idSchema("inv", "an invitation");
 export type InvitationId = z.infer<typeof invitationIdSchema>;

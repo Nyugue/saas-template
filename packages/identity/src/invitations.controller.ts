@@ -1,4 +1,5 @@
 import { Body, Controller, Delete, Get, HttpCode, Param, Post } from "@nestjs/common";
+import { Audit } from "@saas/audit";
 import {
 	createInvitationsSchema,
 	invitationIdSchema,
@@ -8,18 +9,15 @@ import {
 	type Organization,
 	organizationIdSchema,
 	receivedInvitationSchema,
+	userIdSchema,
 } from "@saas/contracts";
-import {
-	Can,
-	CurrentOrganization,
-	CurrentUser,
-	InvitationsService,
-	OrganizationIdParam,
-	type UserRow,
-} from "@saas/identity";
+import { Can, CurrentOrganization, Database, OrganizationIdParam } from "@saas/core";
 import { createZodDto, ZodResponse } from "nestjs-zod";
 import { z } from "zod";
+import { CurrentUser } from "./authentication.ts";
+import { InvitationsService } from "./invitations.service.ts";
 import { OrganizationDto } from "./organizations.controller.ts";
+import type { UserRow } from "./tables.ts";
 
 class InvitationDto extends createZodDto(invitationSchema, { codec: true }) {}
 class InvitationListDto extends createZodDto(invitationListSchema, { codec: true }) {}
@@ -32,7 +30,11 @@ class InvitationParamsDto extends createZodDto(
 
 @Controller()
 export class InvitationsController {
-	constructor(private readonly invitations: InvitationsService) {}
+	constructor(
+		private readonly invitations: InvitationsService,
+		private readonly audit: Audit,
+		private readonly database: Database,
+	) {}
 
 	@Get("organizations/:organizationId/invitations")
 	@Can(["read", "Invitation"])
@@ -51,14 +53,22 @@ export class InvitationsController {
 		@CurrentUser() user: UserRow,
 		@Body() body: CreateInvitationsDto,
 	) {
-		return { data: await this.invitations.create(organization.id, user.id, body) };
+		const data = await this.invitations.create(organization.id, user.id, body);
+
+		this.audit.detail({ label: data.map(({ email }) => email).join(", ") });
+
+		return { data };
 	}
 
 	@Delete("organizations/:organizationId/invitations/:invitationId")
 	@Can(["delete", "Invitation"])
 	@ZodResponse({ status: 200, type: InvitationDto })
-	revoke(@CurrentOrganization() organization: Organization, @Param() { invitationId }: InvitationParamsDto) {
-		return this.invitations.revoke(organization.id, invitationId);
+	async revoke(@CurrentOrganization() organization: Organization, @Param() { invitationId }: InvitationParamsDto) {
+		const invitation = await this.invitations.revoke(organization.id, invitationId);
+
+		this.audit.detail({ label: invitation.email });
+
+		return invitation;
 	}
 
 	@Post("invitations/preview")
@@ -71,7 +81,20 @@ export class InvitationsController {
 	@Post("invitations/accept")
 	@HttpCode(200)
 	@ZodResponse({ status: 200, type: OrganizationDto })
-	accept(@CurrentUser() user: UserRow, @Body() link: InvitationLinkDto) {
-		return this.invitations.accept(user, link);
+	async accept(@CurrentUser() user: UserRow, @Body() link: InvitationLinkDto) {
+		const organization = await this.invitations.accept(user, link);
+
+		await this.database.asTenant(organization.id, () =>
+			this.audit.record({
+				organizationId: organization.id,
+				actorId: user.id,
+				action: "create",
+				subject: "Member",
+				subjectId: userIdSchema.encode(user.id),
+				label: user.email,
+			}),
+		);
+
+		return organization;
 	}
 }

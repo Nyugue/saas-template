@@ -276,6 +276,70 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/organizations/{organizationId}/audit-entries": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["AuditController_list"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/organizations/{organizationId}/deals": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["DealsController_list"];
+        put?: never;
+        post: operations["DealsController_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/organizations/{organizationId}/deals/{dealId}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        delete: operations["DealsController_remove"];
+        options?: never;
+        head?: never;
+        patch: operations["DealsController_update"];
+        trace?: never;
+    };
+    "/api/admin/deals": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["AdminDealsController_list"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
 }
 export type webhooks = Record<string, never>;
 export interface components {
@@ -466,6 +530,91 @@ export interface components {
                 role: "owner" | "admin" | "member";
                 /** Format: date-time */
                 createdAt: string;
+            }[];
+            total: number;
+        };
+        AuditEntryListDto: {
+            data: {
+                /** @example aud_01h455vb4pex5vsknk084sn02q */
+                id: string;
+                /** Format: date-time */
+                createdAt: string;
+                actor: {
+                    /** @example usr_01h455vb4pex5vsknk084sn02q */
+                    id: string;
+                    name: string | null;
+                    /** Format: email */
+                    email: string;
+                } | null;
+                action: string;
+                subject: string;
+                subjectId: string | null;
+                label: string | null;
+                changes: {
+                    field: string;
+                    before: unknown;
+                    after: unknown;
+                }[];
+            }[];
+            total: number;
+        };
+        DealListDto: {
+            data: {
+                /** @example deal_01h455vb4pex5vsknk084sn02q */
+                id: string;
+                name: string;
+                amount: number;
+                /** @enum {string} */
+                stage: "lead" | "qualified" | "proposal" | "won" | "lost";
+                /** @example usr_01h455vb4pex5vsknk084sn02q */
+                ownerId: string | null;
+                /** Format: date-time */
+                createdAt: string;
+            }[];
+            total: number;
+        };
+        CreateDealDto: {
+            name: string;
+            amount: number;
+            /** @enum {string} */
+            stage: "lead" | "qualified" | "proposal" | "won" | "lost";
+            /** @example usr_01h455vb4pex5vsknk084sn02q */
+            ownerId: string | null;
+        };
+        DealDto: {
+            /** @example deal_01h455vb4pex5vsknk084sn02q */
+            id: string;
+            name: string;
+            amount: number;
+            /** @enum {string} */
+            stage: "lead" | "qualified" | "proposal" | "won" | "lost";
+            /** @example usr_01h455vb4pex5vsknk084sn02q */
+            ownerId: string | null;
+            /** Format: date-time */
+            createdAt: string;
+        };
+        UpdateDealDto: {
+            name?: string;
+            amount?: number;
+            /** @enum {string} */
+            stage?: "lead" | "qualified" | "proposal" | "won" | "lost";
+            /** @example usr_01h455vb4pex5vsknk084sn02q */
+            ownerId?: string | null;
+        };
+        AdminDealListDto: {
+            data: {
+                /** @example deal_01h455vb4pex5vsknk084sn02q */
+                id: string;
+                name: string;
+                amount: number;
+                /** @enum {string} */
+                stage: "lead" | "qualified" | "proposal" | "won" | "lost";
+                /** @example usr_01h455vb4pex5vsknk084sn02q */
+                ownerId: string | null;
+                /** Format: date-time */
+                createdAt: string;
+                /** @example org_01h455vb4pex5vsknk084sn02q */
+                organizationId: string;
             }[];
             total: number;
         };
@@ -1297,6 +1446,265 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["AdminMembershipListDto"];
+                };
+            };
+            /** @description Client error */
+            "4XX": {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["ErrorDto_Output"];
+                };
+            };
+            /** @description Server error */
+            "5XX": {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["ServerErrorDto_Output"];
+                };
+            };
+        };
+    };
+    AuditController_list: {
+        parameters: {
+            query?: {
+                page?: number;
+                perPage?: number;
+            };
+            header?: never;
+            path: {
+                organizationId: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AuditEntryListDto"];
+                };
+            };
+            /** @description Client error */
+            "4XX": {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["ErrorDto_Output"];
+                };
+            };
+            /** @description Server error */
+            "5XX": {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["ServerErrorDto_Output"];
+                };
+            };
+        };
+    };
+    DealsController_list: {
+        parameters: {
+            query?: {
+                page?: number;
+                perPage?: number;
+                order?: "ASC" | "DESC";
+                sort?: "createdAt" | "name" | "amount" | "stage";
+                q?: string;
+            };
+            header?: never;
+            path: {
+                organizationId: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["DealListDto"];
+                };
+            };
+            /** @description Client error */
+            "4XX": {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["ErrorDto_Output"];
+                };
+            };
+            /** @description Server error */
+            "5XX": {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["ServerErrorDto_Output"];
+                };
+            };
+        };
+    };
+    DealsController_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                organizationId: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["CreateDealDto"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["DealDto"];
+                };
+            };
+            /** @description Client error */
+            "4XX": {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["ErrorDto_Output"];
+                };
+            };
+            /** @description Server error */
+            "5XX": {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["ServerErrorDto_Output"];
+                };
+            };
+        };
+    };
+    DealsController_remove: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                organizationId: string;
+                dealId: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["DealDto"];
+                };
+            };
+            /** @description Client error */
+            "4XX": {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["ErrorDto_Output"];
+                };
+            };
+            /** @description Server error */
+            "5XX": {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["ServerErrorDto_Output"];
+                };
+            };
+        };
+    };
+    DealsController_update: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                organizationId: string;
+                dealId: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["UpdateDealDto"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["DealDto"];
+                };
+            };
+            /** @description Client error */
+            "4XX": {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["ErrorDto_Output"];
+                };
+            };
+            /** @description Server error */
+            "5XX": {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["ServerErrorDto_Output"];
+                };
+            };
+        };
+    };
+    AdminDealsController_list: {
+        parameters: {
+            query?: {
+                page?: number;
+                perPage?: number;
+                order?: "ASC" | "DESC";
+                sort?: "createdAt" | "name" | "amount" | "stage";
+                q?: string;
+                organizationId?: string;
+                ownerId?: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AdminDealListDto"];
                 };
             };
             /** @description Client error */

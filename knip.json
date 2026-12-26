@@ -7,7 +7,7 @@
 			"ignoreDependencies": ["pino-pretty"]
 		},
 		"packages/*": {
-			"entry": ["src/{index,testing}.ts"]
+			"entry": ["src/{index,testing,codegen}.ts"]
 		}
 	}
 }

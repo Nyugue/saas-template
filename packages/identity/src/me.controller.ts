@@ -1,7 +1,9 @@
 import { Body, Controller, Get, Patch } from "@nestjs/common";
 import { updateProfileSchema, userSchema } from "@saas/contracts";
-import { CurrentUser, type UserRow, UsersService } from "@saas/identity";
 import { createZodDto, ZodResponse } from "nestjs-zod";
+import { CurrentUser } from "./authentication.ts";
+import type { UserRow } from "./tables.ts";
+import { UsersService } from "./users.service.ts";
 
 class UserDto extends createZodDto(userSchema, { codec: true }) {}
 class UpdateProfileDto extends createZodDto(updateProfileSchema) {}

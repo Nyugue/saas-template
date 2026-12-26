@@ -1,50 +1,21 @@
 import {
 	BadRequestException,
 	type CallHandler,
-	createParamDecorator,
 	type ExecutionContext,
-	ForbiddenException,
 	Injectable,
 	type NestInterceptor,
 	NotFoundException,
 	UnauthorizedException,
 } from "@nestjs/common";
 import { Reflector } from "@nestjs/core";
-import { ApiParam } from "@nestjs/swagger";
-import {
-	type Ability,
-	abilityFor,
-	type Check,
-	type Organization,
-	organizationIdSchema,
-	type Permission,
-	refusal,
-} from "@saas/contracts";
-import { Database } from "@saas/core";
+import { abilityFor, organizationIdSchema } from "@saas/contracts";
+import { authorize, Can, Database, type TenantRequest } from "@saas/core";
 import { from, lastValueFrom, type Observable } from "rxjs";
-import { z } from "zod";
 import type { AuthenticatedRequest } from "./authentication.ts";
 import { OrganizationsService } from "./organizations.service.ts";
 
-interface TenantRequest extends AuthenticatedRequest {
+interface Request extends AuthenticatedRequest, TenantRequest {
 	params: Record<string, string | undefined>;
-	organization?: Organization;
-	ability?: Ability;
-}
-
-export const Can = Reflector.createDecorator<Permission>();
-
-// zod's JSON Schema type is wider than the one Swagger takes
-const organizationIdJsonSchema: object = z.toJSONSchema(organizationIdSchema, { io: "input", target: "openapi-3.0" });
-
-export const OrganizationIdParam = () => ApiParam({ name: "organizationId", schema: organizationIdJsonSchema });
-
-export function authorize(ability: Ability, ...check: Check) {
-	const reason = refusal(ability, ...check);
-
-	if (reason) {
-		throw new ForbiddenException(reason);
-	}
 }
 
 @Injectable()
@@ -56,7 +27,7 @@ export class TenantInterceptor implements NestInterceptor {
 	) {}
 
 	async intercept(context: ExecutionContext, next: CallHandler): Promise<Observable<unknown>> {
-		const request = context.switchToHttp().getRequest<TenantRequest>();
+		const request = context.switchToHttp().getRequest<Request>();
 
 		if (request.params.organizationId === undefined) {
 			return next.handle();
@@ -94,23 +65,3 @@ export class TenantInterceptor implements NestInterceptor {
 		);
 	}
 }
-
-export const CurrentOrganization = createParamDecorator((_data: unknown, context: ExecutionContext) => {
-	const { organization } = context.switchToHttp().getRequest<TenantRequest>();
-
-	if (!organization) {
-		throw new Error("@CurrentOrganization() needs a route with an :organizationId");
-	}
-
-	return organization;
-});
-
-export const CurrentAbility = createParamDecorator((_data: unknown, context: ExecutionContext) => {
-	const { ability } = context.switchToHttp().getRequest<TenantRequest>();
-
-	if (!ability) {
-		throw new Error("@CurrentAbility() needs a route with an :organizationId");
-	}
-
-	return ability;
-});

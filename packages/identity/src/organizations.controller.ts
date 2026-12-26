@@ -5,15 +5,11 @@ import {
 	organizationListSchema,
 	organizationSchema,
 } from "@saas/contracts";
-import {
-	Can,
-	CurrentOrganization,
-	CurrentUser,
-	OrganizationIdParam,
-	OrganizationsService,
-	type UserRow,
-} from "@saas/identity";
+import { Can, CurrentOrganization, OrganizationIdParam } from "@saas/core";
 import { createZodDto, ZodResponse } from "nestjs-zod";
+import { CurrentUser } from "./authentication.ts";
+import { OrganizationsService } from "./organizations.service.ts";
+import type { UserRow } from "./tables.ts";
 
 export class OrganizationDto extends createZodDto(organizationSchema, { codec: true }) {}
 

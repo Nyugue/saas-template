@@ -3,13 +3,13 @@ import { IconBuilding, IconUsers } from "@tabler/icons-react";
 import type { QueryClient } from "@tanstack/react-query";
 import { Admin, defineResource } from "mantine-admin-kit";
 import type { AuthProvider, DataProvider } from "ra-core";
-
-const readOnly = { create: false, edit: false, delete: false, views: false } as const;
+import { domains } from "./domains/index.ts";
+import { readOnly } from "./read-only.ts";
 
 const users = defineResource<AdminUser>({
 	...readOnly,
 	name: "users",
-	icon: <IconUsers size={18} />,
+	icon: <IconUsers />,
 	title: ({ name, email }) => name ?? email,
 	sort: { field: "createdAt", order: "DESC" },
 	fields: [
@@ -23,7 +23,7 @@ const users = defineResource<AdminUser>({
 const organizations = defineResource<AdminOrganization>({
 	...readOnly,
 	name: "organizations",
-	icon: <IconBuilding size={18} />,
+	icon: <IconBuilding />,
 	title: "name",
 	sort: { field: "createdAt", order: "DESC" },
 	fields: [
@@ -54,7 +54,7 @@ export function App(providers: { dataProvider: DataProvider; authProvider: AuthP
 			requireAuth
 			title="SaaS Template admin"
 			defaultColorScheme="auto"
-			resources={[users, organizations, memberships]}
+			resources={[users, organizations, memberships, ...domains.flat()]}
 		/>
 	);
 }

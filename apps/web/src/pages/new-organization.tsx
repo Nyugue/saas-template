@@ -18,8 +18,6 @@ export function NewOrganizationPage() {
 			submitLabel="Create"
 			workspacesLabel="Back to your organizations"
 			workspacesHref="/"
-			w="100%"
-			maw={440}
 			onSubmit={async (body) => {
 				const { id } = await create.mutateAsync({ body });
 

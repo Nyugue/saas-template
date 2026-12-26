@@ -34,14 +34,9 @@ export function MembersPage() {
 			{([user, { role }, { data: people }, { data: invites }]) => {
 				const ability = abilityFor({ id: user.id, role });
 
-				const rows = people.map(({ id, name, email, role }) => ({
-					id,
-					user: { name: name ?? email, email },
-					role,
-					status: "active" as const,
-				}));
+				const rows = people.map(({ id, name, email, role }) => ({ id, user: { name: name ?? email, email }, role }));
 
-				const access: MembersTableProps["access"] = (action, row) => {
+				const access: MembersTableProps<(typeof rows)[number], (typeof invites)[number]>["access"] = (action, row) => {
 					if (action === "resendInvite") {
 						return { allowed: ability.can("create", "Invitation") };
 					}
@@ -51,7 +46,7 @@ export function MembersPage() {
 					}
 
 					const verb = action === "roleChange" ? "update" : "delete";
-					const member = subject("Member", { id: String(row.id), role: roleSchema.parse(row.role) });
+					const member = subject("Member", { id: row.id, role: row.role });
 
 					return { allowed: ability.can(verb, "Member"), disabledReason: refusal(ability, verb, member) };
 				};
@@ -87,15 +82,13 @@ export function MembersPage() {
 							removeLabel={(name) => `Remove ${name} from the organization`}
 							onRoleChange={({ id }, role) =>
 								changeRole.mutateAsync({
-									params: { path: { ...path, memberId: String(id) } },
+									params: { path: { ...path, memberId: id } },
 									body: updateMemberSchema.parse({ role }),
 								})
 							}
-							onRemove={({ id }) => remove.mutateAsync({ params: { path: { ...path, memberId: String(id) } } })}
+							onRemove={({ id }) => remove.mutateAsync({ params: { path: { ...path, memberId: id } } })}
 							onResendInvite={({ email, role }) => send([email], role)}
-							onRevokeInvite={({ id }) =>
-								revoke.mutateAsync({ params: { path: { ...path, invitationId: String(id) } } })
-							}
+							onRevokeInvite={({ id }) => revoke.mutateAsync({ params: { path: { ...path, invitationId: id } } })}
 						/>
 					</>
 				);

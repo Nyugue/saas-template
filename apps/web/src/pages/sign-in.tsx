@@ -11,7 +11,7 @@ export function SignInPage() {
 	return (
 		<SignInCard
 			signUpHref={`/sign-up?${new URLSearchParams({ redirect })}`}
-			onSubmit={async ({ email, password = "" }) => {
+			onSubmit={async ({ email, password }) => {
 				try {
 					await auth.signIn(email, password);
 				} catch (error) {

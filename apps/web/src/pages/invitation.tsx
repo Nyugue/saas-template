@@ -30,8 +30,6 @@ export function InvitationPage() {
 					memberRole={role === "admin" ? "Admin" : "Member"}
 					email={email}
 					expired={expired}
-					w="100%"
-					maw={440}
 					onAccept={async () => {
 						const { id } = await accept.mutateAsync({ body });
 

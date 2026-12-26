@@ -12,8 +12,8 @@ import {
 	type UserId,
 } from "@saas/contracts";
 import { Database } from "@saas/core";
+import { InvitationMail } from "@saas/mail";
 import { sql } from "kysely";
-import { InvitationMail } from "./invitation.mail.tsx";
 import type { IdentityTables, UserRow } from "./tables.ts";
 
 const SEND = "identity.invitation.send";

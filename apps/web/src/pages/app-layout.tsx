@@ -2,6 +2,7 @@ import { IconHome, IconSettings } from "@tabler/icons-react";
 import { AppFrame, AsyncState, UserMenu } from "mantine-blocks";
 import { WorkspaceSwitcher } from "mantine-saas-kit";
 import { Navigate, Outlet, useLocation, useNavigate } from "react-router";
+import { domains } from "../domains/index.ts";
 import { useApi, useAuth, useOrganizationId } from "../services.ts";
 
 export function AppLayout() {
@@ -38,10 +39,11 @@ export function AppLayout() {
 								onCreate={() => navigate("/organizations/new")}
 							/>
 						}
-						sections={[{ items: [{ label: "Home", href: root, icon: <IconHome size={16} /> }] }]}
-						bottomSections={[
-							{ items: [{ label: "Settings", href: `${root}/settings`, icon: <IconSettings size={16} /> }] },
+						sections={[
+							{ items: [{ label: "Home", href: root, icon: <IconHome /> }] },
+							...domains.map(({ nav }) => nav(root)),
 						]}
+						bottomSections={[{ items: [{ label: "Settings", href: `${root}/settings`, icon: <IconSettings /> }] }]}
 						currentPath={pathname}
 						userMenu={<UserMenu user={{ name: user.name ?? user.email, email: user.email }} onSignOut={auth.signOut} />}
 					>

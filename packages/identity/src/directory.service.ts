@@ -6,15 +6,9 @@ import type {
 	OrganizationId,
 	UserId,
 } from "@saas/contracts";
-import { Database } from "@saas/core";
-import { type SelectQueryBuilder, sql } from "kysely";
+import { contains, Database, pageOf } from "@saas/core";
+import { sql } from "kysely";
 import type { IdentityTables } from "./tables.ts";
-
-type Page = Pick<AdminUserQuery, "page" | "perPage" | "order"> & { sort: string };
-
-const contains = (text: string) => `%${text.replace(/[\\%_]/g, "\\$&")}%`;
-
-const serialize = <Row extends { createdAt: Date }>(row: Row) => ({ ...row, createdAt: row.createdAt.toISOString() });
 
 @Injectable()
 export class DirectoryService {
@@ -59,12 +53,12 @@ export class DirectoryService {
 			]);
 	}
 
-	async getUsers(ids: UserId[]) {
-		return (await this.users().where("user.id", "in", ids).execute()).map(serialize);
+	getUsers(ids: UserId[]) {
+		return this.users().where("user.id", "in", ids).execute();
 	}
 
-	async getOrganizations(ids: OrganizationId[]) {
-		return (await this.organizations().where("organization.id", "in", ids).execute()).map(serialize);
+	getOrganizations(ids: OrganizationId[]) {
+		return this.organizations().where("organization.id", "in", ids).execute();
 	}
 
 	listUsers({ q, ...page }: AdminUserQuery) {
@@ -76,7 +70,7 @@ export class DirectoryService {
 			);
 		}
 
-		return this.pageOf(users, page);
+		return pageOf(users, page);
 	}
 
 	listOrganizations({ q, ...page }: AdminOrganizationQuery) {
@@ -86,7 +80,7 @@ export class DirectoryService {
 			organizations = organizations.where("organization.name", "ilike", contains(q));
 		}
 
-		return this.pageOf(organizations, page);
+		return pageOf(organizations, page);
 	}
 
 	listMemberships({ userId, organizationId, ...page }: AdminMembershipQuery) {
@@ -108,25 +102,6 @@ export class DirectoryService {
 			memberships = memberships.where("tenant_id", "=", organizationId);
 		}
 
-		return this.pageOf(memberships, page);
-	}
-
-	private async pageOf<Row extends { id: string; createdAt: Date }>(
-		matching: SelectQueryBuilder<IdentityTables, never, Row>,
-		{ page, perPage, sort, order }: Page,
-	) {
-		const { total } = await matching
-			.clearSelect()
-			.select(sql<number>`count(*)::int`.as("total"))
-			.executeTakeFirstOrThrow();
-
-		const data = await matching
-			.orderBy(sql.ref(sort), order === "ASC" ? "asc" : "desc")
-			.orderBy(sql.ref("id"))
-			.limit(perPage)
-			.offset((page - 1) * perPage)
-			.execute();
-
-		return { data: data.map(serialize), total };
+		return pageOf(memberships, page);
 	}
 }

@@ -1,11 +1,12 @@
 import { z } from "zod";
 import { organizationIdSchema, userIdSchema } from "./id.ts";
 import { userSchema } from "./identity.ts";
+import { dateTimeSchema, listOf, page } from "./list.ts";
 import { roleSchema } from "./organization.ts";
 
 export const adminUserSchema = userSchema.extend({
 	isPlatformAdmin: z.boolean(),
-	createdAt: z.iso.datetime(),
+	createdAt: dateTimeSchema,
 });
 export type AdminUser = z.infer<typeof adminUserSchema>;
 
@@ -13,7 +14,7 @@ export const adminOrganizationSchema = z.object({
 	id: organizationIdSchema,
 	name: z.string(),
 	memberCount: z.int(),
-	createdAt: z.iso.datetime(),
+	createdAt: dateTimeSchema,
 });
 export type AdminOrganization = z.infer<typeof adminOrganizationSchema>;
 
@@ -22,11 +23,9 @@ export const adminMembershipSchema = z.object({
 	userId: userIdSchema,
 	organizationId: organizationIdSchema,
 	role: roleSchema,
-	createdAt: z.iso.datetime(),
+	createdAt: dateTimeSchema,
 });
 export type AdminMembership = z.infer<typeof adminMembershipSchema>;
-
-const listOf = <Item extends z.ZodType>(item: Item) => z.object({ data: z.array(item), total: z.int() });
 
 export const adminUserListSchema = listOf(adminUserSchema);
 export const adminOrganizationListSchema = listOf(adminOrganizationSchema);
@@ -40,12 +39,6 @@ const batchOf = <Id extends z.ZodType>(id: Id) =>
 
 export const adminUserBatchQuerySchema = batchOf(userIdSchema);
 export const adminOrganizationBatchQuerySchema = batchOf(organizationIdSchema);
-
-const page = {
-	page: z.coerce.number().int().min(1).default(1),
-	perPage: z.coerce.number().int().min(1).max(1000).default(25),
-	order: z.enum(["ASC", "DESC"]).default("DESC"),
-};
 
 export const adminUserQuerySchema = z.strictObject({
 	...page,

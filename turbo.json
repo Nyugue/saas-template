@@ -17,7 +17,7 @@
 			"env": ["DATABASE_*"]
 		},
 		"db:types": {
-			"dependsOn": ["@saas/core#build"],
+			"dependsOn": ["^build"],
 			"cache": false
 		},
 		"dev": {

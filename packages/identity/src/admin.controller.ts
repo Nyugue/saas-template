@@ -12,8 +12,11 @@ import {
 	adminUserQuerySchema,
 	userSchema,
 } from "@saas/contracts";
-import { CurrentUser, DirectoryService, PlatformAdminOnly, type UserRow } from "@saas/identity";
 import { createZodDto, ZodResponse } from "nestjs-zod";
+import { CurrentUser } from "./authentication.ts";
+import { DirectoryService } from "./directory.service.ts";
+import { PlatformAdminOnly } from "./platform-admin.ts";
+import type { UserRow } from "./tables.ts";
 
 class AdminMeDto extends createZodDto(userSchema, { codec: true }) {}
 class AdminUserBatchQueryDto extends createZodDto(adminUserBatchQuerySchema) {}

@@ -15,7 +15,9 @@ import {
 } from "react-router";
 import { createApi } from "./api/client.ts";
 import type { Auth } from "./auth.ts";
+import { domains } from "./domains/index.ts";
 import { AppLayout } from "./pages/app-layout.tsx";
+import { AuditLogPage } from "./pages/audit-log.tsx";
 import { CheckEmailPage } from "./pages/check-email.tsx";
 import { HomePage } from "./pages/home.tsx";
 import { InvitationPage } from "./pages/invitation.tsx";
@@ -96,6 +98,7 @@ export const routes: RouteObject[] = [
 						element: <AppLayout />,
 						children: [
 							{ index: true, element: <HomePage /> },
+							...domains.flatMap(({ routes }) => routes),
 							{
 								path: "settings",
 								element: <SettingsPage />,
@@ -103,6 +106,7 @@ export const routes: RouteObject[] = [
 									{ index: true, element: <ProfilePage /> },
 									{ path: "profile", element: <ProfilePage /> },
 									{ path: "members", element: <MembersPage /> },
+									{ path: "audit-log", element: <AuditLogPage /> },
 								],
 							},
 						],

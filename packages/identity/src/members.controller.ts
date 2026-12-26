@@ -1,4 +1,5 @@
 import { Body, Controller, Delete, Get, Param, Patch } from "@nestjs/common";
+import { Audit, changesBetween } from "@saas/audit";
 import {
 	type Ability,
 	memberListSchema,
@@ -9,16 +10,10 @@ import {
 	updateMemberSchema,
 	userIdSchema,
 } from "@saas/contracts";
-import {
-	authorize,
-	Can,
-	CurrentAbility,
-	CurrentOrganization,
-	MembersService,
-	OrganizationIdParam,
-} from "@saas/identity";
+import { authorize, Can, CurrentAbility, CurrentOrganization, OrganizationIdParam } from "@saas/core";
 import { createZodDto, ZodResponse } from "nestjs-zod";
 import { z } from "zod";
+import { MembersService } from "./members.service.ts";
 
 class MemberDto extends createZodDto(memberSchema, { codec: true }) {}
 class MemberListDto extends createZodDto(memberListSchema, { codec: true }) {}
@@ -29,7 +24,10 @@ class MemberParamsDto extends createZodDto(
 
 @Controller("organizations/:organizationId/members")
 export class MembersController {
-	constructor(private readonly members: MembersService) {}
+	constructor(
+		private readonly members: MembersService,
+		private readonly audit: Audit,
+	) {}
 
 	@Get()
 	@Can(["read", "Member"])
@@ -55,6 +53,8 @@ export class MembersController {
 
 		await this.members.changeRole(organization.id, memberId, role);
 
+		this.audit.detail({ label: member.email, changes: changesBetween({ role: member.role }, { role }) });
+
 		return { ...member, role };
 	}
 
@@ -71,6 +71,8 @@ export class MembersController {
 		authorize(ability, "delete", subject("Member", member));
 
 		await this.members.remove(organization.id, memberId);
+
+		this.audit.detail({ label: member.email });
 
 		return member;
 	}

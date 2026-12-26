@@ -1261,6 +1261,504 @@
 					"Admin"
 				]
 			}
+		},
+		"/api/organizations/{organizationId}/audit-entries": {
+			"get": {
+				"operationId": "AuditController_list",
+				"parameters": [
+					{
+						"name": "page",
+						"required": false,
+						"in": "query",
+						"schema": {
+							"minimum": 1,
+							"maximum": 9007199254740991,
+							"default": 1,
+							"type": "integer"
+						}
+					},
+					{
+						"name": "perPage",
+						"required": false,
+						"in": "query",
+						"schema": {
+							"minimum": 1,
+							"maximum": 1000,
+							"default": 25,
+							"type": "integer"
+						}
+					},
+					{
+						"name": "organizationId",
+						"required": true,
+						"in": "path",
+						"schema": {
+							"type": "string",
+							"pattern": "^org_[0-7][0-9a-hjkmnp-tv-z]{25}$",
+							"example": "org_01h455vb4pex5vsknk084sn02q"
+						}
+					}
+				],
+				"responses": {
+					"200": {
+						"description": "",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/AuditEntryListDto"
+								}
+							}
+						}
+					},
+					"4XX": {
+						"description": "Client error",
+						"content": {
+							"application/problem+json": {
+								"schema": {
+									"$ref": "#/components/schemas/ErrorDto_Output"
+								}
+							}
+						}
+					},
+					"5XX": {
+						"description": "Server error",
+						"content": {
+							"application/problem+json": {
+								"schema": {
+									"$ref": "#/components/schemas/ServerErrorDto_Output"
+								}
+							}
+						}
+					}
+				},
+				"tags": [
+					"Audit"
+				]
+			}
+		},
+		"/api/organizations/{organizationId}/deals": {
+			"get": {
+				"operationId": "DealsController_list",
+				"parameters": [
+					{
+						"name": "page",
+						"required": false,
+						"in": "query",
+						"schema": {
+							"minimum": 1,
+							"maximum": 9007199254740991,
+							"default": 1,
+							"type": "integer"
+						}
+					},
+					{
+						"name": "perPage",
+						"required": false,
+						"in": "query",
+						"schema": {
+							"minimum": 1,
+							"maximum": 1000,
+							"default": 25,
+							"type": "integer"
+						}
+					},
+					{
+						"name": "order",
+						"required": false,
+						"in": "query",
+						"schema": {
+							"default": "DESC",
+							"type": "string",
+							"enum": [
+								"ASC",
+								"DESC"
+							]
+						}
+					},
+					{
+						"name": "sort",
+						"required": false,
+						"in": "query",
+						"schema": {
+							"default": "createdAt",
+							"type": "string",
+							"enum": [
+								"createdAt",
+								"name",
+								"amount",
+								"stage"
+							]
+						}
+					},
+					{
+						"name": "q",
+						"required": false,
+						"in": "query",
+						"schema": {
+							"maxLength": 200,
+							"type": "string"
+						}
+					},
+					{
+						"name": "organizationId",
+						"required": true,
+						"in": "path",
+						"schema": {
+							"type": "string",
+							"pattern": "^org_[0-7][0-9a-hjkmnp-tv-z]{25}$",
+							"example": "org_01h455vb4pex5vsknk084sn02q"
+						}
+					}
+				],
+				"responses": {
+					"200": {
+						"description": "",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/DealListDto"
+								}
+							}
+						}
+					},
+					"4XX": {
+						"description": "Client error",
+						"content": {
+							"application/problem+json": {
+								"schema": {
+									"$ref": "#/components/schemas/ErrorDto_Output"
+								}
+							}
+						}
+					},
+					"5XX": {
+						"description": "Server error",
+						"content": {
+							"application/problem+json": {
+								"schema": {
+									"$ref": "#/components/schemas/ServerErrorDto_Output"
+								}
+							}
+						}
+					}
+				},
+				"tags": [
+					"Deals"
+				]
+			},
+			"post": {
+				"operationId": "DealsController_create",
+				"parameters": [
+					{
+						"name": "organizationId",
+						"required": true,
+						"in": "path",
+						"schema": {
+							"type": "string",
+							"pattern": "^org_[0-7][0-9a-hjkmnp-tv-z]{25}$",
+							"example": "org_01h455vb4pex5vsknk084sn02q"
+						}
+					}
+				],
+				"requestBody": {
+					"required": true,
+					"content": {
+						"application/json": {
+							"schema": {
+								"$ref": "#/components/schemas/CreateDealDto"
+							}
+						}
+					}
+				},
+				"responses": {
+					"201": {
+						"description": "",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/DealDto"
+								}
+							}
+						}
+					},
+					"4XX": {
+						"description": "Client error",
+						"content": {
+							"application/problem+json": {
+								"schema": {
+									"$ref": "#/components/schemas/ErrorDto_Output"
+								}
+							}
+						}
+					},
+					"5XX": {
+						"description": "Server error",
+						"content": {
+							"application/problem+json": {
+								"schema": {
+									"$ref": "#/components/schemas/ServerErrorDto_Output"
+								}
+							}
+						}
+					}
+				},
+				"tags": [
+					"Deals"
+				]
+			}
+		},
+		"/api/organizations/{organizationId}/deals/{dealId}": {
+			"patch": {
+				"operationId": "DealsController_update",
+				"parameters": [
+					{
+						"name": "organizationId",
+						"required": true,
+						"in": "path",
+						"schema": {
+							"pattern": "^org_[0-7][0-9a-hjkmnp-tv-z]{25}$",
+							"example": "org_01h455vb4pex5vsknk084sn02q",
+							"type": "string"
+						}
+					},
+					{
+						"name": "dealId",
+						"required": true,
+						"in": "path",
+						"schema": {
+							"pattern": "^deal_[0-7][0-9a-hjkmnp-tv-z]{25}$",
+							"example": "deal_01h455vb4pex5vsknk084sn02q",
+							"type": "string"
+						}
+					}
+				],
+				"requestBody": {
+					"required": true,
+					"content": {
+						"application/json": {
+							"schema": {
+								"$ref": "#/components/schemas/UpdateDealDto"
+							}
+						}
+					}
+				},
+				"responses": {
+					"200": {
+						"description": "",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/DealDto"
+								}
+							}
+						}
+					},
+					"4XX": {
+						"description": "Client error",
+						"content": {
+							"application/problem+json": {
+								"schema": {
+									"$ref": "#/components/schemas/ErrorDto_Output"
+								}
+							}
+						}
+					},
+					"5XX": {
+						"description": "Server error",
+						"content": {
+							"application/problem+json": {
+								"schema": {
+									"$ref": "#/components/schemas/ServerErrorDto_Output"
+								}
+							}
+						}
+					}
+				},
+				"tags": [
+					"Deals"
+				]
+			},
+			"delete": {
+				"operationId": "DealsController_remove",
+				"parameters": [
+					{
+						"name": "organizationId",
+						"required": true,
+						"in": "path",
+						"schema": {
+							"pattern": "^org_[0-7][0-9a-hjkmnp-tv-z]{25}$",
+							"example": "org_01h455vb4pex5vsknk084sn02q",
+							"type": "string"
+						}
+					},
+					{
+						"name": "dealId",
+						"required": true,
+						"in": "path",
+						"schema": {
+							"pattern": "^deal_[0-7][0-9a-hjkmnp-tv-z]{25}$",
+							"example": "deal_01h455vb4pex5vsknk084sn02q",
+							"type": "string"
+						}
+					}
+				],
+				"responses": {
+					"200": {
+						"description": "",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/DealDto"
+								}
+							}
+						}
+					},
+					"4XX": {
+						"description": "Client error",
+						"content": {
+							"application/problem+json": {
+								"schema": {
+									"$ref": "#/components/schemas/ErrorDto_Output"
+								}
+							}
+						}
+					},
+					"5XX": {
+						"description": "Server error",
+						"content": {
+							"application/problem+json": {
+								"schema": {
+									"$ref": "#/components/schemas/ServerErrorDto_Output"
+								}
+							}
+						}
+					}
+				},
+				"tags": [
+					"Deals"
+				]
+			}
+		},
+		"/api/admin/deals": {
+			"get": {
+				"operationId": "AdminDealsController_list",
+				"parameters": [
+					{
+						"name": "page",
+						"required": false,
+						"in": "query",
+						"schema": {
+							"minimum": 1,
+							"maximum": 9007199254740991,
+							"default": 1,
+							"type": "integer"
+						}
+					},
+					{
+						"name": "perPage",
+						"required": false,
+						"in": "query",
+						"schema": {
+							"minimum": 1,
+							"maximum": 1000,
+							"default": 25,
+							"type": "integer"
+						}
+					},
+					{
+						"name": "order",
+						"required": false,
+						"in": "query",
+						"schema": {
+							"default": "DESC",
+							"type": "string",
+							"enum": [
+								"ASC",
+								"DESC"
+							]
+						}
+					},
+					{
+						"name": "sort",
+						"required": false,
+						"in": "query",
+						"schema": {
+							"default": "createdAt",
+							"type": "string",
+							"enum": [
+								"createdAt",
+								"name",
+								"amount",
+								"stage"
+							]
+						}
+					},
+					{
+						"name": "q",
+						"required": false,
+						"in": "query",
+						"schema": {
+							"maxLength": 200,
+							"type": "string"
+						}
+					},
+					{
+						"name": "organizationId",
+						"required": false,
+						"in": "query",
+						"schema": {
+							"pattern": "^org_[0-7][0-9a-hjkmnp-tv-z]{25}$",
+							"example": "org_01h455vb4pex5vsknk084sn02q",
+							"type": "string"
+						}
+					},
+					{
+						"name": "ownerId",
+						"required": false,
+						"in": "query",
+						"schema": {
+							"pattern": "^usr_[0-7][0-9a-hjkmnp-tv-z]{25}$",
+							"example": "usr_01h455vb4pex5vsknk084sn02q",
+							"type": "string"
+						}
+					}
+				],
+				"responses": {
+					"200": {
+						"description": "",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/AdminDealListDto"
+								}
+							}
+						}
+					},
+					"4XX": {
+						"description": "Client error",
+						"content": {
+							"application/problem+json": {
+								"schema": {
+									"$ref": "#/components/schemas/ErrorDto_Output"
+								}
+							}
+						}
+					},
+					"5XX": {
+						"description": "Server error",
+						"content": {
+							"application/problem+json": {
+								"schema": {
+									"$ref": "#/components/schemas/ServerErrorDto_Output"
+								}
+							}
+						}
+					}
+				},
+				"tags": [
+					"AdminDeals"
+				]
+			}
 		}
 	},
 	"info": {
@@ -2031,6 +2529,362 @@
 								"organizationId",
 								"role",
 								"createdAt"
+							]
+						}
+					},
+					"total": {
+						"type": "integer",
+						"minimum": -9007199254740991,
+						"maximum": 9007199254740991
+					}
+				},
+				"required": [
+					"data",
+					"total"
+				]
+			},
+			"AuditEntryListDto": {
+				"type": "object",
+				"properties": {
+					"data": {
+						"type": "array",
+						"items": {
+							"type": "object",
+							"properties": {
+								"id": {
+									"type": "string",
+									"pattern": "^aud_[0-7][0-9a-hjkmnp-tv-z]{25}$",
+									"example": "aud_01h455vb4pex5vsknk084sn02q"
+								},
+								"createdAt": {
+									"type": "string",
+									"format": "date-time",
+									"pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z))$"
+								},
+								"actor": {
+									"type": "object",
+									"properties": {
+										"id": {
+											"type": "string",
+											"pattern": "^usr_[0-7][0-9a-hjkmnp-tv-z]{25}$",
+											"example": "usr_01h455vb4pex5vsknk084sn02q"
+										},
+										"name": {
+											"type": "string",
+											"nullable": true
+										},
+										"email": {
+											"type": "string",
+											"format": "email",
+											"pattern": "^(?:[A-Za-z0-9_'+\\-]+\\.)*[A-Za-z0-9_'+\\-]*[A-Za-z0-9_+-]@(?:[A-Za-z0-9][A-Za-z0-9\\-]*\\.)+[A-Za-z]{2,}$"
+										}
+									},
+									"required": [
+										"id",
+										"name",
+										"email"
+									],
+									"nullable": true
+								},
+								"action": {
+									"type": "string"
+								},
+								"subject": {
+									"type": "string"
+								},
+								"subjectId": {
+									"type": "string",
+									"nullable": true
+								},
+								"label": {
+									"type": "string",
+									"nullable": true
+								},
+								"changes": {
+									"type": "array",
+									"items": {
+										"type": "object",
+										"properties": {
+											"field": {
+												"type": "string"
+											},
+											"before": {},
+											"after": {}
+										},
+										"required": [
+											"field",
+											"before",
+											"after"
+										]
+									}
+								}
+							},
+							"required": [
+								"id",
+								"createdAt",
+								"actor",
+								"action",
+								"subject",
+								"subjectId",
+								"label",
+								"changes"
+							]
+						}
+					},
+					"total": {
+						"type": "integer",
+						"minimum": -9007199254740991,
+						"maximum": 9007199254740991
+					}
+				},
+				"required": [
+					"data",
+					"total"
+				]
+			},
+			"DealListDto": {
+				"type": "object",
+				"properties": {
+					"data": {
+						"type": "array",
+						"items": {
+							"type": "object",
+							"properties": {
+								"id": {
+									"type": "string",
+									"pattern": "^deal_[0-7][0-9a-hjkmnp-tv-z]{25}$",
+									"example": "deal_01h455vb4pex5vsknk084sn02q"
+								},
+								"name": {
+									"type": "string",
+									"minLength": 1,
+									"maxLength": 200
+								},
+								"amount": {
+									"type": "integer",
+									"minimum": 0,
+									"maximum": 2147483647
+								},
+								"stage": {
+									"type": "string",
+									"enum": [
+										"lead",
+										"qualified",
+										"proposal",
+										"won",
+										"lost"
+									]
+								},
+								"ownerId": {
+									"type": "string",
+									"pattern": "^usr_[0-7][0-9a-hjkmnp-tv-z]{25}$",
+									"example": "usr_01h455vb4pex5vsknk084sn02q",
+									"nullable": true
+								},
+								"createdAt": {
+									"type": "string",
+									"format": "date-time",
+									"pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z))$"
+								}
+							},
+							"required": [
+								"id",
+								"name",
+								"amount",
+								"stage",
+								"ownerId",
+								"createdAt"
+							]
+						}
+					},
+					"total": {
+						"type": "integer",
+						"minimum": -9007199254740991,
+						"maximum": 9007199254740991
+					}
+				},
+				"required": [
+					"data",
+					"total"
+				]
+			},
+			"CreateDealDto": {
+				"type": "object",
+				"properties": {
+					"name": {
+						"type": "string",
+						"minLength": 1,
+						"maxLength": 200
+					},
+					"amount": {
+						"type": "integer",
+						"minimum": 0,
+						"maximum": 2147483647
+					},
+					"stage": {
+						"type": "string",
+						"enum": [
+							"lead",
+							"qualified",
+							"proposal",
+							"won",
+							"lost"
+						]
+					},
+					"ownerId": {
+						"type": "string",
+						"pattern": "^usr_[0-7][0-9a-hjkmnp-tv-z]{25}$",
+						"example": "usr_01h455vb4pex5vsknk084sn02q",
+						"nullable": true
+					}
+				},
+				"required": [
+					"name",
+					"amount",
+					"stage",
+					"ownerId"
+				],
+				"additionalProperties": false
+			},
+			"DealDto": {
+				"type": "object",
+				"properties": {
+					"id": {
+						"type": "string",
+						"pattern": "^deal_[0-7][0-9a-hjkmnp-tv-z]{25}$",
+						"example": "deal_01h455vb4pex5vsknk084sn02q"
+					},
+					"name": {
+						"type": "string",
+						"minLength": 1,
+						"maxLength": 200
+					},
+					"amount": {
+						"type": "integer",
+						"minimum": 0,
+						"maximum": 2147483647
+					},
+					"stage": {
+						"type": "string",
+						"enum": [
+							"lead",
+							"qualified",
+							"proposal",
+							"won",
+							"lost"
+						]
+					},
+					"ownerId": {
+						"type": "string",
+						"pattern": "^usr_[0-7][0-9a-hjkmnp-tv-z]{25}$",
+						"example": "usr_01h455vb4pex5vsknk084sn02q",
+						"nullable": true
+					},
+					"createdAt": {
+						"type": "string",
+						"format": "date-time",
+						"pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z))$"
+					}
+				},
+				"required": [
+					"id",
+					"name",
+					"amount",
+					"stage",
+					"ownerId",
+					"createdAt"
+				]
+			},
+			"UpdateDealDto": {
+				"type": "object",
+				"properties": {
+					"name": {
+						"type": "string",
+						"minLength": 1,
+						"maxLength": 200
+					},
+					"amount": {
+						"type": "integer",
+						"minimum": 0,
+						"maximum": 2147483647
+					},
+					"stage": {
+						"type": "string",
+						"enum": [
+							"lead",
+							"qualified",
+							"proposal",
+							"won",
+							"lost"
+						]
+					},
+					"ownerId": {
+						"type": "string",
+						"pattern": "^usr_[0-7][0-9a-hjkmnp-tv-z]{25}$",
+						"example": "usr_01h455vb4pex5vsknk084sn02q",
+						"nullable": true
+					}
+				},
+				"additionalProperties": false
+			},
+			"AdminDealListDto": {
+				"type": "object",
+				"properties": {
+					"data": {
+						"type": "array",
+						"items": {
+							"type": "object",
+							"properties": {
+								"id": {
+									"type": "string",
+									"pattern": "^deal_[0-7][0-9a-hjkmnp-tv-z]{25}$",
+									"example": "deal_01h455vb4pex5vsknk084sn02q"
+								},
+								"name": {
+									"type": "string",
+									"minLength": 1,
+									"maxLength": 200
+								},
+								"amount": {
+									"type": "integer",
+									"minimum": 0,
+									"maximum": 2147483647
+								},
+								"stage": {
+									"type": "string",
+									"enum": [
+										"lead",
+										"qualified",
+										"proposal",
+										"won",
+										"lost"
+									]
+								},
+								"ownerId": {
+									"type": "string",
+									"pattern": "^usr_[0-7][0-9a-hjkmnp-tv-z]{25}$",
+									"example": "usr_01h455vb4pex5vsknk084sn02q",
+									"nullable": true
+								},
+								"createdAt": {
+									"type": "string",
+									"format": "date-time",
+									"pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z))$"
+								},
+								"organizationId": {
+									"type": "string",
+									"pattern": "^org_[0-7][0-9a-hjkmnp-tv-z]{25}$",
+									"example": "org_01h455vb4pex5vsknk084sn02q"
+								}
+							},
+							"required": [
+								"id",
+								"name",
+								"amount",
+								"stage",
+								"ownerId",
+								"createdAt",
+								"organizationId"
 							]
 						}
 					},

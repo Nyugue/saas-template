@@ -1,8 +1,8 @@
 import { Body, Controller, Post } from "@nestjs/common";
 import { DiscoveryService } from "@nestjs/core";
 import { errorSchema } from "@saas/contracts";
-import { createDatabase } from "@saas/core";
-import { addPlatformAdmin, Can, type IdentityTables } from "@saas/identity";
+import { Can, createDatabase } from "@saas/core";
+import { addPlatformAdmin, type IdentityTables } from "@saas/identity";
 import { ZodSerializerDto } from "nestjs-zod";
 import { afterAll, beforeAll, expect, test } from "vitest";
 import { ErrorDto } from "./http.ts";
@@ -116,6 +116,36 @@ test("the routes that read across tenants answer platform admins only", async ()
 
 	expect(await status({ ...ada, subject: "provider-impostor" })).toBe(404);
 	expect(await status({ ...ada, email: "ada@new.example" })).toBe(200);
+});
+
+test("a change in an organization lands in its audit log, with who made it", async () => {
+	const ada = { subject: "provider-ada", email: "ada@example.com" };
+	const eve = { subject: "provider-eve", email: "eve@example.com" };
+
+	const create = async (as: typeof ada, name: string) => {
+		const response = await app.request("/organizations", { as, method: "POST", body: { name } });
+
+		return ((await response.json()) as { id: string }).id;
+	};
+
+	const entries = async (as: typeof ada, organizationId: string) =>
+		(await app.request(`/organizations/${organizationId}/audit-entries`, { as })).json();
+
+	const acme = await create(ada, "Acme");
+	const other = await create(eve, "Other");
+
+	await app.request(`/organizations/${acme}/invitations`, {
+		as: ada,
+		method: "POST",
+		body: { emails: ["bob@example.com"], role: "member" },
+	});
+
+	expect(await entries(ada, acme)).toMatchObject({
+		total: 1,
+		data: [{ action: "create", subject: "Invitation", label: "bob@example.com", actor: { email: ada.email } }],
+	});
+
+	expect(await entries(eve, other)).toMatchObject({ total: 0 });
 });
 
 test("every failure has the same shape, and says nothing of the server's insides", async () => {

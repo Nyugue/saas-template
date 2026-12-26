@@ -6,7 +6,8 @@
 	"type": "module",
 	"exports": {
 		".": "./dist/index.js",
-		"./testing": "./dist/testing.js"
+		"./testing": "./dist/testing.js",
+		"./codegen": "./dist/codegen.js"
 	},
 	"scripts": {
 		"build": "tsc -p tsconfig.build.json",
@@ -19,6 +20,8 @@
 		"@nestjs/common": "catalog:",
 		"@nestjs/core": "catalog:",
 		"@nestjs/outbox": "^1.0.1",
+		"@nestjs/swagger": "^12.1.3",
+		"@saas/contracts": "workspace:*",
 		"kysely": "catalog:",
 		"nestjs-cls": "^7.1.0",
 		"pg": "catalog:",
@@ -30,6 +33,7 @@
 		"@nestjs/testing": "catalog:",
 		"@types/node": "catalog:",
 		"@types/pg": "catalog:",
+		"kysely-codegen": "^0.20.0",
 		"typescript": "catalog:",
 		"vitest": "catalog:"
 	}

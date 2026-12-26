@@ -6,7 +6,7 @@
 		"useIgnoreFile": true
 	},
 	"files": {
-		"includes": ["**", "!apps/api/openapi.json", "!apps/web/src/api/schema.d.ts", "!packages/*/src/tables.generated.ts"]
+		"includes": ["**", "!apps/api/openapi.json", "!apps/web/src/api/schema.d.ts", "!**/tables.generated.ts"]
 	},
 	"formatter": {
 		"enabled": true,
@@ -50,8 +50,12 @@
 					"options": {
 						"patterns": [
 							{
-								"group": ["@saas/*/**", "!@saas/*/testing", "**/packages/*/**", "**/apps/*/**"],
+								"group": ["@saas/*/**", "!@saas/*/testing", "!@saas/*/codegen", "**/packages/*/**", "**/apps/*/**"],
 								"message": "Import a package through its public exports only."
+							},
+							{
+								"group": ["**/domains/*/**", "!**/domains/*/index.ts", "!**/domains/*/index.tsx"],
+								"message": "Import a domain through its index only."
 							}
 						]
 					}
