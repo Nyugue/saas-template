@@ -1,0 +1,287 @@
+---
+title: Build a domain
+description: Generate a domain, add a field to it and tighten a permission.
+---
+
+import { FileTree, Steps } from "@astrojs/starlight/components";
+
+A **domain** is one area of your product, such as `crm` or `inventory`, with all its entities. This tutorial builds a `support` domain with tickets, then changes it the way you will change your own: a new field, and a permission.
+
+It assumes the [setup](../setup/) is done and Docker is running. Start from a clean working tree, so that you can [remove the result](#remove-it) afterwards.
+
+## Generate it
+
+```bash
+pnpm turbo gen domain
+```
+
+The generator asks three questions:
+
+| Question | Answer |
+| --- | --- |
+| Domain, such as billing | `support` |
+| Its first entity, in the singular, such as invoice | `ticket` |
+| The entity in the plural | Enter, to accept `tickets` |
+
+It writes the domain and registers it:
+
+<FileTree>
+
+- packages/contracts/src
+  - support.ts schemas, ids and permission rules
+- apps/api/src/domains/support
+  - support.module.ts
+  - tickets.controller.ts the organization's routes
+  - admin-tickets.controller.ts the admin panel's route
+  - tickets.service.ts
+  - migrations/index.ts
+  - generate-types.ts
+  - tables.generated.ts
+- apps/web/src/domains/support
+  - index.tsx routes and navigation
+  - tickets.tsx the page
+- apps/admin/src/domains/support
+  - index.tsx the resource
+
+</FileTree>
+
+Create the table, then look at the result:
+
+```bash
+pnpm db:migrate
+pnpm dev
+```
+
+`db:migrate` ends on `Migrated:` and the name of the new migration. The web app now has a **Support** section with a **Tickets** page, where you can create, edit and delete tickets. Each change shows in **Settings → Audit log**, and the admin panel lists the tickets of every organization. All of it came from the generator.
+
+## Add a field
+
+A ticket only has a name. Give it a priority, first in the API, then on the screens.
+
+### In the API
+
+<Steps>
+
+1. Add the marked lines to the contract, the schema that defines what the API accepts and returns:
+
+   ```ts title="packages/contracts/src/support.ts" ins={1-6,10}
+   export const ticketPrioritySchema = z.enum([
+   	"low",
+   	"normal",
+   	"high",
+   ]);
+   export type TicketPriority = z.infer<typeof ticketPrioritySchema>;
+
+   export const createTicketSchema = z.strictObject({
+   	name: z.string().trim().min(1).max(200),
+   	priority: ticketPrioritySchema,
+   });
+   ```
+
+   The update schema, the response and their types are all derived from this one, so they follow.
+
+2. Add a migration after the first one in the same file. Migrations are raw SQL:
+
+   ```ts title="apps/api/src/domains/support/migrations/index.ts"
+   "<timestamp>_support_tickets_priority": {
+   	up: async (db) => {
+   		await sql`
+   			ALTER TABLE support_tickets
+   			ADD COLUMN priority text NOT NULL DEFAULT 'normal'
+   		`.execute(db);
+   	},
+   },
+   ```
+
+   The name is a 14-digit timestamp (`YYYYMMDDHHMMSS`), the domain, then what it does. Use the current time: migrations run in the order of their names, and this one must come after the one that creates the table.
+
+3. Kysely's table types are generated from the migrations. Add the marked line, which says what type the column carries:
+
+   ```ts title="apps/api/src/domains/support/generate-types.ts" ins={4}
+   columns: {
+   	"support_tickets.id": "TicketId",
+   	"support_tickets.tenant_id": "OrganizationId",
+   	"support_tickets.priority": "TicketPriority",
+   },
+   ```
+
+   Then run the migration and generate the types:
+
+   ```bash
+   pnpm db:migrate
+   pnpm db:types
+   ```
+
+   `tables.generated.ts` now has `priority: TicketPriority`.
+
+4. The service names the columns it selects. Add the new one:
+
+   ```ts title="apps/api/src/domains/support/tickets.service.ts"
+   const columns = [
+   	"id",
+   	"name",
+   	"priority",
+   	"created_at as createdAt",
+   ] as const;
+   ```
+
+   Inserts and updates already spread the validated body, so they need nothing.
+
+5. Regenerate the OpenAPI document and the web client's types:
+
+   ```bash
+   pnpm api:generate
+   ```
+
+</Steps>
+
+The API now accepts and returns a priority: `POST …/tickets` without one answers 400, and names the field.
+
+### On the screens
+
+<Steps>
+
+1. On the page, one list of fields builds both the form and the table. Import `type TicketPriority` from `@saas/contracts`, and replace the `fields` line with:
+
+   ```tsx title="apps/web/src/domains/support/tickets.tsx"
+   const priorities: { value: TicketPriority; label: string }[] = [
+   	{ value: "low", label: "Low" },
+   	{ value: "normal", label: "Normal" },
+   	{ value: "high", label: "High" },
+   ];
+
+   const fields: FieldDefinition[] = [
+   	{
+   		name: "name",
+   		label: "Name",
+   		type: "text",
+   		required: true,
+   		sortable: true,
+   	},
+   	{
+   		name: "priority",
+   		label: "Priority",
+   		type: "enum",
+   		options: priorities,
+   		required: true,
+   	},
+   ];
+   ```
+
+2. In `TicketsTable`, add the column between the two others:
+
+   ```tsx title="apps/web/src/domains/support/tickets.tsx" ins={3}
+   const { storageKey, ...table } = useFieldColumns<Ticket>([
+   	"name",
+   	"priority",
+   	"createdAt",
+   ]);
+   ```
+
+3. Give the two forms their starting values. A new ticket starts at normal, so add the marked line to the **New ticket** action in `PageHeader`:
+
+   ```tsx title="apps/web/src/domains/support/tickets.tsx" ins={3}
+   fields,
+   schema: createTicketSchema,
+   defaultValues: { priority: "normal" },
+   ```
+
+   The **Edit** action starts from the row. Read `priority` from it in `rowActions`, and pass it on:
+
+   ```tsx title="apps/web/src/domains/support/tickets.tsx" "priority"
+   rowActions={({ id, name, priority }) => {
+   ```
+
+   ```tsx title="apps/web/src/domains/support/tickets.tsx" "priority"
+   defaultValues: { name, priority },
+   ```
+
+4. Add the field to the admin panel's resource, after the name:
+
+   ```tsx title="apps/admin/src/domains/support/index.tsx"
+   { name: "priority", label: "Priority", type: "text" },
+   ```
+
+</Steps>
+
+Reload the Tickets page. The table has a Priority column, and both forms have a Priority select:
+
+![The Tickets page: three tickets with their priority, and a New ticket button.](../../../assets/tickets.png)
+
+## Tighten a permission
+
+The generated rules let every member create and edit tickets, and keep deletion for admins. Say that only admins and owners may edit:
+
+```ts title="packages/contracts/src/support.ts" del={1,5,11} ins={2,6,12-14}
+	can(["read", "create", "update"], "Ticket");
+	can(["read", "create"], "Ticket");
+
+	if (role === "owner" || role === "admin") {
+		can("delete", "Ticket");
+		can(["update", "delete"], "Ticket");
+
+		return rules;
+	}
+
+	cannot("delete", "Ticket").because("Only an admin can delete a ticket");
+	cannot(["update", "delete"], "Ticket").because(
+		"Only an admin can change a ticket",
+	);
+```
+
+The API needs no change: the route already declares `@Can(["update", "Ticket"])`, and a member now gets a 403 with that sentence.
+
+The page reads the same rules, to disable the button before anyone clicks it. In `TicketsTable`, replace the `deleteRefusal` line with:
+
+```tsx title="apps/web/src/domains/support/tickets.tsx"
+const ability = abilityFor({ id: user.id, role });
+const updateRefusal = refusal(ability, "update", "Ticket");
+const deleteRefusal = refusal(ability, "delete", "Ticket");
+```
+
+Then add the marked line to the **Edit** action:
+
+```tsx title="apps/web/src/domains/support/tickets.tsx" ins={3}
+label: "Edit",
+icon: <IconPencil />,
+disabledReason: updateRefusal,
+```
+
+Sign in as a member of the organization. Both buttons are disabled, and say why:
+
+![The Tickets page seen by a member: the Edit button is disabled and its tooltip reads "Only an admin can change a ticket".](../../../assets/tickets-member.png)
+
+[Permissions](../../concepts/permissions/) explains why rules only ever grant.
+
+## Check it
+
+```bash
+pnpm format
+pnpm lint
+pnpm typecheck
+pnpm test
+```
+
+The suite already covers the new domain. It reads the whole application and checks that:
+
+- the new table follows the [tenancy rules](../../concepts/tenancy/#what-a-tenant-table-needs);
+- both migrations are safe to run on a live database;
+- every new route validates its input, declares a permission and sends its response through a schema;
+- the admin route answers platform admins only.
+
+## Remove it
+
+The generator and this tutorial only added files and lines, so git can take them back. With nothing else uncommitted:
+
+```bash
+git restore .
+git clean -fd apps packages
+```
+
+The `support_tickets` table stays in your local database, where it does no harm: the API only warns about a migration it does not know. To drop it too, recreate the database with `docker compose down --volumes`, then run the three `db:` commands of the [setup](../setup/#run-it) again.
+
+## Where to go next
+
+- A second entity in the domain: [Structure](../../concepts/structure/#add-an-entity-to-a-domain) lists what to add.
+- A ticket that emails someone when it is created: [Requests and jobs](../../concepts/requests/).
+- A rule that depends on the row, such as "only its author": [Permissions](../../concepts/permissions/#rules-that-depend-on-the-row).

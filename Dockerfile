@@ -4,7 +4,7 @@ COPY package.json ./
 RUN npm install --global "$(node --print "require('./package.json').packageManager")"
 COPY . .
 RUN pnpm install --frozen-lockfile \
-	&& pnpm build \
+	&& pnpm build --filter=!@saas/docs \
 	&& rm -rf node_modules apps/*/node_modules packages/*/node_modules \
 	&& pnpm install --frozen-lockfile --prod --ignore-scripts --filter "@saas/api..."
 

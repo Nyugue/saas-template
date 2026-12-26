@@ -1,0 +1,101 @@
+---
+title: Setup
+description: Run the template on your machine, sign in and open the admin panel.
+---
+
+import { Steps } from "@astrojs/starlight/components";
+
+You need Node 26, pnpm, Docker and a [Supabase](https://supabase.com/dashboard) project, which signs users in.
+
+## Run it
+
+<Steps>
+
+1. Install, and copy the example environment:
+
+   ```bash
+   pnpm install
+   cp .env.example .env
+   ```
+
+2. Start Postgres and a mail catcher, then create the database roles and the tables:
+
+   ```bash
+   pnpm db:up
+   pnpm db:bootstrap
+   pnpm db:migrate
+   ```
+
+   `db:bootstrap` prints `Database roles are ready.`, and `db:migrate` ends on a `Migrated:` line that lists what it ran.
+
+   The bootstrap creates three roles, each with a job of its own. [Tenancy](../../concepts/tenancy/#three-database-roles) explains them.
+
+3. Connect the Supabase project. Put its URL and publishable key in `.env` as `SUPABASE_URL` and `SUPABASE_PUBLISHABLE_KEY`, then set the project up in its dashboard:
+
+   | Setting | Value | Where |
+   | --- | --- | --- |
+   | JWT signing keys | Asymmetric (ES256 or RS256) | Project Settings, JWT Keys |
+   | Confirm email | On | Authentication, the Email provider |
+   | Site URL | `http://localhost:5173` | Authentication, URL Configuration |
+   | Redirect URLs | `http://localhost:5173/**` | Authentication, URL Configuration |
+
+   Supabase only signs users in. The data stays in your Postgres.
+
+4. Start everything:
+
+   ```bash
+   pnpm dev
+   ```
+
+   Open http://localhost:5173 and sign up. Supabase sends a confirmation email to the address you gave. Follow its link, then create an organization.
+
+   Invite a second address to see the app send an email of its own: it arrives in Mailpit, at http://localhost:8025.
+
+</Steps>
+
+## What is running
+
+| Address | What |
+| --- | --- |
+| http://localhost:5173 | The web app |
+| http://localhost:5174/admin/ | The admin panel, once [you have access](#open-the-admin-panel) |
+| http://localhost:3000/api/docs | The API reference |
+| http://localhost:8025 | Mailpit, which catches every email the API sends |
+
+## Open the admin panel
+
+The admin panel reads every organization's data, so it only answers accounts you name:
+
+```bash
+pnpm platform-admin add ada@example.com
+```
+
+It prints `ada@example.com is now a platform admin on localhost:5432/postgres.` Sign in at http://localhost:5174/admin/ with that account.
+
+An address can be added before its owner has an account. The first account that signs in with it is the one that keeps the access, even if its email changes later.
+
+To take the access back:
+
+```bash
+pnpm platform-admin remove ada@example.com
+```
+
+## Check the install
+
+```bash
+pnpm test
+```
+
+The suite runs against a real Postgres, so Docker must be running. Every test passes on a fresh install.
+
+## If something fails
+
+| What you see | Cause and fix |
+| --- | --- |
+| `failed to connect to the docker API` or `Cannot connect to the Docker daemon`, from `pnpm db:up` or `pnpm test` | Docker is not running. Start it and run the command again. |
+| `pnpm db:up` reports a port that is already in use | Another Postgres usually holds 5432. Stop it, or change the port in `compose.yaml` and in the `DATABASE_` URLs of `.env`. |
+| `Invalid environment variables:` when the API starts, then a line such as `→ at SUPABASE_URL` | The variable it names is missing from `.env`, or malformed. |
+| The confirmation email does not arrive | Supabase sends it, not this app, so it is not in Mailpit. Look in the spam folder of the address you signed up with. |
+| The confirmation link opens the wrong page | Site URL or Redirect URLs in Supabase do not match `http://localhost:5173`. |
+| You are signed out as soon as you sign in | The API refused the token. Check that the JWT signing keys are asymmetric, and that `SUPABASE_URL` is the project the key belongs to. |
+| The admin panel returns you to its sign-in page | The account is not a platform admin. Add it as shown above. |

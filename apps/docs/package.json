@@ -1,0 +1,14 @@
+{
+	"name": "@saas/docs",
+	"version": "0.0.0",
+	"private": true,
+	"type": "module",
+	"scripts": {
+		"docs:dev": "astro dev",
+		"build": "astro build"
+	},
+	"devDependencies": {
+		"@astrojs/starlight": "^0.43.4",
+		"astro": "^7.5.3"
+	}
+}

@@ -37,6 +37,12 @@ docker compose --profile tracing up -d jaeger  # http://localhost:16686
 
 Then set `OTEL_EXPORTER_OTLP_ENDPOINT` in `.env`.
 
+## Docs
+
+```bash
+pnpm docs:dev  # http://localhost:4321
+```
+
 ## Sign-in
 
 Authentication with Supabase Auth for example.

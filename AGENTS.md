@@ -7,6 +7,7 @@ The best change is the smallest one that does what was asked: no option, layer o
 - Before recommending a structure, a library or a pattern, check this file, the installed package and one outside source. Say what was checked and what was not, and give the strongest case against the recommendation.
 - When a rule here cannot be followed, stop and say so rather than work around it.
 - Explain reasons in the reply, not in the code or the README, which holds bare setup instructions. A setting that `.env.example` fills in needs no line there.
+- `apps/docs` is the documentation site: how-tos and reasons, one page per concept. A change to what a page describes changes the page.
 - Commit and push only when asked. A message starts with a [gitmoji](https://gitmoji.dev) and a space.
 
 ## Checks

@@ -1,0 +1,111 @@
+---
+title: Deploy
+description: Run the Docker image on a host.
+---
+
+import { Steps } from "@astrojs/starlight/components";
+
+One image holds the API, the web app and the admin panel. It runs on any host that runs Docker, and nothing in the repository is specific to one.
+
+## Try the image locally
+
+```bash
+docker compose up --build
+```
+
+Compose creates the database roles, then starts the app. It answers at http://localhost:3000, with the admin panel at `/admin` and a health check at `/api/health`.
+
+## On a host
+
+You need a Postgres database, an SMTP server and the Supabase project. In Supabase, add the public address to **Site URL** and **Redirect URLs**, as the [setup](../../start/setup/#run-it) did for localhost.
+
+<Steps>
+
+1. Build the image, and push it to the registry your host pulls from:
+
+   ```bash
+   docker build --tag saas-template .
+   ```
+
+2. Write the [variables](#variables) in a file, here `production.env`, or in your host's settings. Docker reads the file as it is, so leave the values unquoted.
+
+3. Create the database roles, once per database. The bootstrap needs one more variable, the URL of a superuser:
+
+   ```bash
+   docker run --rm --env-file production.env \
+     --env DATABASE_ADMIN_URL=postgres://postgres:…@db.example.com/app \
+     saas-template node apps/api/dist/db-bootstrap.js
+   ```
+
+   It creates the three roles, with the names and passwords of the three other `DATABASE_` URLs, and prints `Database roles are ready.`
+
+4. Start the container. It migrates the database, then serves on port 3000:
+
+   ```bash
+   docker run --detach --env-file production.env \
+     --publish 3000:3000 saas-template
+   ```
+
+5. Check that it answers:
+
+   ```bash
+   curl https://app.example.com/api/health
+   ```
+
+   The answer is `{"status":"ok"}`. If the container stopped instead, its log names the variable that is missing or malformed.
+
+6. Name the first platform admin:
+
+   ```bash
+   docker run --rm --env-file production.env \
+     saas-template \
+     node apps/api/dist/platform-admin.js add ada@example.com
+   ```
+
+</Steps>
+
+## Variables
+
+They are validated when the container starts.
+
+| Variable | Required | Example | What it is |
+| --- | --- | --- | --- |
+| `DATABASE_URL` | Yes | `postgres://app:…@db.example.com:5432/app` | The application role |
+| `DATABASE_SYSTEM_URL` | Yes | `postgres://system:…@db.example.com:5432/app` | The system role |
+| `DATABASE_MIGRATION_URL` | Yes | `postgres://migrator:…@db.example.com:5432/app` | The migration role |
+| `SUPABASE_URL` | Yes | `https://abcd.supabase.co` | The Supabase project |
+| `SUPABASE_PUBLISHABLE_KEY` | Yes | `sb_publishable_…` | Its publishable key |
+| `WEB_URL` | Yes | `https://app.example.com` | The public address, used in the links of emails |
+| `SMTP_URL` | Yes | `smtps://user:…@smtp.example.com:465` | The server that sends email |
+| `MAIL_FROM` | Yes | `Acme <no-reply@example.com>` | The sender of every email |
+| `SMTP_STARTTLS` | No | `required` | `required`, `opportunistic` or `never` |
+| `PORT` | No | `3000` | The port the container listens on |
+| `DATABASE_POOL_SIZE` | No | `10` | Connections per role |
+| `LOG_LEVEL` | No | `info` | How much is logged |
+| `SENTRY_DSN`, `SENTRY_BROWSER_DSN`, `OTEL_EXPORTER_OTLP_ENDPOINT` | No | | See [Observability](../observability/) |
+
+### Database variables
+
+| Variable | Role |
+| --- | --- |
+| `DATABASE_MIGRATION_URL` | Owns the tables. The image uses it to migrate on start, then removes it from the app's environment. |
+| `DATABASE_URL` | The application role, for requests and tenant jobs. It cannot bypass row-level security. |
+| `DATABASE_SYSTEM_URL` | The system role, which bypasses row-level security. Only the admin panel's routes use it. |
+| `DATABASE_ADMIN_URL` | The bootstrap superuser, or the database's owner with `CREATEROLE` and `BYPASSRLS`, as managed Postgres gives. Read only by the bootstrap. |
+
+[Tenancy](../../concepts/tenancy/#three-database-roles) explains why there are three.
+
+## Migrations run on start
+
+The container migrates the database before it serves. During a deploy the previous version is still running, so a migration must suit both versions: add a column before the code that needs it, and drop one only after no running code reads it.
+
+Two rules follow:
+
+- An index on an existing table is built with `CREATE INDEX CONCURRENTLY IF NOT EXISTS`, alone in a migration marked `transaction: false`, so writes are not blocked while it builds. A test lints every migration for statements that would lock a table in use.
+- Once released, a migration is frozen. Change the schema with a new one.
+
+## Roll back
+
+Start the previous image. It runs on the newer schema, because every migration suits both versions, and it only warns about a migration it does not know.
+
+There are no down migrations. To undo a schema change, ship a new migration.

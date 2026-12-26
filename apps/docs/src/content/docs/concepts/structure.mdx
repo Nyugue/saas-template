@@ -1,0 +1,66 @@
+---
+title: Structure
+description: What goes in a package, what goes in a domain, and where a domain is registered.
+---
+
+import { FileTree } from "@astrojs/starlight/components";
+
+`packages/` holds what any SaaS product needs. What makes yours a product lives in the apps, as domains.
+
+<FileTree>
+
+- packages what any SaaS needs
+  - core database, transactions, migrations, tenancy decorators
+  - identity users, organizations, members, invitations, platform admins
+  - audit the audit log
+  - mail the emails and their layout
+  - contracts schemas, ids and permission rules, shared by every app
+- apps
+  - api the NestJS API
+    - src/domains/crm your product, one folder per domain
+  - web the React app your customers use
+    - src/domains/crm
+  - admin the panel your own team uses
+    - src/domains/crm
+
+</FileTree>
+
+## Domains
+
+A domain holds all the entities of one area: `crm` has deals and companies. It appears once in each app, under `domains/<name>`:
+
+| Where | What it holds |
+| --- | --- |
+| `packages/contracts/src/<name>.ts` | Its schemas, ids and permission rules, in one file |
+| `apps/api/src/domains/<name>` | A Nest module with its controllers, services, migrations and table types |
+| `apps/web/src/domains/<name>` | Its pages, routes and navigation |
+| `apps/admin/src/domains/<name>` | Its resources |
+
+Code outside a domain imports its `index` only, and a lint rule enforces it. To remove a domain, delete its folders and its registration lines.
+
+## Where a domain is registered
+
+`pnpm turbo gen domain` writes these lines for a new domain. They are worth knowing when you rename or remove one:
+
+- the API's `app.module.ts`, `migrations.ts` and `db:types` script;
+- the contracts' `index.ts` and `permissions.ts`;
+- the web's and the admin's `domains/index.ts`.
+
+## Add an entity to a domain
+
+The generator writes a domain with its first entity. A second one is added by hand, from the first: `crm` has companies beside deals, and shows each piece.
+
+| Where | What to add |
+| --- | --- |
+| `packages/contracts/src/<name>.ts` | Its id and schemas, and its subject in the permission type and the rules |
+| `apps/api/src/domains/<name>/migrations/index.ts` | A migration that creates its table |
+| `apps/api/src/domains/<name>/generate-types.ts` | The table in `includePattern`, and the type of each id column |
+| `apps/api/src/domains/<name>` | A service, a controller and an admin controller, listed in the module |
+| `apps/web/src/domains/<name>` | A page, with its route and navigation entry in `index.tsx` |
+| `apps/admin/src/domains/<name>/index.tsx` | A resource |
+
+Then run `pnpm db:migrate`, `pnpm db:types` and `pnpm api:generate`.
+
+## Why packages import each other's build
+
+Packages import each other's `dist`, as they would from a registry. Run the checks from the root, where Turborepo rebuilds what changed first. `vitest` alone inside a package tests the last build of the others.

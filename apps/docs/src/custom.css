@@ -1,0 +1,50 @@
+:root {
+	--sl-text-h2: var(--sl-text-2xl);
+	--sl-text-h3: var(--sl-text-xl);
+}
+
+@media (min-width: 50em) {
+	:root {
+		--sl-text-body: 1.0625rem;
+		--sl-text-h2: 1.625rem;
+	}
+}
+
+h1,
+.sl-markdown-content :is(h2, h3) {
+	text-wrap: balance;
+}
+
+.sl-markdown-content :is(p, li) {
+	text-wrap: pretty;
+}
+
+.sl-markdown-content :is(p:not(:has(img)), li:not(:has(pre, table, img))) {
+	max-width: 62ch;
+}
+
+.sl-markdown-content :is(th, td) {
+	overflow-wrap: break-word;
+}
+
+.sl-markdown-content img {
+	border: 1px solid var(--sl-color-hairline);
+	border-radius: 0.5rem;
+}
+
+starlight-file-tree .comment {
+	color: var(--sl-color-gray-2);
+}
+
+.expressive-code .title {
+	overflow-wrap: break-word;
+	word-break: normal;
+}
+
+@media (max-width: 49.99em) {
+	starlight-menu-button button,
+	site-search button[data-open-modal] {
+		min-width: 2.75rem;
+		min-height: 2.75rem;
+	}
+}

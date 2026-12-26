@@ -1,0 +1,9 @@
+{
+	"$schema": "https://turborepo.dev/schema.json",
+	"extends": ["//"],
+	"tasks": {
+		"build": {
+			"env": ["DOCS_*", "GITHUB_REPOSITORY", "GITHUB_SERVER_URL"]
+		}
+	}
+}

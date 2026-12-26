@@ -1,0 +1,51 @@
+---
+title: SaaS Template
+description: A starter for B2B SaaS, with tenancy, permissions, an audit log and an admin panel already wired.
+template: splash
+hero:
+  tagline: A starter for B2B SaaS. A NestJS API on plain Postgres and a Mantine React app, with tenancy, permissions, an audit log and an admin panel already wired.
+  actions:
+    - text: Set it up
+      link: ./start/setup/
+      icon: right-arrow
+    - text: Build a domain
+      link: ./start/tutorial/
+      variant: minimal
+---
+
+import { CardGrid, LinkCard } from "@astrojs/starlight/components";
+
+![The deals page of the example CRM domain: a table of deals with their stage, amount, company and owner.](../../assets/deals.png)
+
+<CardGrid>
+	<LinkCard
+		title="Tenants kept apart by Postgres"
+		description="Every tenant table has row-level security. A query that forgets its organization returns nothing."
+		href="./concepts/tenancy/"
+	/>
+	<LinkCard
+		title="One contract, three places"
+		description="A zod schema validates the API, generates its OpenAPI document and types the web client."
+		href="./concepts/contracts/"
+	/>
+	<LinkCard
+		title="Permissions written once"
+		description="The API enforces the rules of each role. The web app reads the same rules to disable a button and say why."
+		href="./concepts/permissions/"
+	/>
+	<LinkCard
+		title="Jobs saved with the change"
+		description="An email or a call to an outside service is written in the request's transaction, and runs after the commit."
+		href="./concepts/requests/"
+	/>
+	<LinkCard
+		title="An audit log by default"
+		description="Every route that changes an organization records who did what."
+		href="./concepts/audit/"
+	/>
+	<LinkCard
+		title="One image"
+		description="The API serves the web app and the admin panel. One Docker image runs on any host."
+		href="./operate/deploy/"
+	/>
+</CardGrid>

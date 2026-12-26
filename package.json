@@ -21,6 +21,7 @@
 		"db:types": "turbo run db:types",
 		"platform-admin": "turbo run build --filter=@saas/api --output-logs=errors-only && node --env-file-if-exists=.env apps/api/dist/platform-admin.js",
 		"api:generate": "turbo run api:generate",
+		"docs:dev": "pnpm --filter @saas/docs docs:dev",
 		"lint:ci": "biome ci --error-on-warnings . && knip"
 	},
 	"devDependencies": {
