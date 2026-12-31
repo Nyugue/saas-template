@@ -20,7 +20,7 @@
 		"@nestjs/common": "catalog:",
 		"@nestjs/core": "catalog:",
 		"@nestjs/outbox": "^1.0.1",
-		"@nestjs/swagger": "^12.1.3",
+		"@nestjs/swagger": "^12.2.0",
 		"@saas/contracts": "workspace:*",
 		"kysely": "catalog:",
 		"nestjs-cls": "^7.1.0",

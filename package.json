@@ -25,9 +25,9 @@
 		"lint:ci": "biome ci --error-on-warnings . && knip"
 	},
 	"devDependencies": {
-		"@biomejs/biome": "2.6.11",
+		"@biomejs/biome": "2.6.12",
 		"@turbo/gen": "^2.11.17",
-		"knip": "^6.57.0",
+		"knip": "^6.59.0",
 		"lefthook": "^2.3.3",
 		"turbo": "^2.11.17",
 		"typescript": "catalog:"
