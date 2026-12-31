@@ -19,7 +19,7 @@
 		"@nestjs/core": "catalog:",
 		"@nestjs/mail": "^1.0.1",
 		"@nestjs/outbox": "^1.0.1",
-		"@nestjs/swagger": "^12.1.3",
+		"@nestjs/swagger": "^12.2.0",
 		"@saas/audit": "workspace:*",
 		"@saas/contracts": "workspace:*",
 		"@saas/core": "workspace:*",

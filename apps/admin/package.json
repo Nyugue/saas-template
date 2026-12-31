@@ -15,8 +15,8 @@
 		"@saas/contracts": "workspace:*",
 		"@sentry/react": "^11.29.0",
 		"@supabase/supabase-js": "^2.121.0",
-		"@tabler/icons-react": "^3.61.0",
-		"@tanstack/react-query": "^5.108.9",
+		"@tabler/icons-react": "^3.62.0",
+		"@tanstack/react-query": "^5.109.0",
 		"mantine-admin-kit": "0.0.1-alpha.3",
 		"mantine-blocks": "0.0.1-alpha.3",
 		"nuqs": "^2.10.3",
@@ -33,6 +33,6 @@
 		"@types/react-dom": "^19.3.0",
 		"@vitejs/plugin-react": "^6.4.0",
 		"typescript": "^5.9.0",
-		"vite": "^8.4.5"
+		"vite": "^8.4.6"
 	}
 }
